@@ -13,7 +13,7 @@
 一份以「<b>交互如何实现</b>」为中心的语音 / Omni <b>交互模型地图</b>：围绕时机控制、思考与说话的调度、以及模型能影响的范围来组织——<b>不是</b>「级联 → 端到端 → 大小脑」的进化阶梯。
 </p>
 
-<p align="center"><strong>收录 540 条</strong>（🔓 开放权重：155，🧩 代码 / 运行时：145，🔒 闭源 API / 产品：75，📄 仅论文 / 未发布：165）。公开资料核验截至 2026-10-19。</p>
+<p align="center"><strong>收录 541 条</strong>（🔓 开放权重：155，🧩 代码 / 运行时：146，🔒 闭源 API / 产品：75，📄 仅论文 / 未发布：165）。公开资料核验截至 2026-10-19。</p>
 
 ---
 
@@ -1587,6 +1587,8 @@ flowchart TB
 <a id="bench-agent"></a>
 ### 语音 Agent 与工具调用
 
+- **[2026-12] [arXiv]** **AICC Bench** - AICC Bench: Do Full-Duplex Assistants Search When Needed and Deliver Correct Answers in Time?. [![arXiv-2612.30293](https://img.shields.io/badge/arXiv--2612.30293-b31b1b.svg)](https://arxiv.org/abs/2612.30293) [![Website-Link](https://img.shields.io/badge/Website--Link-blue.svg)](https://sunggukcha.github.io/aicc-bench/) [![Docs-Link](https://img.shields.io/badge/Docs--Link-lightgrey.svg)](https://huggingface.co/datasets/sungguk/aicc-bench/blob/main/scripts/README.md) [![Data-Link](https://img.shields.io/badge/Data--Link-9b59b6.svg)](https://huggingface.co/datasets/sungguk/aicc-bench) 🧩
+  - _根据已有证据判断语音助手是否需要再次检索，并评估用户再次开口前能否听到正确答案。_
 - **[2026-09]** **τ-Elicitation** - Elicitation / information-gathering voice agent bench. [![arXiv-2609.13602](https://img.shields.io/badge/arXiv--2609.13602-b31b1b.svg)](https://arxiv.org/abs/2609.13602) 🧩
   - _测试语音交互下 Agent 是否会追问缺失槽位。_
 - **[2026-08]** **SFC-Bench** - Speech function-calling benchmark. [![arXiv-2608.05126](https://img.shields.io/badge/arXiv--2608.05126-b31b1b.svg)](https://arxiv.org/abs/2608.05126) 🧩

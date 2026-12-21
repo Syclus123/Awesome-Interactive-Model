@@ -13,7 +13,7 @@
 A curated map of <b>voice / Omni interactive models</b> organized by <b>how interaction is realized</b>—timing, think/speak scheduling, and effect scope—not by a cascade→E2E→dual-system “evolution ladder”.
 </p>
 
-<p align="center"><strong>540 curated entries</strong> (🔓 open weights: 155, 🧩 code / runtime: 145, 🔒 closed API / product: 75, 📄 paper only / unreleased: 165). Verified sources as of 2026-10-19.</p>
+<p align="center"><strong>541 curated entries</strong> (🔓 open weights: 155, 🧩 code / runtime: 146, 🔒 closed API / product: 75, 📄 paper only / unreleased: 165). Verified sources as of 2026-10-19.</p>
 
 ---
 
@@ -1587,6 +1587,8 @@ Benchmarks organized by interaction layer. Always check whether evaluation uses 
 <a id="bench-agent"></a>
 ### Voice Agents & Tool Use
 
+- **[2026-12] [arXiv]** **AICC Bench** - AICC Bench: Do Full-Duplex Assistants Search When Needed and Deliver Correct Answers in Time?. [![arXiv-2612.30293](https://img.shields.io/badge/arXiv--2612.30293-b31b1b.svg)](https://arxiv.org/abs/2612.30293) [![Website-Link](https://img.shields.io/badge/Website--Link-blue.svg)](https://sunggukcha.github.io/aicc-bench/) [![Docs-Link](https://img.shields.io/badge/Docs--Link-lightgrey.svg)](https://huggingface.co/datasets/sungguk/aicc-bench/blob/main/scripts/README.md) [![Data-Link](https://img.shields.io/badge/Data--Link-9b59b6.svg)](https://huggingface.co/datasets/sungguk/aicc-bench) 🧩
+  - _Tests when a voice agent should search given earlier results and whether the caller hears a correct answer before the next turn._
 - **[2026-09]** **τ-Elicitation** - Elicitation / information-gathering voice agent bench. [![arXiv-2609.13602](https://img.shields.io/badge/arXiv--2609.13602-b31b1b.svg)](https://arxiv.org/abs/2609.13602) 🧩
   - _Tests whether agents elicit missing slots under voice interaction._
 - **[2026-08]** **SFC-Bench** - Speech function-calling benchmark. [![arXiv-2608.05126](https://img.shields.io/badge/arXiv--2608.05126-b31b1b.svg)](https://arxiv.org/abs/2608.05126) 🧩
