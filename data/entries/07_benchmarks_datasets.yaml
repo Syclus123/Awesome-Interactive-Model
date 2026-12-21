@@ -631,6 +631,23 @@ entries:
   - bench-agent
   note_en: 'Landmark: grounded tasks + duplex + realistic audio; extends τ²-bench.'
   note_zh: 里程碑：落地任务 + 双工 + 真实音频；扩展自 τ²-bench。
+- id: aicc-bench
+  name: AICC Bench
+  title: 'AICC Bench: Do Full-Duplex Assistants Search When Needed and Deliver Correct Answers in Time?'
+  date: 2026-12
+  venue: arXiv
+  org: ''
+  status: code_only
+  star: false
+  links:
+    arxiv: https://arxiv.org/abs/2612.30293
+    web: https://sunggukcha.github.io/aicc-bench/
+    docs: https://huggingface.co/datasets/sungguk/aicc-bench/blob/main/scripts/README.md
+    data: https://huggingface.co/datasets/sungguk/aicc-bench
+  sections:
+  - bench-agent
+  note_en: Tests when a voice agent should search given earlier results and whether the caller hears a correct answer before the next turn.
+  note_zh: 根据已有证据判断语音助手是否需要再次检索，并评估用户再次开口前能否听到正确答案。
 - id: fdb-v3
   name: FDB-v3
   title: 'Full-Duplex-Bench-v3: tool use under real-world disfluency'
