@@ -1,18 +1,19 @@
 entries:
 - id: cat-A12
-  name: Qwen3-Omni-Flash / Realtime; Qwen-Omni-Turbo API
-  title: Qwen3-Omni-Flash (incl. Realtime) and Qwen-Omni-Turbo cloud APIs
-  date: 2025-01
+  name: Qwen3-Omni-Flash / Realtime
+  title: Qwen3-Omni-Flash and Realtime Cloud APIs
+  date: 2025-09
   venue: ''
   org: Alibaba / Qwen
   status: closed
   star: false
   links:
     docs: https://www.alibabacloud.com/help/en/model-studio/qwen-omni
+    web: https://www.alibabacloud.com/en/notice/detail?id=2345
   sections:
   - industry-alibaba
-  note_en: Cloud model IDs do not necessarily map one-to-one to the public 30B-A3B checkpoint; see the model catalog for Turbo/legacy maintenance status.
-  note_zh: 云端模型 ID 与公开 30B-A3B checkpoint 不能假定一一对应；Turbo/旧版本维护状态参见模型目录。
+  note_en: 'Scheduled for retirement on 2027-03-01: `qwen3-omni-flash` and the `qwen3-omni-flash-realtime-2025-09-15` snapshot. The notice does not retire all Realtime versions or the public 30B-A3B checkpoint.'
+  note_zh: '`qwen3-omni-flash` 和 `qwen3-omni-flash-realtime-2025-09-15` 快照计划于 2027-03-01 停服；公告不涉及全部 Realtime 版本或公开的 30B-A3B 权重。'
   license: Commercial terms of service
   modalities: A/V/I/T → A/T, depending on endpoint
   source_group: A
@@ -25,7 +26,7 @@ entries:
   status: closed
   star: false
   links:
-    docs: https://docs.x.ai/developers/model-capabilities/audio/voice
+    docs: https://docs.grok.com/developers/model-capabilities/audio/speech-to-speech
   sections:
   - industry-others
   note_en: grok-voice-latest is a moving alias now routing to grok-voice-3.0; grok-voice-2.0 is deprecated. No corresponding open voice weights were found, so the past open releases of Grok text models do not apply.
@@ -35,7 +36,7 @@ entries:
   source_group: A
 - id: cat-C03
   name: MiniCPM-o 2.6
-  title: MiniCPM-o 2.6
+  title: MiniCPM-o 2.6 Release
   date: 2025-01
   venue: ''
   org: OpenBMB
@@ -44,28 +45,29 @@ entries:
   links:
     code: https://github.com/OpenBMB/MiniCPM-o
     hf: https://huggingface.co/openbmb/MiniCPM-o-2_6
+    docs: https://openbmb.cn/docs/en/changelog
   sections:
   - omni-generation
-  note_en: Do not conflate 2.6 with the native full-duplex capability of 4.5; check the license on the current model card rather than early reposts.
-  note_zh: 2.6 与 4.5 的原生全双工能力不要混用；许可证也应查当前模型卡而非早期转载。
+  - blogs
+  note_en: Supports streaming audio and video input and spoken replies. This does not establish the concurrent listening and speaking introduced in 4.5.
+  note_zh: 支持流式音视频输入与语音回复，不应将 4.5 的原生同时听说能力追溯到 2.6。
   license: Apache-2.0 per current HF model card
   modalities: A/V/I/T → A/T
   source_group: C
 - id: cat-D19
   name: NExT-OMNI
-  title: NExT-OMNI
+  title: 'NExT-OMNI: Towards Any-to-Any Omnimodal Foundation Models with Discrete Flow Matching'
   date: 2025-10
-  venue: ''
-  org: Paper authors
+  venue: ICLR'26
   status: paper_only
   star: false
   links:
-    docs: https://openreview.net/pdf?id=odatOcBi61
+    web: https://iclr.cc/virtual/2026/poster/10007394
     arxiv: https://arxiv.org/abs/2510.13721
   sections:
-  - duplex-tdm
-  note_en: No reliably confirmed official repo or weights were found at last check; the paper is kept without guessing a GitHub URL.
-  note_zh: 本次未找到可可靠确认的完整官方仓库/权重；保留论文而不猜测 GitHub 地址。
+  - omni-generation
+  note_en: Discrete flow matching supports multimodal generation and multi-turn spoken QA. The paper does not demonstrate listening during speech generation.
+  note_zh: 通过离散流匹配支持多模态生成和多轮口语问答。论文未展示在生成语音时持续聆听。
   license: Unconfirmed
   modalities: Multimodal input → multimodal output
   source_group: D
@@ -75,18 +77,21 @@ entries:
   date: 2026-01
   venue: ''
   org: ROMA Team
-  status: code_only
+  status: open_weights
   star: false
   links:
     code: https://github.com/Eureka-Maggie/ROMA
     arxiv: https://arxiv.org/abs/2601.10323
+    web: https://eureka-maggie.github.io/ROMA_show/
+    hf: https://huggingface.co/EurekaTian/ROMA
+    data: https://huggingface.co/datasets/EurekaTian/ROMA_proactive
   sections:
   - when-to-speak
   - streaming-omni-assistants
-  note_en: Understanding continuous events is distinct from native audio waveform generation; confirm the output modality per deployment pipeline.
-  note_zh: 模型理解连续事件与原生音频波形生成是两回事；输出模态按部署链路确认。
+  note_en: A Speak Head decides whether to respond to each second of audiovisual input. The checkpoint includes the Thinker, Talker and waveform synthesis modules.
+  note_zh: Speak Head 按秒处理视听输入并判断是否回应，公开权重包含 Thinker、Talker 和波形合成模块。
   license: Per repo, model card, and base-model licenses
-  modalities: Continuous A/V/T → events/text; speech via external pipeline
+  modalities: Continuous A/V/T → T/A
   source_group: E
 - id: cat-F15
   name: Open-LLM-VTuber
@@ -107,21 +112,23 @@ entries:
   modalities: Speech + LLM + Live2D
   source_group: F
 - id: cat-H05
-  name: Voxtral / Voxtral Realtime + Voxtral TTS
-  title: Voxtral / Voxtral Realtime + Voxtral TTS
-  date: 2025-07
+  name: Voxtral TTS
+  title: Voxtral TTS
+  date: 2026-03
   venue: ''
   org: Mistral AI
   status: open_weights
   star: false
   links:
+    arxiv: https://arxiv.org/abs/2603.25551
+    hf: https://huggingface.co/mistralai/Voxtral-4B-TTS-2603
     docs: https://docs.mistral.ai/studio/audio/overview
   sections:
   - bb-tts
-  note_en: Realtime in Voxtral Realtime refers to live transcription; it should not be listed as a native full-duplex S2S model.
-  note_zh: Voxtral Realtime 中的 Realtime 指实时转写，不能单独列成 S2S 原生全双工模型。
-  license: Licenses differ per model card
-  modalities: 'Understanding/ASR: A→T; TTS: T→A'
+  note_en: Text-to-speech component, distinct from Voxtral Realtime transcription. The checkpoint is available for non-commercial use.
+  note_zh: 文本转语音组件，区别于负责实时转写的 Voxtral Realtime。开放权重限非商业用途。
+  license: CC BY-NC 4.0
+  modalities: T → A
   source_group: H
 - id: cat-H10
   name: Ichigo
@@ -133,7 +140,7 @@ entries:
   star: false
   links:
     code: https://github.com/homebrewltd/ichigo
-    hf: https://huggingface.co/homebrewltd/Ichigo-llama3.1-s-instruct-v0.4
+    hf: https://huggingface.co/Menlo/Ichigo-llama3.1-s-instruct-v0.4
   sections:
   - bb-audio-understanding
   note_en: Outputs text; needs a separate TTS to close the speech loop.
@@ -170,9 +177,9 @@ entries:
     arxiv: https://arxiv.org/abs/2409.11727
     docs: https://aclanthology.org/2025.ccl-1.85/
   sections:
-  - duplex-tdm
-  note_en: Parallel decoding branches with channel switching via state tokens, at minimal training cost; a text-channel model separate from MiniCPM-Duplex and MiniCPM-o.
-  note_zh: 通过状态 token 切换通道的并行解码分支，训练成本低；文本通道模型，与 MiniCPM-Duplex 和 MiniCPM-o 是不同工作。
+  - duplex-multistream
+  note_en: Channel-division multiplexing decodes input and response text in parallel. This is distinct from MiniCPM-Duplex's time-division approach and from MiniCPM-o.
+  note_zh: 通过通道复用并行解码输入与回复文本，区别于 MiniCPM-Duplex 的时分复用，也不同于 MiniCPM-o。
   license: Licenses for standalone weights and speech system unverified
   modalities: Dual-channel text streams; speech via surrounding system
   source_group: D

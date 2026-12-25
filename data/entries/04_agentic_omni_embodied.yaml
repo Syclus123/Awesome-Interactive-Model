@@ -1,7 +1,7 @@
 entries:
 - id: step-audio-2
   name: Step-Audio 2
-  title: 'Step-Audio 2: Native Tool-Calling End-to-End Speech Agent'
+  title: 'Step-Audio 2 Technical Report'
   date: 2025-07
   venue: ''
   org: StepFun
@@ -9,10 +9,12 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2507.16632
+    web: https://chat.stepfun.com/research/en/step-audio2
+    docs: https://platform.stepfun.com/docs/zh/guides/models/deprecations
   sections:
   - agentic-native
-  note_en: End-to-end speech model with native tool-calling channels during dialogue; the full model is API-only, while the mini variants are open (listed separately).
-  note_zh: 端到端语音模型，对话中具备原生工具调用通道；完整版仅提供 API，开放的是 mini 系列（另列）。
+  note_en: The full model supports native tool calls. StepFun listed 2026-12-24 as the planned retirement date for the hosted `step-audio-2` and `step-audio-2-mini` IDs, not a confirmed shutdown. The separate mini weights are unaffected.
+  note_zh: 完整版支持原生工具调用。阶跃星辰公告将托管的 `step-audio-2` 和 `step-audio-2-mini` 列为预计于 2026-12-24 下线，未确认实际停服。公告不涉及另行发布的 mini 权重。
 - id: voxmind
   name: VoxMind
   title: 'VoxMind: An End-to-End Agentic Spoken Dialogue System'
@@ -31,21 +33,22 @@ entries:
   note_zh: 端到端智能体口语对话，含规划与工具执行。
 - id: stream-rag
   name: Stream RAG
-  title: 'Stream RAG: Instant Spoken Dialogue with Streaming Tool Usage'
+  title: 'Stream RAG: Instant and Accurate Spoken Dialogue Systems with Streaming Tool Usage'
   date: 2025-10
-  venue: ''
+  venue: ICML'26
   org: Meta
   status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2510.02044
+    web: https://proceedings.mlr.press/v306/arora26a.html
   sections:
   - agentic-native
-  note_en: Streams tool/RAG usage during speech so answers arrive with low latency.
-  note_zh: 语音过程中流式工具/RAG，低延迟返回答案。
+  note_en: Predicts and issues tool queries before the user finishes speaking, then incorporates retrieved text into the spoken reply.
+  note_zh: 用户话未说完时就预测并发起工具查询，再把检索到的文本融入语音回答。
 - id: wavrag
   name: WavRAG
-  title: 'WavRAG: Audio-Integrated Retrieval Augmented Generation for Spoken Dialogue'
+  title: 'WavRAG: Audio-Integrated Retrieval Augmented Generation for Spoken Dialogue Models'
   date: 2025-02
   venue: ACL'25
   org: ''
@@ -53,28 +56,32 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2502.14727
+    web: https://aclanthology.org/2025.acl-long.613/
   sections:
   - agentic-native
-  note_en: Retrieves over audio-integrated indexes for spoken dialogue agents.
-  note_zh: 面向口语对话智能体的音频融合检索增强。
+  note_en: WavRetriever searches a joint audio and text index directly from speech, without first transcribing the query.
+  note_zh: WavRetriever 直接用语音检索音频和文本的联合索引，无需先转写问题。
 - id: voxtral
   name: Voxtral
-  title: 'Voxtral: Open Speech Understanding Models with Function Calling'
+  title: 'Voxtral'
   date: 2025-07
   venue: ''
   org: Mistral AI
   status: open_weights
   star: false
   links:
-    web: https://mistral.ai/news/voxtral
-    hf: https://huggingface.co/mistralai
+    arxiv: https://arxiv.org/abs/2507.13264
+    web: https://huggingface.co/mistralai/Voxtral-Mini-3B-2507
+    hf: https://huggingface.co/mistralai/Voxtral-Small-24B-2507
+    blog: https://mistral.ai/news/voxtral
   sections:
   - agentic-native
-  note_en: Speech understanding models exposing native function-calling interfaces.
-  note_zh: 语音理解模型，暴露原生函数调用接口。
+  note_en: Mini (3B) and Small (24B) take speech directly and generate text or function calls. Neither generates spoken replies.
+  note_zh: Mini（3B）和 Small（24B）直接接收语音，输出文本或函数调用，均不生成语音回复。
+  license: Apache-2.0
 - id: audiogpt
   name: AudioGPT
-  title: 'AudioGPT: Understanding and Generating Speech, Music, Sound and Talking Head'
+  title: 'AudioGPT: Understanding and Generating Speech, Music, Sound, and Talking Head'
   date: 2023-04
   venue: ''
   org: ''
@@ -84,12 +91,12 @@ entries:
     arxiv: https://arxiv.org/abs/2304.12995
     code: https://github.com/AIGC-Audio/AudioGPT
   sections:
-  - agentic-native
-  note_en: Early LLM-orchestrated audio tool agent connecting ASR/TTS/music tools.
-  note_zh: 早期 LLM 编排音频工具智能体，连接 ASR/TTS/音乐工具。
+  - agentic-harness
+  note_en: A text LLM selects and chains separate tools for speech recognition, speech synthesis, music and sound processing.
+  note_zh: 文本大模型选择并串联独立的语音识别、语音合成、音乐与声音处理工具。
 - id: uitron-speech
   name: UITron-Speech
-  title: 'UITron-Speech: Automated GUI Agents Based on Speech Instructions'
+  title: 'UITron-Speech: Towards Automated GUI Agents Based on Speech Instructions'
   date: 2025-06
   venue: ''
   org: ''
@@ -97,10 +104,13 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2506.11127
+    code: https://github.com/UITron-hub/UITron-Speech
+    hf: https://huggingface.co/hj611/qwen25_omni_stage2_d1
   sections:
   - agentic-native
-  note_en: Speech-instructed GUI agent that acts on screens while conversation continues.
-  note_zh: 语音指令 GUI 智能体，对话同时操作屏幕。
+  - agentic-computer-use
+  note_en: Predicts GUI actions from a spoken instruction and a screenshot. The benchmarks use synthesized instructions, not continuous mid-action corrections.
+  note_zh: 根据语音指令与屏幕截图预测 GUI 操作。基准使用合成指令，不测操作过程中的连续语音纠正。
 - id: webnav
   name: WebNav
   title: 'WebNav: An Intelligent Agent for Voice-Controlled Web Navigation'
@@ -112,12 +122,13 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2503.13843
   sections:
-  - agentic-native
-  note_en: Voice-controlled web agent with planner and executor roles.
-  note_zh: 语音控制网页智能体，含规划与执行角色。
+  - agentic-harness
+  - agentic-computer-use
+  note_en: Whisper transcribes commands. A controller plans from screenshots and numbered page elements, and a second LLM formats browser actions.
+  note_zh: Whisper 转写语音指令，控制器根据截图和带编号的网页元素规划下一步，另一个大模型将其转成浏览器操作。
 - id: aura
   name: AURA
-  title: 'AURA: Agent for Understanding, Reasoning, and Automated Tool Use in Voice Tasks'
+  title: 'AURA: Agent for Understanding, Reasoning, and Automated Tool Use in Voice-Driven Tasks'
   date: 2025-06
   venue: ''
   org: ''
@@ -127,9 +138,9 @@ entries:
     arxiv: https://arxiv.org/abs/2506.23049
     code: https://github.com/Sentientia/Aura
   sections:
-  - agentic-native
-  note_en: Voice-driven agent framework for reasoning and automated tool use.
-  note_zh: 语音驱动智能体框架，支持推理与自动工具使用。
+  - agentic-harness
+  note_en: A ReAct agent reasons over speech transcripts and invokes tools. A separate synthesizer voices its replies.
+  note_zh: ReAct 智能体根据语音转写文本推理并调用工具，独立的语音合成器负责播报回复。
 - id: asynclm
   name: AsyncLM
   title: Asynchronous LLM Function Calling
@@ -146,7 +157,7 @@ entries:
   note_zh: 非阻塞函数调用，结果返回时用中断 token 注入。
 - id: anovax
   name: AnovaX
-  title: 'AnovaX: Local Multi-Agent Voice Assistant with LLM Planning'
+  title: 'AnovaX: A Local, Multi-Agent Voice Assistant with LLM Planning, Typed Executors, and Adaptive Recovery'
   date: 2026-07
   venue: ''
   org: ''
@@ -155,12 +166,12 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2607.15367
   sections:
-  - agentic-native
+  - agentic-harness
   note_en: Local multi-agent voice assistant with typed executors and adaptive recovery.
   note_zh: 本地多智能体语音助手，含类型化执行器与自适应恢复。
 - id: qwen-audio-agent
   name: qwen-audio-agent
-  title: 'qwen-audio-agent v2: Front-End Dialogue with Persistent Background Tasks'
+  title: Qwen-Audio-Agent Technical Report
   date: 2026-09
   venue: ''
   org: QwenAudio
@@ -171,8 +182,9 @@ entries:
     code: https://github.com/QwenAudio/qwen-audio-agent
   sections:
   - agentic-harness
-  note_en: Harness for continuous background tasks beside a speech front-end.
-  note_zh: 语音前台旁持续后台任务的 Harness。
+  - dual-open
+  note_en: The runtime separates stopping speech from canceling a job, and finishing execution from delivering the result. The background agent has its own context and can request authorization.
+  note_zh: 运行时区分停止播报与取消任务，也区分执行完成与结果送达。后台智能体使用独立上下文，可请求授权。
 - id: qwen-live-harness
   name: Qwen-Live-Harness
   title: 'Qwen-Live-Harness: Realtime Perception, Watch, and Task Delegation'
@@ -264,7 +276,7 @@ entries:
   note_zh: 实时模型负责交谈，文本 Supervisor 跑工具/工作流。
 - id: cartesia-line
   name: Cartesia Line
-  title: Cartesia Line SDK for Background Reasoning Voice Agents
+  title: Cartesia Line Voice Agent SDK
   date: 2025-06
   venue: ''
   org: Cartesia
@@ -277,7 +289,6 @@ entries:
   - agentic-harness
   - industry-others
   - bb-platforms
-  - dual-open
   note_en: SDK where background tools survive interruptions during speech.
   note_zh: SDK：后台工具在语音打断后仍可继续。
 - id: genai-processors
@@ -352,20 +363,6 @@ entries:
   - agentic-harness
   note_en: MCP server/plugin adding voice conversation tools to coding agents.
   note_zh: MCP 服务/插件，为编程智能体添加语音对话工具。
-- id: aiden
-  name: Aiden
-  title: Aiden Foreground/Background Voice Agents
-  date: 2026-02
-  venue: ''
-  org: Aiden
-  status: closed
-  star: false
-  links:
-    docs: https://aidenai.io/docs/agent/foreground-background-agents/
-  sections:
-  - agentic-harness
-  note_en: Realtime foreground voice agent with background task loop APIs.
-  note_zh: 实时前台语音智能体 + 后台任务循环 API。
 - id: livekit-agents
   name: LiveKit Agents
   title: 'LiveKit Agents: Realtime Voice Agent Framework'
@@ -380,8 +377,9 @@ entries:
   sections:
   - agentic-frameworks
   - agentic-harness
-  note_en: Realtime voice agent framework with EOU/turn detection. v1.8.1 adds DuplexModel; v1.8.8 (2026-10-15) runs GPT-Live via LiveKit Inference.
-  note_zh: 实时语音智能体框架，含句末/轮次检测。v1.8.1 加入 DuplexModel；v1.8.8（2026-10-15）经 LiveKit Inference 运行 GPT-Live。
+  - tutorials
+  note_en: Voice agent framework and guides for turn detection, interruptions, tool execution and realtime model integration. The chosen model and session configuration determine duplex behaviour.
+  note_zh: 语音智能体框架与教程，覆盖轮次检测、打断、工具执行和实时模型接入。实际双工能力取决于所选模型和会话配置。
 - id: pipecat
   name: Pipecat
   title: 'Pipecat: Composable Realtime Voice & Multimodal Agent Framework'
@@ -392,11 +390,12 @@ entries:
   star: false
   links:
     code: https://github.com/pipecat-ai/pipecat
-    docs: https://docs.pipecat.ai/
+    docs: https://docs.pipecat.ai/overview/introduction
   sections:
   - agentic-frameworks
   - bb-serving
   - agentic-harness
+  - tutorials
   note_en: Composable pipeline framework for realtime voice and multimodal agents.
   note_zh: 可组合实时语音与多模态智能体流水线框架。
 - id: ten-framework
@@ -420,23 +419,23 @@ entries:
 - id: unmute
   name: Unmute
   title: 'Kyutai Unmute: Low-Latency Modular Speech Interaction Stack'
-  date: 2025-02
+  date: 2025-05
   venue: ''
   org: Kyutai
   status: code_only
   star: false
   links:
     code: https://github.com/kyutai-labs/unmute
-    web: https://unmute.sh/
-    blog: https://kyutai.org/
+    web: https://kyutai.org/unmute/
+    blog: https://kyutai.org/blog/2025-07-03-tts-unmute-open-source/
   sections:
   - agentic-frameworks
   - duplex-engineered
   - blogs
   - industry-others
   - agentic-harness
-  note_en: Composable low-latency voice stack that wraps a text LLM with Kyutai streaming STT/TTS.
-  note_zh: 可组合的低延迟语音栈，用 Kyutai 流式 STT/TTS 包裹文本 LLM。
+  note_en: Streaming ASR detects when the user yields the turn. TTS starts before the text LLM finishes. Announced May 22, 2025; code released July 3.
+  note_zh: 流式语音识别判断用户何时交出话轮，文本大模型尚未生成完回复时即可开始语音合成。2025 年 5 月 22 日公布，7 月 3 日开放代码。
 - id: hf-speech-to-speech
   name: HF speech-to-speech
   title: Hugging Face speech-to-speech Realtime Pipeline
@@ -463,14 +462,14 @@ entries:
   status: code_only
   star: false
   links:
-    docs: https://openai.github.io/openai-agents-python/
+    docs: https://openai.github.io/openai-agents-python/voice/quickstart/
   sections:
   - agentic-frameworks
   - agentic-harness
-  note_en: Agents SDK patterns for voice sessions, handoffs, and tools.
-  note_zh: Agents SDK 语音会话、交接与工具模式。
+  note_en: VoicePipeline transcribes speech, runs an agent workflow with tools and handoffs, then streams synthesized audio.
+  note_zh: VoicePipeline 先转写语音，再执行含工具调用和智能体交接的工作流，最后流式输出合成语音。
   license: SDK license separate from API terms of service
-  modalities: Live / Realtime / cascaded speech + agents
+  modalities: ASR → agent workflow → TTS
 - id: google-adk-live
   name: Google ADK Live
   title: Google ADK Live / Streaming Agent Runtime
@@ -480,7 +479,7 @@ entries:
   status: code_only
   star: false
   links:
-    docs: https://google.github.io/adk-docs/
+    docs: https://adk.dev/streaming/
   sections:
   - agentic-frameworks
   - agentic-harness
@@ -497,7 +496,7 @@ entries:
   status: code_only
   star: false
   links:
-    docs: https://strandsagents.com/
+    docs: https://strandsagents.com/docs/user-guide/sdk/bidi/
     blog: https://strandsagents.com/blog/bidi-agents-now-ga/
   sections:
   - agentic-frameworks
@@ -541,14 +540,15 @@ entries:
   date: 2025-09
   venue: ''
   org: ''
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2509.11914
+    data: https://huggingface.co/datasets/yqyao/EgoMem-eval
   sections:
   - agentic-memory
-  note_en: Async identity, personalization, and memory updates beside duplex chat.
-  note_zh: 双工对话旁异步身份识别、个性化与记忆更新。
+  note_en: Face and voice retrieval, duplex dialogue and memory updates run asynchronously. The release contains evaluation data with clean and noisy speech, not model weights.
+  note_zh: 人脸与声音检索、双工对话及记忆更新异步运行。公开的是含干净和带噪语音的评测数据，并非模型权重。
 - id: voicemem
   name: VoiceMem
   title: 'VoiceMem: Streaming Dual-Brain Memory for Real-Time Interaction'
@@ -565,7 +565,7 @@ entries:
   note_zh: 在双工语音时延内的流式事实/情感记忆库。
 - id: ixc25-ol
   name: IXC2.5-OL
-  title: 'InternLM-XComposer2.5-OmniLive: Comprehensive Multimodal Live Assistant'
+  title: 'InternLM-XComposer2.5-OmniLive: A Comprehensive Multimodal System for Long-term Streaming Video and Audio Interactions'
   date: 2024-12
   venue: ''
   org: InternLM
@@ -573,27 +573,34 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2412.09596
+    code: https://github.com/InternLM/InternLM-XComposer/tree/main/InternLM-XComposer-2.5-OmniLive
+    hf: https://huggingface.co/internlm/internlm-xcomposer2d5-ol-7b
   sections:
   - streaming-omni-assistants
-  note_en: OmniLive assistant for streaming multimodal perception and response.
-  note_zh: 面向流式多模态感知与应答的 OmniLive 助手。
+  note_en: Perception keeps updating short- and long-term memory from live audio and video. User queries trigger a separate reasoning module.
+  note_zh: 感知模块持续根据实时音视频更新短期和长期记忆，用户提问时触发独立的推理模块。
 - id: moshivis
   name: MoshiVis
-  title: 'MoshiVis: Teaching Speech Models to Converse about Vision'
+  title: 'Vision-Speech Models: Teaching Speech Models to Converse about Images'
   date: 2025-03
-  venue: ''
+  venue: CVPR'26
   org: Kyutai
   status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2503.15633
+    web: https://kyutai.org/moshivis/
+    code: https://github.com/kyutai-labs/moshivis
+    hf: https://huggingface.co/kyutai/moshika-vis-pytorch-bf16
   sections:
+  - duplex-multistream
   - streaming-omni-assistants
-  note_en: Vision-conditioned Moshi enabling duplex speech about visual scenes.
-  note_zh: 视觉条件 Moshi，支持关于视觉场景的双工语音。
+  note_en: Gated cross-attention lets Moshi discuss an image while listening and speaking simultaneously. The checkpoint bundles the vision encoder.
+  note_zh: 通过门控交叉注意力，Moshi 可在边听边说的双工对话中讨论一张图片。权重已包含视觉编码器。
+  license: CC-BY-4.0; bundled PaliGemma 2 vision encoder subject to Gemma terms
 - id: wan-streamer
   name: Wan-Streamer
-  title: 'Wan-Streamer v0.1: End-to-end Real-time Interactive Omni Streaming'
+  title: 'Wan-Streamer v0.1: End-to-end Real-time Interactive Foundation Models'
   date: 2026-06
   venue: ''
   org: ''
@@ -607,284 +614,330 @@ entries:
   note_zh: 端到端实时交互 Omni 流式原型。
 - id: lyra
   name: Lyra
-  title: 'Lyra: An Efficient and Speech-Centric Omnimodal Framework'
+  title: 'Lyra: An Efficient and Speech-Centric Framework for Omni-Cognition'
   date: 2024-12
-  venue: ''
+  venue: ICCV'25
   org: ''
   status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2412.09501
+    web: https://huggingface.co/zszhong/Lyra_Mini_3B
+    code: https://github.com/JIA-Lab-research/Lyra
+    hf: https://huggingface.co/zszhong/Lyra_Base_9B
   sections:
-  - streaming-omni-assistants
-  note_en: Speech-centric omnimodal framework for efficient interactive assistants.
-  note_zh: 以语音为中心的高效交互 Omni 框架。
+  - omni-generation
+  note_en: Mini (3B) and Base (9B) can stream text and speech together. Simultaneous output does not establish that the model listens while speaking.
+  note_zh: Mini（3B）和 Base（9B）可同步流式生成文本与语音，这不等同于在说话时持续听取用户输入。
 - id: openomni
   name: OpenOmni
-  title: 'OpenOmni: Advancing Open-Source Omnimodal Large Language Models'
+  title: 'OpenOmni: Advancing Open-Source Omnimodal Large Language Models with Progressive Multimodal Alignment and Real-Time Self-Aware Emotional Speech Synthesis'
   date: 2025-01
-  venue: ''
+  venue: NeurIPS'25
   org: ''
   status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2501.04561
+    code: https://github.com/RainBowLuoCS/OpenOmni
+    hf: https://huggingface.co/Tongyi-ConvAI/OpenOmni
   sections:
-  - streaming-omni-assistants
-  note_en: Open omnimodal LLM stack for interactive speech–vision assistants.
-  note_zh: 开放 Omni LLM 栈，服务交互式语音–视觉助手。
+  - omni-generation
+  - expressive
+  note_en: Aligns image and speech inputs with a text model for expressive speech synthesis. The release includes Qwen2 weights, modality projectors and an autoregressive speech generator.
+  note_zh: 将图像与语音输入对齐到文本模型，合成带情感的语音。公开权重含 Qwen2、模态投影层与自回归语音生成器。
 - id: x-streamer
   name: X-Streamer
-  title: 'X-Streamer: Unified Human World Modeling with Audio-Visual Streams'
+  title: 'X-Streamer: Unified Human World Modeling with Audiovisual Interaction'
   date: 2025-09
   venue: ''
-  org: ''
+  org: ByteDance
   status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2509.21574
+    web: https://byteaigc.github.io/X-Streamer/
   sections:
   - streaming-omni-assistants
-  note_en: Unified audio-visual streaming world model for interactive agents.
-  note_zh: 统一音视频流世界模型，服务交互智能体。
+  note_en: Given a portrait, an Actor decodes the Thinker's hidden states into synchronized text, speech and video chunks for a live avatar.
+  note_zh: 给定一张人像，Actor 将 Thinker 的隐状态解码为时间对齐的文本、语音与视频片段，驱动实时数字人。
 - id: video-salmonn-s
   name: video-SALMONN S
   title: 'video-SALMONN S: Memory-Enhanced Streaming Audio-Visual LLM'
   date: 2025-10
-  venue: ''
+  venue: ICML'26
   org: ByteDance / Tsinghua
-  status: paper_only
+  status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2510.11129
+    code: https://github.com/bytedance/SALMONN/tree/video-salmonn-S
+    hf: https://huggingface.co/tsinghua-ee/video_SALMONN_S
   sections:
-  - streaming-omni-assistants
-  note_en: Memory-enhanced streaming audio-visual LLM for continuous video.
-  note_zh: 记忆增强流式音视频 LLM，处理连续视频。
+  - streaming-video-qa
+  note_en: Test-time training updates long-term memory as video arrives. A question selects relevant cached context. Both the base model and the LoRA adapter with the memory layer are public.
+  note_zh: 通过测试时训练将视频流写入长期记忆，按问题筛选相关缓存。基座与含记忆层的 LoRA 适配器均已公开。
 - id: videollm-online
   name: VideoLLM-online
-  title: 'VideoLLM-online: Online Video Large Language Model'
+  title: 'VideoLLM-online: Online Video Large Language Model for Streaming Video'
   date: 2024-06
-  venue: ''
-  org: ''
-  status: paper_only
+  venue: CVPR'24
+  org: NUS / Meta
+  status: code_only
   star: true
   links:
     arxiv: https://arxiv.org/abs/2406.11816
+    web: https://showlab.github.io/videollm-online/
+    code: https://github.com/showlab/videollm-online
+    hf: https://huggingface.co/chenjoya/videollm-online-8b-v1plus
   sections:
   - when-to-speak
-  note_en: Online video LLM that decides when to respond over continuous streams.
-  note_zh: 在线视频 LLM，在连续流上决定何时回应。
+  note_en: A streaming EOS prediction after each frame determines whether to wait or respond. Hugging Face automatically approves requests for the v1+ adapter; the Llama 3 8B Instruct base requires separate approval.
+  note_zh: 每帧后预测流式 EOS，决定继续等待还是回应。v1+ 适配器在 Hugging Face 上申请后自动获批，Llama 3 8B Instruct 基座需另行审批。
 - id: mmduet
   name: MMDuet
-  title: 'VideoLLM Knows When to Speak: Enhancing Time-Sensitive Interaction'
+  title: 'VideoLLM Knows When to Speak: Enhancing Time-Sensitive Video Comprehension with Video-Text Duet Interaction Format'
   date: 2024-11
-  venue: ''
+  venue: EMNLP Findings'25
   org: ''
-  status: paper_only
+  status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2411.17991
+    web: https://aclanthology.org/2025.findings-emnlp.336/
+    code: https://github.com/yellow-binary-tree/MMDuet
+    hf: https://huggingface.co/wangyueqian/MMDuet
   sections:
   - when-to-speak
-  note_en: Teaches VideoLLMs when to speak for time-sensitive interactions.
-  note_zh: 训练 VideoLLM 在时间敏感交互中何时发言。
+  note_en: Two heads score each frame for new information and relevance to the query to decide when to reply. The released adapter requires LLaVA-OneVision-Qwen2-7B-OV.
+  note_zh: 两个预测头分别评估每帧带来的新信息及其与问题的相关性，决定何时回应。公开的适配器需搭配 LLaVA-OneVision-Qwen2-7B-OV。
 - id: mmduet2
   name: MMDuet2
-  title: 'MMDuet2: Enhancing Proactive Interaction of Video LLMs'
+  title: 'MMDuet2: Enhancing Proactive Interaction of Video MLLMs with Multi-Turn Reinforcement Learning'
   date: 2025-12
-  venue: ''
+  venue: ICLR'26
   org: ''
-  status: paper_only
+  status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2512.06810
+    web: https://iclr.cc/virtual/2026/poster/10007101
+    code: https://github.com/yellow-binary-tree/MMDuet2
+    hf: https://huggingface.co/wangyueqian/MMDuet2
   sections:
   - when-to-speak
-  note_en: Stronger proactive when-to-speak behaviours for video LLMs.
-  note_zh: 增强视频 LLM 的主动 when-to-speak 行为。
+  note_en: Multi-turn reinforcement learning teaches the model to generate a reply or `NO REPLY` as frames arrive, without a hand-tuned trigger threshold.
+  note_zh: 通过多轮强化学习，模型在收到新画面时直接生成回复或 `NO REPLY`，无需手动调整触发阈值。
 - id: dispider
   name: Dispider
-  title: 'Dispider: Enabling Video LLMs with Active Real-Time Interaction'
+  title: 'Dispider: Enabling Video LLMs with Active Real-Time Interaction via Disentangled Perception, Decision, and Reaction'
   date: 2025-01
-  venue: ''
+  venue: CVPR'25
   org: ''
-  status: paper_only
+  status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2501.03218
+    code: https://github.com/Mark12Ding/Dispider
+    hf: https://huggingface.co/Mar2Ding/Dispider
   sections:
   - when-to-speak
-  note_en: Active realtime interaction controller for streaming video LLMs.
-  note_zh: 流式视频 LLM 的主动实时交互控制器。
+  note_en: A 1.5B model maintains temporal memory and decides when to invoke a 7B response model. The checkpoint includes both.
+  note_zh: 1.5B 模型维护时序记忆并决定何时调用 7B 模型生成回复。公开权重包含两者。
 - id: streambridge
   name: StreamBridge
-  title: 'StreamBridge: Turning Offline Video LLMs into Streaming Assistants'
+  title: 'StreamBridge: Turning Your Offline Video Large Language Model into a Proactive Streaming Assistant'
   date: 2025-05
-  venue: ''
-  org: ''
-  status: paper_only
+  venue: NeurIPS'25
+  org: Apple
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2505.05467
+    code: https://github.com/apple-aiml-research/ml-streambridge
   sections:
   - when-to-speak
-  note_en: Adapts offline video LLMs into streaming when-to-speak assistants.
-  note_zh: 将离线视频 LLM 适配为流式 when-to-speak 助手。
+  note_en: A separate activation model decides when an offline video LLM should respond from compressed memory. The authors released code and synthetic data but withheld weights over video copyright restrictions.
+  note_zh: 独立的触发模型决定何时让离线视频大模型根据压缩记忆回应。作者公开了代码和合成数据，因视频版权限制未发布权重。
 - id: livecc
   name: LiveCC
-  title: 'LiveCC: Learning Video LLM with Streaming Speech Transcription'
+  title: 'LiveCC: Learning Video LLM with Streaming Speech Transcription at Scale'
   date: 2025-04
-  venue: ''
-  org: ''
-  status: paper_only
+  venue: CVPR'25
+  org: NUS / ByteDance
+  status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2504.16030
+    web: https://showlab.github.io/livecc/
+    code: https://github.com/showlab/livecc
+    hf: https://huggingface.co/chenjoya/LiveCC-7B-Instruct
   sections:
   - when-to-speak
-  note_en: Streaming speech-transcription supervision for live video commentary.
-  note_zh: 流式语音转写监督，用于实时视频解说。
+  note_en: Learns live commentary from video frames interleaved with timestamped speech transcripts. An ellipsis marks intervals with no words.
+  note_zh: 将视频帧和带时间戳的语音转写交错排列，训练实时解说模型。没有解说词的时段用省略号标记。
 - id: streammind
   name: StreamMind
-  title: 'StreamMind: Unlocking Full Frame Rate Streaming Video Dialogue'
+  title: 'StreamMind: Unlocking Full Frame Rate Streaming Video Dialogue through Event-Gated Cognition'
   date: 2025-03
-  venue: ''
+  venue: ICCV'25
   org: ''
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2503.06220
+    code: https://github.com/xinding-bot/StreamMind
   sections:
   - when-to-speak
-  note_en: Full frame-rate streaming video dialogue with proactive responses.
-  note_zh: 全帧率流式视频对话与主动回应。
+  note_en: An event gate decides when new video warrants a response. Training, evaluation and serving code are public; no trained checkpoint was verified.
+  note_zh: 事件门控决定新画面是否需要回应。训练、评测和服务代码已公开，尚未核实训练好的权重。
 - id: lion-fs
   name: LION-FS
-  title: 'LION-FS: Fast & Slow Video-Language Thinker as Online Assistant'
+  title: 'LION-FS: Fast & Slow Video-Language Thinker as Online Video Assistant'
   date: 2025-03
-  venue: ''
-  org: ''
-  status: paper_only
+  venue: CVPR'25
+  org: HIT Shenzhen
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2503.03663
+    code: https://github.com/iLearn-Lab/CVPR25-LION-FS
   sections:
   - when-to-speak
-  note_en: Fast/slow video-language thinker for online assistance timing.
-  note_zh: 快/慢视频语言思考器，服务在线助手时机。
+  note_en: A fast path decides frame by frame whether to respond. A slower path examines keyframes in detail to generate the reply.
+  note_zh: 快通路逐帧判断是否需要回应，慢通路进一步分析关键帧细节，生成回复。
 - id: flash-vstream
   name: Flash-VStream
   title: 'Flash-VStream: Memory-Based Real-Time Understanding for Long Video Streams'
   date: 2024-06
   venue: ''
   org: ''
-  status: paper_only
+  status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2406.08085
+    web: https://invinciblewyq.github.io/vstream-page/
+    code: https://github.com/IVGSZ/Flash-VStream/tree/main/Flash-VStream-LLaVA
+    hf: https://huggingface.co/IVGSZ/Flash-VStream-7b
   sections:
-  - when-to-speak
-  note_en: Memory-based realtime understanding enabling timely stream replies.
-  note_zh: 基于记忆的实时理解，支持及时流式回复。
+  - streaming-video-qa
+  note_en: One process continuously writes video frames to STAR memory. A separate process reads it when the user asks a question. The linked weights are the 2024 LLaVA version.
+  note_zh: 一个进程持续将视频帧写入 STAR 记忆，另一个进程在用户提问时读取记忆作答。所链接的是 2024 年的 LLaVA 版本权重。
 - id: timechat-online
   name: TimeChat-Online
-  title: 'TimeChat-Online: Efficient Online Video Understanding'
+  title: 'TimeChat-Online: 80% Visual Tokens are Naturally Redundant in Streaming Videos'
   date: 2025-04
-  venue: ''
+  venue: ACM MM'25
   org: ''
-  status: paper_only
+  status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2504.17343
+    web: https://timechat-online.github.io/
+    code: https://github.com/yaolinli/TimeChat-Online
+    hf: https://huggingface.co/wyccccc/TimeChatOnline-7B
   sections:
   - when-to-speak
-  note_en: Efficient online video understanding with sparse visual tokens.
-  note_zh: 高效在线视频理解，稀疏视觉 token。
+  note_en: Drops redundant visual tokens between frames. A dip in the drop rate signals a scene change and can trigger a response without a new question.
+  note_zh: 丢弃相邻帧间冗余的视觉 token。丢弃率骤降提示场景变化，无需用户再次提问即可触发回应。
 - id: streamagent
   name: StreamAgent
-  title: 'StreamAgent: Towards Anticipatory Agents for Streaming Video'
+  title: 'StreamAgent: Towards Anticipatory Agents for Streaming Video Understanding'
   date: 2025-08
-  venue: ''
+  venue: EMNLP Findings'26
   org: ''
   status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2508.01875
+    web: https://aclanthology.org/2026.findings-emnlp.65/
   sections:
   - when-to-speak
-  note_en: Anticipatory agent policies for speaking/acting on video streams.
-  note_zh: 面向视频流发言/行动的预期式智能体策略。
+  note_en: After a question, the agent predicts where and when evidence will appear and can defer its answer until later frames resolve the question.
+  note_zh: 收到问题后，智能体预测所需线索出现的时间与位置，可等后续画面提供足够证据再回答。
 - id: proassist
   name: ProAssist
-  title: Proactive Assistant Dialogue Generation from Streaming Video
+  title: 'Proactive Assistant Dialogue Generation from Streaming Egocentric Videos'
   date: 2025-06
-  venue: ''
-  org: ''
-  status: paper_only
+  venue: EMNLP'25
+  org: Meta / University of Michigan
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2506.05904
+    web: https://pro-assist.github.io/
+    code: https://github.com/pro-assist/ProAssist
+    hf: https://huggingface.co/594zyc/ProAssist-Model-L4096-I5
   sections:
   - when-to-speak
-  note_en: Generates proactive assistant dialogue from continuous video.
-  note_zh: 从连续视频生成主动助手对话。
+  note_en: Tracks progress in first-person video to decide when to offer guidance or stay silent. The public adapter requires the gated Llama 3.1 8B Instruct base.
+  note_zh: 跟踪第一人称视频中的任务进展，决定何时给出提示或保持沉默。公开的适配器依赖需申请访问的 Llama 3.1 8B Instruct 基座。
 - id: vispeak
   name: ViSpeak
-  title: 'ViSpeak: Visual Instruction Feedback in Streaming Video'
+  title: 'ViSpeak: Visual Instruction Feedback in Streaming Videos'
   date: 2025-03
-  venue: ''
+  venue: ICCV'25
   org: ''
-  status: paper_only
+  status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2503.12769
+    code: https://github.com/HumanMLLM/ViSpeak
+    hf: https://huggingface.co/fushh7/ViSpeak-s3
   sections:
   - when-to-speak
-  note_en: Visual instruction feedback determining when/what to speak in streams.
-  note_zh: 视觉指令反馈，决定流中何时/说什么。
+  note_en: The stage-three checkpoint learns to respond to visual instructions, such as greeting a user who waves at the camera.
+  note_zh: 第三阶段权重学会根据视觉指令回应，例如看到用户对镜头挥手时主动问候。
 - id: streamingvlm
   name: StreamingVLM
   title: 'StreamingVLM: Real-Time Understanding for Infinite Video Streams'
   date: 2025-10
-  venue: ''
-  org: ''
-  status: paper_only
+  venue: ICLR'26
+  org: MIT / NVIDIA
+  status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2510.09608
+    web: https://hanlab.mit.edu/projects/streamingvlm
+    code: https://github.com/mit-han-lab/streaming-vlm
+    hf: https://huggingface.co/mit-han-lab/StreamingVLM
   sections:
   - when-to-speak
-  note_en: Realtime VLM designed for infinite streaming video understanding.
-  note_zh: 面向无限流视频理解的实时 VLM。
+  note_en: Learns per-second commentary with an ellipsis for silence. The KV cache retains a short window of video and a longer history of text.
+  note_zh: 按秒学习生成解说词，用省略号表示沉默。KV 缓存保留较短的视频窗口和较长的文本历史。
 - id: livestar
   name: LiveStar
-  title: 'LiveStar: Live Streaming Assistant for Real-World Videos'
+  title: 'LiveStar: Live Streaming Assistant for Real-World Online Video Understanding'
   date: 2025-11
-  venue: ''
+  venue: NeurIPS'25
   org: ''
-  status: paper_only
+  status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2511.05299
+    code: https://github.com/sotayang/LiveStar
+    hf: https://huggingface.co/yzy666/LiveStar_8B
   sections:
   - when-to-speak
-  note_en: Live streaming assistant deciding commentary timing in the wild.
-  note_zh: 直播助手，在真实场景决定解说时机。
+  note_en: Streaming verification decoding uses a single forward pass to decide whether to update the narration or remain silent.
+  note_zh: 流式验证解码用一次前向计算判断是否需要更新解说，或继续保持沉默。
 - id: streamo
   name: Streamo
-  title: 'Streamo: Streaming Video Instruction Tuning'
+  title: 'Streaming Video Instruction Tuning'
   date: 2025-12
   venue: ''
-  org: ''
-  status: paper_only
+  org: Hong Kong Baptist University / Tencent
+  status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2512.21334
+    web: https://jiaerxia.github.io/Streamo/
+    code: https://github.com/maifoundations/Streamo
+    hf: https://huggingface.co/JiaerX/Streamo_3B
   sections:
   - when-to-speak
-  note_en: Instruction tuning recipe for streaming video interaction models.
-  note_zh: 流式视频交互模型的指令微调配方。
+  note_en: The 3B model predicts response-state tokens to stay silent, wait for more visual evidence or respond as the video unfolds.
+  note_zh: 3B 模型随视频流预测回应状态 token，决定保持沉默、等待更多画面证据或立即回答。
 - id: proact-vl
   name: Proact-VL
   title: 'Proact-VL: A Proactive VideoLLM for Real-Time AI Companions'
@@ -901,18 +954,21 @@ entries:
   note_zh: 面向实时陪伴介入的主动 VideoLLM。
 - id: egospeak
   name: EgoSpeak
-  title: 'EgoSpeak: Learning When to Speak for Egocentric Conversational Assistants'
+  title: 'EgoSpeak: Learning When to Speak for Egocentric Conversational Agents in the Wild'
   date: 2025-02
-  venue: ''
-  org: ''
-  status: paper_only
+  venue: NAACL Findings'25
+  org: Yonsei University / NCSOFT
+  status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2502.14892
+    web: https://jun297.github.io/EgoSpeak/
+    code: https://github.com/jun297/EgoSpeak
+    hf: https://huggingface.co/kjunh/EgoSpeak
   sections:
   - when-to-speak
-  note_en: Learns speaking timing for egocentric wearable assistants.
-  note_zh: 学习第一人称可穿戴助手的发言时机。
+  note_en: Predicts when the camera wearer will start speaking from first-person audio and video. The released models predict timing, not the words to say.
+  note_zh: 根据第一人称音视频预测相机佩戴者何时开始说话。公开模型只预测发言时机，不生成发言内容。
 - id: streamchat
   name: StreamChat
   title: 'StreamChat: Chatting with Streaming Video'
@@ -923,41 +979,45 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2412.08646
+    web: https://jihaonew.github.io/projects/streamchat.html
   sections:
-  - when-to-speak
-  note_en: Chat interface over streaming video with response timing control.
-  note_zh: 流式视频聊天接口，含回应时机控制。
+  - streaming-video-qa
+  note_en: After a user asks a question, each decoding step attends to the latest video frames so the answer can reflect changes during generation.
+  note_zh: 用户提问后，每个解码步骤都关注最新视频帧，让回答反映生成过程中发生的变化。
 - id: videochat-online
   name: VideoChat-Online
   title: 'Online Video Understanding: OVBench and VideoChat-Online'
   date: 2025-01
   venue: ''
-  org: ''
-  status: paper_only
+  org: MCG-NJU
+  status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2501.00584
+    code: https://github.com/MCG-NJU/VideoChat-Online
+    hf: https://huggingface.co/MCG-NJU/VideoChatOnline-4B
   sections:
-  - when-to-speak
-  note_en: Online video chat model and OVBench for streaming interaction.
-  note_zh: 在线视频聊天模型与 OVBench 流式交互评测。
+  - streaming-video-qa
+  note_en: A pyramid memory bank retains visual details at multiple time scales for questions asked during playback. The model has no built-in proactive trigger.
+  note_zh: 金字塔记忆库以多种时间尺度保留视觉细节，供视频播放中提问时使用。模型没有内置的主动回应触发机制。
 - id: rekv
   name: ReKV
-  title: Streaming Video Question-Answering with In-context Knowledge Retrieval
+  title: 'Streaming Video Question-Answering with In-context Video KV-Cache Retrieval'
   date: 2025-03
-  venue: ''
+  venue: ICLR'25
   org: ''
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2503.00540
+    code: https://github.com/Becomebright/ReKV
   sections:
-  - when-to-speak
-  note_en: Streaming VQA with in-context retrieval guiding answer timing.
-  note_zh: 流式视频问答，上下文检索引导回答时机。
+  - streaming-video-qa
+  note_en: A training-free method for existing video LLMs. It offloads video KV caches as frames arrive and retrieves relevant entries when the user asks a question.
+  note_zh: 无需训练即可接入现有视频大模型。接收视频帧时将 KV 缓存移出显存，用户提问后再检索相关内容。
 - id: assistpda
   name: AssistPDA
-  title: 'AssistPDA: An Online Video Surveillance Assistant'
+  title: 'AssistPDA: An Online Video Surveillance Assistant for Video Anomaly Prediction, Detection, and Analysis'
   date: 2025-03
   venue: ''
   org: ''
@@ -967,26 +1027,28 @@ entries:
     arxiv: https://arxiv.org/abs/2503.21904
   sections:
   - when-to-speak
-  note_en: Online surveillance assistant that speaks on detected events.
-  note_zh: 在线监控助手，在检测到事件时发言。
+  note_en: A threshold on the streaming EOS probability triggers anomaly forecasts or alerts. The model answers follow-up questions about the event on demand.
+  note_zh: 根据流式 EOS 概率阈值触发异常事件预警或告警，用户追问时再分析事件。
 - id: ellsa
   name: ELLSA
-  title: 'ELLSA: Native Multimodal Full-Duplex Speech and Action'
+  title: 'End-to-end Listen, Look, Speak and Act'
   date: 2025-10
-  venue: ''
+  venue: ICLR'26
   org: Tsinghua / ByteDance
-  status: open_weights
+  status: code_only
   star: false
   links:
+    arxiv: https://arxiv.org/abs/2510.16756
     code: https://github.com/bytedance/SALMONN/tree/ELLSA
     hf: https://huggingface.co/tsinghua-ee/ELLSA
   sections:
   - embodied-duplex
-  note_en: Native multimodal full-duplex model coupling speech with actions.
-  note_zh: 原生多模态全双工，耦合语音与动作。
+  - embodied-interjections
+  note_en: Answers questions while acting but cancels the action on a spoken stop command. The ELLSA checkpoint is public; the published inference setup also requires gated Llama 3.1 8B Instruct.
+  note_zh: 执行动作时可同时回答问题，听到停止指令则取消动作。ELLSA 权重已公开，官方推理流程还需申请访问 Llama 3.1 8B Instruct。
 - id: vita-e
   name: VITA-E
-  title: 'VITA-E: Embodied Dual-Model Active/Listening Interaction'
+  title: 'VITA-E: Natural Embodied Interaction with Concurrent Seeing, Hearing, Speaking, and Acting'
   date: 2025-10
   venue: ''
   org: Tencent / VITA
@@ -998,11 +1060,12 @@ entries:
     hf: https://huggingface.co/VITA-MLLM/VITA-E
   sections:
   - embodied-duplex
-  note_en: Active/Listening dual models with model-as-controller for robots.
-  note_zh: Active/Listening 双模型，模型作机器人控制器。
+  - embodied-interjections
+  note_en: While the active model executes a task, a listening model monitors new commands. Robot trials include spoken task switches and emergency stops.
+  note_zh: 执行模型操作机器人时，监听模型持续接收新指令。实机测试涵盖用语音切换任务和紧急停止。
 - id: roboego
   name: RoboEgo
-  title: 'RoboEgo System Card: Omnimodal Model with Native Ego Interaction'
+  title: 'RoboEgo System Card: An Omnimodal Model with Native Full Duplexity'
   date: 2025-06
   venue: ''
   org: Cofe AI
@@ -1012,67 +1075,78 @@ entries:
     arxiv: https://arxiv.org/abs/2506.01934
   sections:
   - embodied-duplex
-  note_en: Omnimodal ego robot model with native interactive speech–action loops.
-  note_zh: Omni 第一人称机器人模型，原生语音–动作交互环。
+  note_en: Separate decoders generate speech, text and robot actions from a shared state. The public FLM-Audio variant covers audio and language, not the full robot model.
+  note_zh: 独立解码器从共享状态生成语音、文本和机器人动作。已公开的 FLM-Audio 是音频语言版本，并非完整的机器人模型。
 - id: mira
   name: MIRA
-  title: 'MIRA: Real-Time Full-Duplex Human-Robot Interaction'
+  title: 'MIRA: Real-Time Full-Duplex Human-Robot Interaction for Embodied Companions'
   date: 2026-09
   venue: ''
-  org: ''
+  org: IDEA / Astribot
   status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2609.24547
+    web: https://gagajian.github.io/MIRA/
   sections:
   - embodied-duplex
-  note_en: Realtime full-duplex human–robot speech and behaviour interaction.
-  note_zh: 实时全双工人机语音与行为交互。
+  note_en: A fast gate can stop speech and gestures during a user interruption. A slower dialogue policy decides whether to answer or resume the interrupted response.
+  note_zh: 用户插话时，快速门控可停止播报和手势，较慢的对话策略再判断应当回答还是继续刚才的回复。
 - id: roboomni
   name: RoboOmni
-  title: 'RoboOmni: Proactive Robot Manipulation in Omni-modal Streams'
+  title: 'RoboOmni: Proactive Robot Manipulation in Omni-modal Context'
   date: 2025-10
   venue: ''
-  org: ''
-  status: paper_only
+  org: Fudan / Shanghai Innovation Institute / NUS
+  status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2510.23763
+    web: https://openmoss.github.io/RoboOmni/
+    code: https://github.com/OpenMOSS/RoboOmni
+    hf: https://huggingface.co/OpenMOSS-Team/RoboOmni
   sections:
-  - embodied-duplex
-  note_en: Proactive robot manipulation under continuous omni-modal streams.
-  note_zh: 连续 Omni 流下的主动机器人操作。
+  - embodied-instruction
+  note_en: Infers the intended action from dialogue, environmental sounds and visual cues. It can ask for clarification before acting; this is distinct from changing tasks mid-execution.
+  note_zh: 结合对话、环境声和视觉线索推断操作意图，可在行动前追问确认。这与执行中改换任务不同。
+  license: CC-BY-NC-4.0 (weights)
 - id: hear-embodied
   name: HEAR
-  title: 'HEAR: Towards the Vision-Sound-Language-Action Paradigm'
+  title: 'Towards the Vision-Sound-Language-Action Paradigm: The HEAR Framework for Sound-Centric Manipulation'
   date: 2026-03
-  venue: ''
-  org: ''
-  status: paper_only
+  venue: IJRR'26
+  org: Shanghai Jiao Tong University / University of Cambridge
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2603.16086
+    web: https://hear.irmv.top/
+    code: https://github.com/IRMVLab/HEAR
+    hf: https://huggingface.co/biubiu2/HEAR-Qwen3-Omni-30B-A3B-Instruct-Pruned
+    data: https://huggingface.co/datasets/biubiu2/OpenX-Sound
   sections:
-  - embodied-duplex
-  note_en: Vision–sound–language–action paradigm for duplex embodied agents.
-  note_zh: 视觉–声音–语言–动作范式，服务双工具身智能体。
+  - embodied-interjections
+  note_en: Streaming audio memory preserves cues between control updates. HEAR-Bench tests a spoken reset during motion and corrections conveyed by intonation. The linked weights are a backbone, not a trained control policy.
+  note_zh: 流式听觉记忆保留两次控制更新之间的声音线索。HEAR-Bench 测试运动中口头要求复位和通过语调纠正选择。所附权重是基座，并非训练好的控制策略。
 - id: streamingclaw
   name: StreamingClaw
   title: StreamingClaw Technical Report
   date: 2026-03
   venue: ''
-  org: ''
+  org: Li Auto
   status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2603.22120
+    web: https://jackyu6.github.io/StreamingClaw-Page/
   sections:
-  - embodied-duplex
-  note_en: Streaming embodied agent technical report for continuous interaction.
-  note_zh: 面向连续交互的流式具身智能体技术报告。
+  - agentic-harness
+  - when-to-speak
+  note_en: A monitoring agent watches live video for requested events and triggers alerts or tools. The report describes vision and text input with synthesized speech output.
+  note_zh: 监看智能体在实时视频中跟踪用户指定的事件，触发提醒或工具调用。报告中的系统主要接收视觉和文本输入，通过语音合成播报。
 - id: hi-robot
   name: Hi Robot
-  title: 'Hi Robot: Open-Ended Instruction Following with Hierarchical VLAs'
+  title: 'Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models'
   date: 2025-02
   venue: ICML'25
   org: Physical Intelligence
@@ -1083,8 +1157,9 @@ entries:
     web: https://www.pi.website/research/hirobot
   sections:
   - embodied-dual-vla
-  note_en: System-2 VLM handles live interjections; System-1 π0 executes actions.
-  note_zh: System-2 VLM 处理实时插话，System-1 π0 执行动作。
+  - embodied-interjections
+  note_en: A high-level VLM grounds corrections such as “that's not trash” in the current scene and revises the next instruction for the π0 controller.
+  note_zh: 高层视觉语言模型结合当前画面理解“那不是垃圾”等纠正语，并修改发给 π0 控制器的下一步指令。
 - id: helix
   name: Helix
   title: 'Helix: A Vision-Language-Action Model for Generalist Humanoid Control'
@@ -1109,14 +1184,16 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2503.14734
-    code: https://github.com/NVIDIA/Isaac-GR00T
+    code: https://github.com/NVIDIA/Isaac-GR00T/releases/tag/n1-release
+    hf: https://huggingface.co/nvidia/GR00T-N1-2B
+    blog: https://developer.nvidia.com/blog/accelerate-generalist-humanoid-robot-development-with-nvidia-isaac-gr00t-n1/
   sections:
   - embodied-dual-vla
-  note_en: 10Hz VL System-2 with 120Hz diffusion-transformer System-1 actions.
-  note_zh: 10Hz视觉语言慢系统+120Hz扩散快系统。
+  note_en: In the original N1 model, a 10 Hz vision-language module conditions a diffusion transformer that generates motor actions at 120 Hz.
+  note_zh: 初代 N1 用 10 Hz 的视觉语言模块为扩散 Transformer 提供条件，后者以 120 Hz 生成控制动作。
 - id: roboos
   name: RoboOS
-  title: 'RoboOS: Hierarchical Embodied Framework with Brain–Cerebellum Design'
+  title: 'RoboOS: A Hierarchical Embodied Framework for Cross-Embodiment and Multi-Agent Collaboration'
   date: 2025-05
   venue: ''
   org: BAAI
@@ -1131,7 +1208,7 @@ entries:
   note_zh: 显式大小脑层级，支持跨本体协作。
 - id: gemini-robotics
   name: Gemini Robotics
-  title: 'Gemini Robotics 1.5: Embodied Reasoning with Orchestrator + Action Model'
+  title: 'Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer'
   date: 2025-10
   venue: ''
   org: Google DeepMind
@@ -1145,34 +1222,38 @@ entries:
   note_zh: 编排器负责规划/工具，思考动作模型执行技能。
 - id: fast-in-slow
   name: Fast-in-Slow
-  title: 'Fast-in-Slow: Unifying Fast Manipulation within Slow Reasoning'
+  title: 'Fast-in-Slow: A Dual-System Foundation Model Unifying Fast Manipulation within Slow Reasoning'
   date: 2025-06
   venue: NeurIPS'25
-  org: ''
-  status: paper_only
-  star: false
-  links:
-    arxiv: https://arxiv.org/abs/2506.01953
-    web: https://fast-in-slow.github.io
-  sections:
-  - embodied-dual-vla
-  note_en: Fast System-1 executor embedded in final layers of slow System-2.
-  note_zh: 快 System-1 执行器嵌入慢 System-2 末层。
-- id: robodual
-  name: RoboDual
-  title: Towards Synergistic Dual-System Robotic Manipulation
-  date: 2024-10
-  venue: ''
   org: ''
   status: open_weights
   star: false
   links:
-    arxiv: https://arxiv.org/abs/2410.08001
-    code: https://github.com/OpenDriveLab/RoboDual
+    arxiv: https://arxiv.org/abs/2506.01953
+    web: https://fast-in-slow.github.io
+    code: https://github.com/CHEN-H01/Fast-in-Slow
+    hf: https://huggingface.co/chenhao01/fisvla
   sections:
   - embodied-dual-vla
-  note_en: Slow generalist + fast specialist dual-system manipulation policy.
-  note_zh: 慢通才 + 快专才双系统操作策略。
+  note_en: FiS-VLA reuses the final transformer blocks of the slower vision-language model for fast action generation. The release includes the pretrained policy.
+  note_zh: FiS-VLA 复用慢速视觉语言模型的最后几个 Transformer 层，快速生成动作。预训练策略权重已公开。
+- id: robodual
+  name: RoboDual
+  title: 'Towards Synergistic, Generalized, and Efficient Dual-System for Robotic Manipulation'
+  date: 2024-10
+  venue: ''
+  org: OpenDriveLab
+  status: open_weights
+  star: false
+  links:
+    arxiv: https://arxiv.org/abs/2410.08001
+    web: https://huggingface.co/qwbu/RoboDual-Specialist
+    code: https://github.com/OpenDriveLab/RoboDual
+    hf: https://huggingface.co/qwbu/RoboDual-OpenVLA-Generalist
+  sections:
+  - embodied-dual-vla
+  note_en: A slow OpenVLA generalist supplies task features and discretized actions to a faster diffusion specialist. The two CALVIN checkpoints are released separately.
+  note_zh: 慢速 OpenVLA 通用策略为快速扩散专用策略提供任务特征和离散动作。两套 CALVIN 权重分别发布。
 - id: yay-robot
   name: YAY Robot
   title: 'Yell At Your Robot: Improving On-the-Fly from Language Corrections'
@@ -1187,66 +1268,73 @@ entries:
     web: https://yay-robot.github.io/
   sections:
   - embodied-dual-vla
-  note_en: Spoken mid-task corrections override high-level policy in real time.
-  note_zh: 任务中口语纠正实时覆盖高层策略。
+  - embodied-interjections
+  note_en: Spoken corrections temporarily override the high-level policy and guide the low-level controller. The same corrections later train the high-level policy.
+  note_zh: 口头纠正暂时接管高层策略，直接指导底层控制器。收集到的纠正指令还用于后续微调高层策略。
 - id: onetwovla
   name: OneTwoVLA
-  title: 'OneTwoVLA: Unified VLA with Adaptive Reasoning'
+  title: 'OneTwoVLA: A Unified Vision-Language-Action Model with Adaptive Reasoning'
   date: 2025-05
-  venue: ''
+  venue: ICLR'26
   org: ''
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2505.11917
+    web: https://one-two-vla.github.io/
+    code: https://github.com/Fanqi-Lin/OneTwoVLA
+    data: https://huggingface.co/datasets/Richard-Nai/onetwovla-dataset
   sections:
-  - embodied-dual-vla
-  note_en: Adaptive reasoning/action switching inside a unified VLA model.
-  note_zh: 统一 VLA 内自适应推理/动作切换。
+  - embodied-interjections
+  note_en: A single policy accepts text corrections and switches between reasoning and acting. The robot pauses for two to three seconds during reasoning, rather than running both loops concurrently.
+  note_zh: 同一策略接收执行中的文本纠正，在推理和行动之间切换。推理期间机器人需要暂停两到三秒，并非两个控制环并发运行。
 - id: switchvla
   name: SwitchVLA
-  title: 'SwitchVLA: Execution-Aware Task Switching for Vision-Language-Action'
+  title: 'SwitchVLA: Execution-Aware Task Switching for Vision-Language-Action Models'
   date: 2025-06
   venue: ''
-  org: ''
+  org: Beijing Innovation Center of Humanoid Robotics
   status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2506.03574
+    web: https://switchvla.github.io/
   sections:
-  - embodied-dual-vla
-  note_en: Execution-aware switching enabling mid-task language interjections.
-  note_zh: 执行感知切换，支持任务中语言插话。
+  - embodied-interjections
+  note_en: When a new instruction arrives during manipulation, the policy uses the current contact phase to switch tasks without a separate planner.
+  note_zh: 操作中收到新指令时，策略根据当前接触阶段切换任务，无需独立规划器。
 - id: vlas
   name: VLAS
-  title: 'VLAS: Vision-Language-Action Model with Speech Instructions'
+  title: 'VLAS: Vision-Language-Action Model With Speech Instructions For Customized Robot Manipulation'
   date: 2025-02
   venue: ''
   org: ''
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2502.13508
+    code: https://github.com/whichwhichgone/VLAS
   sections:
-  - embodied-dual-vla
-  note_en: VLA conditioned on speech instructions for interactive robot control.
-  note_zh: 以语音指令为条件的 VLA，服务交互机器人控制。
+  - embodied-instruction
+  note_en: Uses spoken instructions and speaker identity to personalize robot actions. The experiments test instruction following, not mid-task corrections.
+  note_zh: 结合语音指令与说话人身份执行个性化操作。实验评估的是指令跟随，而非执行过程中的纠正。
 - id: duplexagent-rsi
   name: DuplexAgent-RSI
   title: 'DuplexAgent-RSI: Recursive Harness Improvement for Full-Duplex Voice Agent Collaboration'
   date: 2026-10
   venue: ''
   org: CUHK-Shenzhen / Amphion
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2610.11299
     web: https://amphionteam.github.io/DuplexAgent-RSI-Demo/
+    code: https://github.com/AmphionTeam/DuplexAgent-RSI
   sections:
   - agentic-harness
   - dual-open
-  note_en: Six editable harness modules for duplex-plus-delegation; a closed RSI loop revises them from timed failure traces. Demo available; code not yet released.
-  note_zh: 双工加委派的六个可编辑 Harness 模块；闭环 RSI 据定时失败轨迹修订。有演示页，代码尚未公开。
+  note_en: Six editable harness modules coordinate duplex speech and delegation. The November code release includes the simulator and a loop that revises the harness from timed failure traces.
+  note_zh: 六个可编辑 Harness 模块协调双工对话与委派。11 月发布的代码包含模拟器，以及根据带时间戳的失败轨迹迭代 Harness 的闭环。
 - id: persist-memory
   name: PERSIST
   title: 'PERSIST: Who-What-When Memory Across Sessions for Full-Duplex Spoken Dialogue'
@@ -1295,7 +1383,7 @@ entries:
   note_zh: 端到端流式框架，共享 LLM 表征经 Joint Refined Head 驱动语音与面部支路；含 JAVIS-Syn 语料。
 - id: ellsa-2
   name: ELLSA 2
-  title: 'ELLSA 2: Full-Duplex Interaction with Speech, Expressions and Gestures'
+  title: 'Full-Duplex Interaction with Speech, Expressions and Gestures'
   date: 2026-10
   venue: ''
   org: Tsinghua / ByteDance
@@ -1327,3 +1415,276 @@ entries:
   - agentic-memory
   note_en: 4B streaming video LLM with proactive hierarchical caption memory and state-transition learning; OneStreamer-1M training set spans over one million records.
   note_zh: 4B 流式视频 LLM，含主动分层字幕记忆与状态转移学习；OneStreamer-1M 训练集约百万条记录。
+- id: duopra
+  name: Duopra
+  title: 'Duopra: From Full-Duplex Conversation to Full-Duplex Agency'
+  date: 2026-11
+  status: code_only
+  links:
+    arxiv: https://arxiv.org/abs/2611.25773
+    code: https://github.com/cyChen2003/duopra
+    hf: https://huggingface.co/Chechen123/Duopra
+  sections:
+  - duplex-tdm
+  - agentic-native
+  - duplex-alignment
+  note_en: One policy decides floor state, spoken words and unvoiced actions each second. Delegation is an optional tool on the same channel. Training code is public; checkpoint access is gated.
+  note_zh: 同一策略按秒决定轮次状态、说出的词和不发声的动作。后台委派只是同一通道中的可选工具。训练代码公开，权重需接受访问条件。
+- id: heard-enough-to-act
+  name: Heard Enough to Act
+  title: 'Heard Enough to Act: Early Tool Calling in Spoken Dialogue Systems'
+  date: 2026-10
+  org: NTU / AI Singapore
+  status: paper_only
+  links:
+    arxiv: https://arxiv.org/abs/2610.34653
+  sections:
+  - agentic-native
+  - low-latency
+  note_en: Synthetic dialogues label the earliest audio prefix that identifies a tool and all required arguments. A chunk-level policy marks readiness for a downstream call formatter.
+  note_zh: 在合成对话中标注最早能确定工具及全部必填参数的语音前缀。分块策略判断何时信息足够，再由下游模块组装调用。
+- id: apriel-voice-27b
+  name: Apriel Voice 27B Preview
+  title: 'Apriel Voice 27B Preview: An Open Model for Speech, Reasoning, and Tool Use'
+  date: 2026-10
+  org: ServiceNow
+  status: open_weights
+  links:
+    arxiv: https://arxiv.org/abs/2610.40738
+    hf: https://huggingface.co/ServiceNow-AI/Apriel-Voice-27B-preview
+  sections:
+  - agentic-native
+  - bb-audio-understanding
+  note_en: Maps speech into a Gemma 4 backbone and generates text or structured tool calls. Turn control and speech synthesis remain application responsibilities.
+  note_zh: 将语音映射到 Gemma 4 主干，生成文本或结构化工具调用。轮次控制和语音合成由应用层负责。
+- id: l3voice-4b
+  name: L3Voice-4B
+  title: 'Mid-Layer Speech Alignment: From 2.4-Second Closed-Form Ridge to Local Full-Duplex Tool-Using Voice Agents'
+  date: 2026-12
+  status: open_weights
+  links:
+    arxiv: https://arxiv.org/abs/2612.14970
+    code: https://github.com/aswincsekar/l3-voice
+    hf: https://huggingface.co/aswincsekar/L3Voice-4B
+  sections:
+  - duplex-engineered
+  - agentic-harness
+  note_en: The released bridge injects Whisper encoder features into layer 3 of a frozen Qwen3.5-4B. A local MLX runtime handles echo cancellation, interruptions and asynchronous tools.
+  note_zh: 开放的桥接层将 Whisper 编码特征注入冻结的 Qwen3.5-4B 第三层。本地 MLX 运行时配合系统回声消除处理打断和异步工具调用。
+- id: cpm-o-desktop
+  name: CPM-o Desktop
+  title: OpenBMB Desktop Interaction Harness for Full-Duplex Speech and Background Agents
+  date: 2026-12
+  org: OpenBMB
+  status: code_only
+  links:
+    code: https://github.com/OpenBMB/CPM-o-Desktop
+    web: https://openbmb.cn/en/application/cpm-o-desktop
+    docs: https://openbmb.cn/docs/en/applications/cpmo-desktop/reference/config
+  sections:
+  - agentic-harness
+  - dual-open
+  note_en: Pairs a realtime speech endpoint with a separately configured task model or coding agent. The runtime controls permissions and returns a short spoken summary while keeping full results on screen.
+  note_zh: 将实时语音端点与独立配置的任务模型或编程智能体配对。运行时管理权限，向前台回传简短口播，完整结果保留在屏幕上。
+- id: project-alicization
+  name: ALICE / Project Alicization
+  title: 'Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech'
+  date: 2026-12
+  status: code_only
+  links:
+    arxiv: https://arxiv.org/abs/2612.28911
+    code: https://github.com/kkcc-1/Alicization
+    hf: https://huggingface.co/kkcc-x/Alice-Live
+  sections:
+  - agentic-harness
+  - agentic-memory
+  - duplex-engineered
+  note_en: Drafts speech speculatively but waits for the user to yield before external writes. Longer tasks use ACP. The linked weights cover TTS adapters and a style tagger, not the entire agent.
+  note_zh: 可提前起草回复，但等用户交出发言权后才执行外部写操作，长任务通过 ACP 委派。所附权重为 TTS 适配器与风格分类器，并非整个智能体。
+- id: skydive
+  name: Skydive
+  title: OpenAI Skydive for Real-Time Desktop Control
+  date: 2026-12
+  org: OpenAI
+  status: closed
+  links:
+    blog: https://openai.com/index/meet-skydive/
+    docs: https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows
+  sections:
+  - agentic-computer-use
+  - industry-openai
+  note_en: Can act before the user finishes speaking and follow corrections during execution. The documented feedback is on-screen text and annotations. This demonstrates concurrent listening and acting, not simultaneous listening and speaking.
+  note_zh: 用户话未说完即可开始操作，执行中可继续接收纠正。官方展示的反馈是屏幕文字与标注，证明的是边听边做，不能据此推断同时听说。
+- id: amphionlive-voicecontrol
+  name: AmphionLive-VoiceControl-9B
+  title: AmphionLive Streaming Voice Control for Desktop Actions
+  date: 2026-12
+  org: Amphion
+  status: open_weights
+  links:
+    code: https://github.com/AmphionTeam/AmphionLive
+    hf: https://huggingface.co/AmphionLive/AmphionLive-VoiceControl-9B
+  sections:
+  - agentic-computer-use
+  - agentic-native
+  note_en: The Dec 16 checkpoint listens every 80 ms but generates tool calls and display text at decoder speed. Its yield head stays active during generation; unlike AmphionLive-1.0 it has no Talker.
+  note_zh: 12 月 16 日发布的权重每 80 ms 接收音频，按解码器速度生成工具调用和屏幕文本，生成时仍检测打断。与 AmphionLive-1.0 不同，本版不含 Talker。
+- id: miniskydive
+  name: MiniSkydive
+  title: 'MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction'
+  date: 2026-12
+  org: MiG-NJU
+  status: code_only
+  links:
+    arxiv: https://arxiv.org/abs/2612.35593
+    code: https://github.com/MiG-NJU/MiniSkydive
+  sections:
+  - agentic-computer-use
+  - agentic-harness
+  - agentic-memory
+  note_en: Separates continuous speech and screen perception from interruptible GUI execution. Fast actions and slower planning share one model context with on-demand recall of raw history.
+  note_zh: 将持续语音与屏幕感知同可打断的 GUI 执行解耦。快速动作和慢速规划共享同一模型上下文，按需回看原始历史。
+- id: skydive-neo
+  name: Skydive-Neo
+  title: 'Skydive-Neo: An Open-Source Native Full-Duplex Voice Computer-Use Agent'
+  date: 2026-12
+  status: paper_only
+  links:
+    arxiv: https://arxiv.org/abs/2612.36607
+  sections:
+  - agentic-computer-use
+  - low-latency
+  note_en: A causal audio adapter connects speech and GUI observations to a frozen VLM for action decoding. The paper reports synthesized-voice OSWorld trials; public code and weights could not be verified.
+  note_zh: 通过因果音频适配器将语音与 GUI 观测接入冻结 VLM 以解码动作。论文的 OSWorld 测试使用合成语音；尚未核实公开代码与权重。
+- id: zpfly-omni
+  name: ZPFly-Omni
+  title: ZPFly-Omni Streaming Multimodal Dialogue with Spoken Tool Calling
+  date: 2026-11
+  status: open_weights
+  links:
+    hf: https://huggingface.co/AustinZhang/ZPFly-Omni
+  sections:
+  - duplex-tdm
+  - streaming-omni-assistants
+  - agentic-native
+  note_en: Realtime-Venus-Omni adaptation for English and Chinese. One-second audio chunks, visual context and tool calls share the same front-end.
+  note_zh: 基于 Realtime-Venus-Omni 适配的中英双语模型，在同一前台处理一秒语音块、视觉上下文与工具调用。
+- id: duo-reciprocal
+  name: Duo v1
+  title: 'Duo: A Reciprocal World Model for Full-Duplex Interaction'
+  date: 2026-11
+  org: inclusionAI
+  status: open_weights
+  links:
+    arxiv: https://arxiv.org/abs/2611.15131
+    web: https://duo-v1.github.io/
+    code: https://github.com/inclusionAI/Duo
+    hf: https://huggingface.co/inclusionAI/Duo-1.0-causal-base
+  sections:
+  - streaming-omni-assistants
+  - duplex-tdm
+  note_en: An Intent model decides how to participate while Realization generates causal audio and video chunks. Both sides can act at once. This is distinct from MiniCPM-Duo.
+  note_zh: Intent 模型决定如何参与交互，Realization 按因果分块生成音视频，双方可同时行动。与 MiniCPM-Duo 是不同项目。
+- id: aura-streaming-2
+  name: AURA 2.0 (Video)
+  title: 'Beyond Answering: Learning to Speak First and Act in Streaming Video'
+  date: 2026-11
+  status: open_weights
+  links:
+    arxiv: https://arxiv.org/abs/2611.17048
+    web: https://aurateam2026.github.io/Aura-2.0/
+    code: https://github.com/aurateam2026/Aura2.0
+    hf: https://huggingface.co/aurateam/AURA_2
+  sections:
+  - when-to-speak
+  - streaming-omni-assistants
+  note_en: Can initiate a conversation from live visual cues and replace an ongoing response when the scene changes. Speech is supplied by external ASR and TTS.
+  note_zh: 可根据实时画面主动发起对话，场景变化时还可替换正在播报的回复。语音链路使用外部 ASR 与 TTS。
+- id: mirage
+  name: MIRAGE
+  title: 'MIRAGE: Unlocking Proactive Video Understanding from Image Streams'
+  date: 2026-12
+  org: Kyutai
+  status: open_weights
+  links:
+    arxiv: https://arxiv.org/abs/2612.11602
+    blog: https://kyutai.org/blog/2026-12-08-mirage/
+    code: https://github.com/kyutai-labs/mirage
+    hf: https://huggingface.co/kyutai/mirage-Qwen3.5-9B
+  sections:
+  - when-to-speak
+  note_en: Predicts reply or silence on each incoming frame using cross-attention. The model consumes images and text; the demo gets its voice from Unmute.
+  note_zh: 借助交叉注意力逐帧决定回复还是保持沉默。模型接收图像和文本，演示中的语音来自 Unmute。
+- id: blip-live-jev
+  name: BLIP-Live-Jev
+  title: 'BLIP-Live-Jev: Learning Jev-Style Response Decision Controller for Proactive Streaming Video Assistance'
+  date: 2026-12
+  org: Salesforce
+  status: open_weights
+  links:
+    arxiv: https://arxiv.org/abs/2612.07612
+    code: https://github.com/SalesforceAIResearch/BLIPLiveJev
+    hf: https://huggingface.co/Salesforce/BLIP-Live-Jev
+  sections:
+  - when-to-speak
+  note_en: 'A controller, not an answer generator: it predicts Silence, Hold or Response and selects when to invoke a separate model.'
+  note_zh: '开放的是决策控制器：预测 Silence、Hold 或 Response，确定何时调用独立的回答模型，本身不生成答案。'
+- id: movens-live
+  name: Movens-Live
+  title: 'Movens-Live: Humanoid Full-Duplex Interaction with Concurrent Speech and Whole-Body Motion'
+  date: 2026-12
+  status: open_weights
+  links:
+    arxiv: https://arxiv.org/abs/2612.33213
+    code: https://github.com/yediong/Movens-Live
+    hf: https://huggingface.co/Tinghong-Ye66/Movens-Live
+  sections:
+  - embodied-duplex
+  - embodied-interjections
+  - streaming-omni-assistants
+  note_en: Speech and motion share audiovisual perception but keep separate memories. Writing behaviour states back reduces premature takeovers. Cross-event transition learning smooths motion when a new spoken instruction interrupts it. Requires Qwen2.5-Omni-3B.
+  note_zh: 语音与动作共享视听感知，分别维护记忆。行为状态回写减少过早接管，跨事件过渡学习让新语音指令打断当前动作时的切换更平滑。权重需搭配 Qwen2.5-Omni-3B。
+- id: embodied-interaction-policy
+  name: EIP
+  title: 'Embodied Interaction Policy: A Unified Model for Full-Duplex Human-Robot Interaction'
+  date: 2026-11
+  org: Sichuan University / IDEA / Astribot
+  status: code_only
+  links:
+    arxiv: https://arxiv.org/abs/2611.27327
+    web: https://youqiang-gui.github.io/EIP/
+    code: https://github.com/Youqiang-Gui/EIP
+  sections:
+  - embodied-duplex
+  - expressive
+  note_en: Joint attention couples speech and motion experts to coordinate gestures during listening, speaking and interruptions. Training and offline inference code require external checkpoints.
+  note_zh: 通过联合注意力耦合语音与动作专家，在听、说及打断时协调手势。已发布训练和离线推理代码，需另备权重。
+- id: shine-talk2switch
+  name: SHINE / Talk2Switch
+  title: 'Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent'
+  date: 2026-12
+  org: Tsinghua University
+  status: paper_only
+  links:
+    arxiv: https://arxiv.org/abs/2612.37610
+    web: https://geyi-fan.github.io/Talk2Switch/
+  sections:
+  - embodied-interjections
+  - agentic-harness
+  - bench-state
+  note_en: A versioned task manager rejects stale plans after spoken revisions. Talk2Switch tests whether a robot can switch goals from the physical state left by earlier actions, without resetting.
+  note_zh: 用户口头改动要求后，带版本的任务管理器拒绝过期计划。Talk2Switch 测试机器人能否从先前动作留下的物理状态切换目标，无需重置环境。
+- id: emip
+  name: EMIP
+  title: 'EMIP: Embodied Multi-Party Interaction Platform'
+  date: 2026-11
+  status: code_only
+  links:
+    arxiv: https://arxiv.org/abs/2611.29333
+    code: https://github.com/AI-Humans-Lab/EMIP-Embodied-Multi-Party-Interaction-Platform
+  sections:
+  - multiparty
+  - embodied-duplex
+  - agentic-frameworks
+  note_en: Shared virtual environment for humans and agents to talk and act concurrently. MCP interfaces expose observations, actions and audio I/O; this is a platform, not a robot checkpoint.
+  note_zh: 支持多人和多个智能体边说边行动的共享虚拟环境。MCP 接口提供观测、动作与音频输入输出，发布的是实验平台而非机器人权重。

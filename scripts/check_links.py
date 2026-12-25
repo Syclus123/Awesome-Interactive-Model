@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check README anchors and optionally probe HTTP status of links."""
+"""Check local documentation links and optionally probe source URLs."""
 from __future__ import annotations
 
 import argparse
@@ -10,42 +10,55 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+DOCUMENTS = ("README.md", "README_zh.md", "docs/survey.md", "docs/survey_zh.md")
 
 
 def extract_anchors(text: str) -> set[str]:
     return set(re.findall(r'<a id="([^"]+)"></a>', text))
 
 
-def extract_toc_links(text: str) -> list[str]:
-    return re.findall(r"\]\(#([a-zA-Z0-9\-]+)\)", text)
-
-
 def extract_urls(text: str) -> list[str]:
-    return re.findall(r"https?://[^\s\)\]]+", text)
+    return [
+        url for url in re.findall(r"\]\((https?://[^\s)]+)\)", text)
+        if not url.startswith("https://img.shields.io/")
+    ]
 
 
 def check_anchors(path: Path) -> list[str]:
+    if not path.is_file():
+        return [f"Missing document: {path.name}"]
     text = path.read_text(encoding="utf-8")
-    anchors = extract_anchors(text)
-    refs = extract_toc_links(text)
-    missing = [r for r in refs if r not in anchors]
-    return [f"{path.name}: TOC link #{m} has no <a id>" for m in missing]
+    errors = []
+    anchors = {path.resolve(): extract_anchors(text)}
+    for link in re.findall(r"\]\(([^)\s]+)\)", text):
+        if "://" in link:
+            continue
+        file, _, fragment = link.partition("#")
+        target = (path.parent / file).resolve() if file else path.resolve()
+        if not target.is_file():
+            errors.append(f"{path.name}: missing target {link}")
+        elif fragment:
+            if target not in anchors:
+                anchors[target] = extract_anchors(target.read_text(encoding="utf-8"))
+            if fragment not in anchors[target]:
+                errors.append(f"{path.name}: missing anchor {link}")
+    return errors
 
 
 def probe(url: str, timeout: float = 10.0) -> int | None:
-    try:
-        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "AwesomeIM-LinkCheck/0.1"})
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return resp.status
-    except urllib.error.HTTPError as e:
-        return e.code
-    except Exception:  # noqa: BLE001
+    for method in ("HEAD", "GET"):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "AwesomeIM-LinkCheck/0.1"})
+            req = urllib.request.Request(url, method=method, headers={"User-Agent": "AwesomeIM-LinkCheck/0.1"})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.status
-        except Exception:  # noqa: BLE001
-            return None
+        except urllib.error.HTTPError as exc:
+            # Some publishers reject HEAD even for a public article.
+            if method == "GET" or exc.code not in (403, 405, 500, 501, 502):
+                return exc.code
+        except OSError:
+            if method == "GET":
+                return None
+    return None
 
 
 def main() -> int:
@@ -54,30 +67,19 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=50)
     args = parser.parse_args()
 
-    errors = []
-    for name in ("README.md", "README_zh.md"):
-        path = ROOT / name
-        if not path.exists():
-            print(f"SKIP {name} (not built yet)")
-            continue
-        errors.extend(check_anchors(path))
+    paths = [ROOT / name for name in DOCUMENTS]
+    errors = [error for path in paths for error in check_anchors(path)]
 
-    if args.http:
-        urls = []
-        for name in ("README.md",):
-            path = ROOT / name
-            if path.exists():
-                urls.extend(extract_urls(path.read_text(encoding="utf-8")))
-        # unique, prefer github/arxiv/hf
-        seen = []
-        for u in urls:
-            u = u.rstrip(".,;")
-            if u not in seen:
-                seen.append(u)
-        for u in seen[: args.limit]:
+    if args.http and not errors:
+        urls = dict.fromkeys(
+            url for path in paths for url in extract_urls(path.read_text(encoding="utf-8"))
+        )
+        for u in list(urls)[: args.limit]:
             code = probe(u)
-            if code is None or code >= 400:
-                print(f"BAD {code}: {u}")
+            if code in (404, 410):
+                errors.append(f"MISSING {code}: {u}")
+            elif code is None or code >= 400:
+                errors.append(f"UNVERIFIED {code}: {u}")
             else:
                 print(f"OK  {code}: {u[:80]}")
 
@@ -85,7 +87,7 @@ def main() -> int:
         for e in errors:
             print(e, file=sys.stderr)
         return 1
-    print("Anchor checks passed.")
+    print("Documentation link checks passed.")
     return 0
 
 

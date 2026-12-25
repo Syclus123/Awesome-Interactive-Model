@@ -1,10 +1,10 @@
 entries:
 - id: wavchat
   name: WavChat
-  title: A survey of spoken dialogue models
+  title: 'WavChat: A Survey of Spoken Dialogue Models'
   date: 2024-11
   venue: ''
-  org: CUHK / collaborators
+  org: Zhejiang University / Microsoft / Alibaba Group / Tencent YouTu Lab
   status: code_only
   star: true
   links:
@@ -12,11 +12,12 @@ entries:
     code: https://github.com/jishengpeng/WavChat
   sections:
   - surveys-spoken
-  note_en: Landmark survey of cascaded vs end-to-end spoken dialogue, streaming/duplex, datasets and benchmarks.
-  note_zh: 口语对话模型综述里程碑，覆盖级联与端到端、流式/双工、数据与评测。
+  - related-lists
+  note_en: Compares cascaded and end-to-end spoken dialogue models, covering streaming, duplex interaction, training data and evaluation.
+  note_zh: 对比级联与端到端口语对话模型，涵盖流式处理、双工交互、训练数据与评测。
 - id: speechlm-survey
   name: SpeechLM Survey
-  title: 'Recent advances in speech language models: a survey'
+  title: 'Recent Advances in Speech Language Models: A Survey'
   date: 2024-10
   venue: ACL 2025
   org: ''
@@ -24,42 +25,46 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2410.03751
+    web: https://aclanthology.org/2025.acl-long.682/
     code: https://github.com/dreamtheater123/Awesome-SpeechLM-Survey
   sections:
   - surveys-spoken
-  note_en: ACL 2025 survey of SpeechLMs that take/generate speech end-to-end.
-  note_zh: ACL 2025 SpeechLM 综述，聚焦端到端语音输入输出语言模型。
+  - related-lists
+  note_en: Reviews speech tokenizers, language models and vocoders, along with training and evaluation for end-to-end speech interaction.
+  note_zh: 综述语音分词器、语言模型和声码器，以及端到端语音交互系统的训练与评测。
 - id: speechllm-survey
   name: SpeechLLM Survey
-  title: A survey on speech large language models
+  title: A Survey on Speech Large Language Models for Understanding
   date: 2024-10
-  venue: ''
+  venue: IEEE Journal of Selected Topics in Signal Processing
   org: SJTU / AISpeech
   status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2410.18908
+    web: https://doi.org/10.1109/JSTSP.2025.3640535
   sections:
   - surveys-spoken
-  note_en: Broad SpeechLLM taxonomy spanning understanding and generation.
-  note_zh: 覆盖理解与生成的 SpeechLLM 分类综述。
+  note_en: Surveys speech understanding through feature extraction, cross-modal fusion and LLM inference.
+  note_zh: 从特征提取、跨模态信息融合和大模型推理三个阶段梳理语音理解方法。
 - id: slm-landscape
   name: SLM Landscape
-  title: 'On the landscape of spoken language models: a comprehensive survey'
+  title: 'On The Landscape of Spoken Language Models: A Comprehensive Survey'
   date: 2025-04
-  venue: ''
+  venue: TMLR 2025
   org: ''
   status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2504.08528
+    web: https://openreview.net/forum?id=BvxaP3sVbA
   sections:
   - surveys-spoken
-  note_en: Landscape view of spoken LMs across architectures and interaction modes.
-  note_zh: 从架构与交互形态梳理口语语言模型全景。
+  note_en: Compares speech-only models, joint speech–text models and text LMs equipped with speech encoders.
+  note_zh: 对比纯语音语言模型、语音与文本联合模型，以及接入语音编码器的文本语言模型。
 - id: llm-meets-speech
   name: LLM-Meets-Speech
-  title: 'When LLMs meet speech: a survey on integration pathways'
+  title: 'When Large Language Models Meet Speech: A Survey on Integration Approaches'
   date: 2025-02
   venue: ''
   org: ''
@@ -71,24 +76,9 @@ entries:
   - surveys-spoken
   note_en: Survey of how LLMs are integrated with speech understanding and generation.
   note_zh: 综述大模型与语音理解/生成的融合路径。
-- id: tico-survey
-  name: TiCo Survey
-  title: Spoken dialogue model survey (TiCo / Spoken-Dialogue-Model-Survey)
-  date: 2026-03
-  venue: ''
-  org: ''
-  status: code_only
-  star: false
-  links:
-    arxiv: https://arxiv.org/abs/2603.22267
-    code: https://github.com/ga642381/Spoken-Dialogue-Model-Survey
-  sections:
-  - surveys-spoken
-  note_en: Updated spoken-dialogue survey companion to Speech-Trident resources.
-  note_zh: 口语对话模型更新综述，与 Speech-Trident 资源互补。
 - id: audio-reasoning
   name: AudioReasoning
-  title: 'Audio reasoning with large models: a survey'
+  title: 'A Survey of Audio Reasoning in Multimodal Foundation Models'
   date: 2026-05
   venue: ''
   org: ''
@@ -102,7 +92,7 @@ entries:
   note_zh: 超越纯转写问答的音频推理综述。
 - id: sparks-lam
   name: Sparks-LAM
-  title: 'Sparks of large audio models: a survey and outlook'
+  title: 'Sparks of Large Audio Models: A Survey and Outlook'
   date: 2023-08
   venue: ''
   org: ''
@@ -116,9 +106,9 @@ entries:
   note_zh: AudioLM 之后早期的大音频模型综述与展望。
 - id: fd-slm-survey
   name: FD-SLM Survey
-  title: 'From turn-taking to synchronous dialogue: a survey of full-duplex spoken language models'
+  title: 'From Turn-Taking to Synchronous Dialogue: A Survey of Full-Duplex Spoken Language Models'
   date: 2025-09
-  venue: ICASSP 2026 (under review)
+  venue: ''
   org: ''
   status: code_only
   star: true
@@ -127,26 +117,29 @@ entries:
     code: https://github.com/elpsykongloo/FD-SLMs
   sections:
   - surveys-duplex
-  note_en: Defines engineered vs learned sync taxonomy for FD-SLMs; living GitHub list.
-  note_zh: 提出 FD-SLM 的 engineered/learned 同步分类，并维护持续更新仓库。
+  - related-lists
+  note_en: Contrasts explicit synchronization mechanisms with synchronization learned end to end. The repository lists full-duplex models, datasets and benchmarks.
+  note_zh: 对比显式设计与端到端学习的同步机制，配套仓库收录全双工模型、数据集与评测基准。
 - id: duplex-survey
   name: DuplexSurvey
-  title: 'Speaking while listening: a survey and empirical audit of full-duplex spoken dialogue systems'
+  title: 'A Survey of Full-Duplex Spoken Dialogue Systems: Architectural Hierarchy, Interaction Ontology, and Decision State Machine'
   date: 2026-06
-  venue: EMNLP 2026
+  venue: EMNLP 2026 (Main)
   org: ''
   status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2606.19453
+    web: https://aclanthology.org/2026.emnlp-main.1126/
     code: https://github.com/MM-Speech/DuplexSurvey
   sections:
   - surveys-duplex
-  note_en: EMNLP 2026 survey with L0–L3 hierarchy, TxIxR ontology, and decision state machine.
-  note_zh: EMNLP 2026 全双工综述：架构层级、交互本体与决策状态机，并含实证审计。
+  - related-lists
+  note_en: 'Separates architecture from measured duplex behaviour. The EMNLP version is titled “Speaking While Listening: A Survey and Empirical Audit of Full-Duplex Spoken Dialogue Systems”.'
+  note_zh: '区分架构能力与实测双工行为。EMNLP 发表版题为《Speaking While Listening: A Survey and Empirical Audit of Full-Duplex Spoken Dialogue Systems》，与预印本题名不同。'
 - id: turntaking-survey-iwsds
   name: TurnTaking-Survey
-  title: Turn-taking survey for spoken dialogue systems (IWSDS 2025)
+  title: A Survey of Recent Advances on Turn-taking Modeling in Spoken Dialogue Systems
   date: 2025-05
   venue: IWSDS 2025
   org: ''
@@ -156,12 +149,12 @@ entries:
     web: https://aclanthology.org/2025.iwsds-1.27/
   sections:
   - surveys-duplex
-  note_en: IWSDS 2025 survey focused on turn-taking mechanisms in SDS.
-  note_zh: IWSDS 2025 关于口语对话系统轮次机制的综述。
+  note_en: Reviews turn-taking methods and corpora and highlights the lack of common benchmarks for comparing systems.
+  note_zh: 梳理话轮转换建模方法及语料库，指出系统间缺乏统一的对比基准。
 - id: skantze-review
   name: Skantze Review
   title: 'Turn-taking in conversational systems and human-robot interaction: a review'
-  date: 2021-01
+  date: 2021-05
   venue: Computer Speech & Language
   org: KTH
   status: paper_only
@@ -174,38 +167,53 @@ entries:
   note_zh: Computer Speech & Language 经典轮次综述，覆盖线索、EOT、打断与 HRI。
 - id: rtva-eval-survey
   name: RTVA-Eval
-  title: 'Evaluating real-time voice agents: methodology and pitfalls'
+  title: 'Evaluating Real-Time Voice Agents: A Survey from Component Quality to Grounded Outcomes'
   date: 2026-09
   venue: ''
   org: ''
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2609.30798
+    code: https://github.com/shivamnegi92/voice-agent-eval-corpus
+    data: https://github.com/shivamnegi92/voice-agent-eval-corpus/releases/tag/v1.2.0
   sections:
   - surveys-duplex
   - bench-method
-  note_en: Evaluation methodology paper for real-time / full-duplex voice agents.
-  note_zh: 面向实时/全双工语音 Agent 的评测方法论与常见陷阱。
+  note_en: Covers timing, recovery, multi-party conduct and grounded task outcomes. The November v1.2.0 release includes the annotated literature corpus, reporting template and validator.
+  note_zh: 覆盖时机、恢复、多方行为及可验证的任务结果。11 月发布的 v1.2.0 包含标注文献库、报告模板与校验器。
+- id: auditory-agency
+  name: Auditory Agency
+  title: 'Voice Agents: From Auditory Intelligence to Auditory Agency'
+  date: 2026-11
+  status: paper_only
+  links:
+    arxiv: https://arxiv.org/abs/2611.29465
+  sections:
+  - surveys-spoken
+  - surveys-duplex
+  note_en: Connects streaming speech and floor control to memory, tool execution and embodiment, asking when an agent can safely act and how it can recover from mistakes.
+  note_zh: 从流式语音和发言权控制延伸到记忆、工具执行与具身交互，讨论智能体何时可以采取行动、出错后如何恢复。
 - id: humdial
   name: HumDial
-  title: 'HumDial: human-recorded dialogue challenge overview'
+  title: 'The ICASSP 2026 HumDial Challenge: Benchmarking Human-like Spoken Dialogue Systems in the LLM Era'
   date: 2026-01
-  venue: ICASSP
+  venue: ICASSP 2026
   org: ''
   status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2601.05564
-    code: https://github.com/ASLP-lab/HumDial
+    web: https://aslp-lab.github.io/HumDial-Challenge/
+    code: https://github.com/ASLP-lab/Hum-Dial
   sections:
   - surveys-duplex
   - bench-leaderboards
-  note_en: ICASSP HumDial challenge framing human-recorded interactive dialogue eval.
-  note_zh: ICASSP HumDial 挑战赛：基于真人录音的交互对话评测框架。
+  note_en: Reports the tasks, data and results for the Emotional Intelligence and Full-Duplex Interaction tracks.
+  note_zh: 介绍情感智能与全双工交互两个赛道的任务、数据与比赛结果。
 - id: omni-mllm
   name: Omni-MLLM
-  title: A survey of omni multimodal large language models
+  title: 'From Specific-MLLMs to Omni-MLLMs: A Survey on MLLMs Aligned with Multi-modalities'
   date: 2024-12
   venue: ''
   org: ''
@@ -219,7 +227,7 @@ entries:
   note_zh: 覆盖音/视/文任意到任意的 Omni 多模态大模型综述。
 - id: umm-survey
   name: UMM Survey
-  title: 'Unified multimodal models: a survey'
+  title: 'Unified Multimodal Understanding and Generation Models: Advances, Challenges, and Opportunities'
   date: 2025-05
   venue: ''
   org: ''
@@ -233,36 +241,40 @@ entries:
   note_zh: 统一多模态模型架构与训练方案综述。
 - id: streaming-llm-survey
   name: Streaming-LLM
-  title: 'From static inference to dynamic interaction: a survey of streaming LLMs'
+  title: 'From Static Inference to Dynamic Interaction: A Survey of Streaming Large Language Models'
   date: 2026-03
-  venue: ''
+  venue: Findings of ACL 2026
   org: ''
   status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2603.04592
+    web: https://aclanthology.org/2026.findings-acl.498/
     code: https://github.com/EIT-NLP/Awesome-Streaming-LLMs
   sections:
   - surveys-omni-stream
-  note_en: Taxonomy of output-streaming, sequential, and concurrent streaming LLMs.
-  note_zh: 将流式大模型分为输出流式、顺序流式与并发流式三类。
+  - related-lists
+  note_en: Classifies text, speech and video models by whether they stream outputs only, process inputs sequentially or read and generate concurrently.
+  note_zh: 按仅流式输出、顺序流式处理、并发输入输出三种方式，梳理文本、语音和视频大模型。
 - id: online-interactors
-  name: Online-Interactors
-  title: Survey of online / interactive multimodal agents
+  name: Online Interactors / Awesome-Streaming-Video-Understanding
+  title: 'Towards Online Interactors: A Comprehensive Survey on Streaming Video Understanding'
   date: 2026-06
   venue: ''
   org: ''
-  status: paper_only
+  status: code_only
   star: false
   links:
-    web: https://github.com/sotayang/Awesome-Streaming-Video-Understanding
+    web: https://sotayang.github.io/Streaming_Video_Understanding_Survey.pdf
+    code: https://github.com/sotayang/Awesome-Streaming-Video-Understanding
   sections:
   - surveys-omni-stream
-  note_en: Survey emphasis on online interactors that decide when to speak under streams.
-  note_zh: 关注在连续流下决定何时发言的在线交互体综述。
+  - related-lists
+  note_en: This preprint contrasts models that decide when to respond to live video with those that answer queries over long video streams.
+  note_zh: 预印本综述对比两类流式视频模型：主动判断何时回应，以及在长视频流中按需回答问题。
 - id: vidllm-survey
   name: VidLLM Survey
-  title: 'Video-LLMs: a survey of large multimodal models for video understanding'
+  title: 'Video Understanding with Large Language Models: A Survey'
   date: 2023-12
   venue: ''
   org: ''
@@ -276,9 +288,9 @@ entries:
   note_zh: 流式/主动交互兴起前的视频大模型基础综述。
 - id: proactive-convai-tois
   name: ProactiveConvAI
-  title: 'Proactive conversational AI: a survey (TOIS)'
-  date: 2025-01
-  venue: TOIS
+  title: 'Proactive Conversational AI: A Comprehensive Survey of Advancements and Opportunities'
+  date: 2025-03
+  venue: ACM TOIS
   org: ''
   status: paper_only
   star: false
@@ -290,35 +302,23 @@ entries:
   note_zh: TOIS 主动对话综述：何时/说什么由系统发起。
 - id: lalm-eval
   name: LALM-Eval
-  title: Towards holistic evaluation of large audio-language models
+  title: 'Towards Holistic Evaluation of Large Audio-Language Models: A Comprehensive Survey'
   date: 2025-05
-  venue: ''
+  venue: EMNLP 2025
   org: ''
   status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2505.15957
+    web: https://aclanthology.org/2025.emnlp-main.514/
     code: https://github.com/ckyang1124/LALM-Evaluation-Survey
   sections:
   - surveys-omni-stream
-  note_en: Survey/framework for evaluating large audio-language models holistically.
-  note_zh: 面向大型音频语言模型的整体评测综述与框架。
-- id: dates-survey
-  name: DATES
-  title: Dialogue and agentic tool-use evaluation survey for speech systems
-  date: 2025-06
-  venue: ''
-  org: ''
-  status: paper_only
-  star: false
-  links: {}
-  sections:
-  - surveys-omni-stream
-  note_en: Survey connecting dialogue evaluation with tool-use / agentic speech settings. Public source link pending verification.
-  note_zh: 连接对话评测与工具调用/Agent 语音场景的综述。公开来源链接待核验。
+  note_en: 'Organizes audio-language evaluations into four areas: auditory processing; knowledge and reasoning; dialogue; and fairness, safety and trustworthiness.'
+  note_zh: 从听觉感知与处理、知识与推理、对话能力，以及公平性、安全性与可信度四个方面梳理音频语言模型评测。
 - id: speech-tokens
   name: SpeechTokens
-  title: 'Speech tokenization for generative models: a survey'
+  title: 'Recent Advances in Discrete Speech Tokens: A Review'
   date: 2025-02
   venue: ''
   org: ''
@@ -330,22 +330,9 @@ entries:
   - surveys-omni-stream
   note_en: Survey of discrete speech tokens / codecs used by speech LMs.
   note_zh: 面向生成式语音大模型的离散语音 token / codec 综述。
-- id: s1-to-s2
-  name: S1-to-S2
-  title: 'From System-1 to System-2 speech agents: a survey (verify arXiv)'
-  date: 2025-02
-  venue: ''
-  org: ''
-  status: paper_only
-  star: false
-  links: {}
-  sections:
-  - surveys-omni-stream
-  note_en: Survey of fast interaction vs slow reasoning dual pathways in speech agents.
-  note_zh: 语音 Agent 中快交互（System-1）与慢推理（System-2）路径综述。
 - id: agentic-llm-survey
   name: Agentic-LLM
-  title: 'Agentic large language models: a survey'
+  title: 'Agentic Large Language Models, a survey'
   date: 2025-03
   venue: ''
   org: ''
@@ -357,24 +344,9 @@ entries:
   - surveys-omni-stream
   note_en: Broader agentic-LLM survey useful for tool-using voice agents.
   note_zh: 更广的 Agentic LLM 综述，对带工具的语音 Agent 有参考价值。
-- id: tml-interaction-models
-  name: TML Interaction Models
-  title: 'Thinking Machines Lab: interaction models perspective'
-  date: 2026-05
-  venue: ''
-  org: Thinking Machines Lab
-  status: closed
-  star: false
-  links:
-    blog: https://thinkingmachines.ai/
-  sections:
-  - positions
-  - blogs
-  note_en: Influential blog framing interaction models beyond turn-based chat.
-  note_zh: 有影响力的博客，提出超越轮次聊天的 Interaction Models 视角。
 - id: thoughtful-ai
   name: Thoughtful-AI
-  title: 'Towards thoughtful AI interaction: a position paper'
+  title: 'Interacting with Thoughtful AI'
   date: 2025-02
   venue: ''
   org: ''
@@ -388,21 +360,21 @@ entries:
   note_zh: 主张深思熟虑式交互，而非反射式即时回复的立场文章。
 - id: speech-first-icml
   name: Speech-First
-  title: Speech-first interaction models (ICML 2026 position)
-  date: 2026-01
+  title: 'Position: The Text-Centric Bias in Foundation Models Must Be Revisited for a Speech-First Future'
+  date: 2026-07
   venue: ICML 2026
   org: ''
   status: paper_only
   star: false
   links:
-    web: https://icml.cc/virtual/2026/poster/67080
+    web: https://proceedings.mlr.press/v306/piskala26a.html
   sections:
   - positions
-  note_en: ICML 2026 position arguing speech-native modeling over text-cascades.
-  note_zh: ICML 2026 立场：主张语音原生建模，而非文本级联。
+  note_en: Argues for training foundation models on speech from the start instead of adding audio to text-pretrained systems.
+  note_zh: 主张从预训练阶段就将语音作为基础模态，而不是在文本预训练模型上追加语音能力。
 - id: model-in-the-middle
   name: Model-in-the-Middle
-  title: 'Model-in-the-middle: interaction harness as first-class design'
+  title: 'The Model in the Middle: Toward AI-Native Real-Time Communication'
   date: 2026-07
   venue: ''
   org: ''
@@ -416,7 +388,7 @@ entries:
   note_zh: 主张用户与模型之间的运行时/harness 应作为一等设计对象。
 - id: hc-proactive-agents
   name: HC-ProactiveAgents
-  title: 'Human-centered proactive agents: a position'
+  title: 'Towards Human-centered Proactive Conversational Agents'
   date: 2024-04
   venue: ''
   org: ''
@@ -460,198 +432,165 @@ entries:
 - id: blog-gpt-realtime
   name: gpt-realtime
   title: gpt-realtime GA / model family notes
-  date: '2025-08-01'
+  date: '2025-08-28'
   venue: ''
   org: OpenAI
   status: closed
   star: false
   links:
     docs: https://developers.openai.com/api/docs/models/gpt-realtime
+    web: https://developers.openai.com/api/docs/deprecations
   sections:
   - blogs
   - industry-openai
-  note_en: GA notes for first-generation gpt-realtime. The GA family is scheduled for deprecation on 2027-01-20; the older realtime-preview models were retired in 2026-05.
-  note_zh: 第一代 gpt-realtime GA 说明。GA 家族计划于 2027-01-20 停用；较早的 realtime-preview 已于 2026-05 停用。
+  note_en: '`gpt-realtime` and `gpt-realtime-mini` were deprecated on 2026-07-20. Shutdown is scheduled for 2027-01-20; the recommended replacements are the respective 2.1 models.'
+  note_zh: '`gpt-realtime` 与 `gpt-realtime-mini` 于 2026-07-20 宣布弃用，计划 2027-01-20 停服。官方建议迁移至对应的 2.1 型号。'
   license: Commercial terms of service
   modalities: A/T (I in some versions) → A/T
 - id: blog-gpt-realtime-2
   name: GPT-Realtime-2
   title: GPT Realtime 2 series update
-  date: '2026-05-01'
+  date: '2026-05-07'
   venue: ''
   org: OpenAI
   status: closed
   star: false
   links:
     docs: https://developers.openai.com/api/docs/models/gpt-realtime-2
+    web: https://developers.openai.com/api/docs/deprecations
   sections:
   - blogs
   - industry-openai
-  note_en: Realtime 2 generation with stronger tools/reasoning; migrate path from 1.x.
-  note_zh: Realtime 2 代更新，工具与推理更强；提供从 1.x 的迁移路径。
+  note_en: 'Configurable speech-to-speech reasoning. `gpt-realtime-2` was deprecated on 2026-12-01; shutdown is scheduled for 2027-06-01, with `gpt-realtime-2.1` recommended.'
+  note_zh: '支持可配置推理的语音到语音模型。`gpt-realtime-2` 于 2026-12-01 宣布弃用，计划 2027-06-01 停服，建议迁移至 `gpt-realtime-2.1`。'
   license: Commercial terms of service
   modalities: A/I/T → A/T
-- id: blog-turnbench
-  name: TurnBench Blog
-  title: 'TurnBench: measuring the timing of conversation'
-  date: '2026-08-01'
-  venue: ''
-  org: Sesame
-  status: code_only
-  star: false
-  links:
-    arxiv: https://arxiv.org/abs/2608.25218
-    web: https://turnbench.sesame.com/
-    blog: https://www.sesame.com/blog/turnbench
-  sections:
-  - blogs
-  note_en: Sesame blog introducing TurnBench leaderboard for EOT/interruption timing.
-  note_zh: Sesame 介绍 TurnBench 排行榜的博客，评测 EOT/打断时机。
 - id: blog-astra
   name: Project Astra
-  title: Google Project Astra demo / multimodal agent vision
+  title: Project Astra at Google I/O 2024
   date: '2024-05-14'
   venue: ''
   org: Google DeepMind
   status: closed
   star: false
   links:
-    blog: https://deepmind.google/technologies/gemini/project-astra/
+    blog: https://blog.google/innovation-and-ai/products/google-gemini-update-flash-ai-assistant-io-2024/
+    web: https://deepmind.google/models/project-astra/
   sections:
   - blogs
-  note_en: Google I/O Astra demo shaped expectations for always-on multimodal agents.
-  note_zh: Google I/O Astra 演示塑造了对常在线多模态 Agent 的预期。
-- id: blog-gemini-25-native-audio
-  name: Gemini 2.5 Native Audio
-  title: Gemini 2.5 Flash native audio / Live API notes
-  date: '2025-04-01'
-  venue: ''
-  org: Google DeepMind
-  status: closed
-  star: false
-  links:
-    docs: https://ai.google.dev/gemini-api/docs/live
-  sections:
-  - blogs
-  note_en: Native-audio Live API generation before 3.x Flash Live.
-  note_zh: 3.x Flash Live 之前的原生音频 Live API 一代。
+  note_en: The prototype combined video frames and speech on a shared timeline so it could recall earlier events during conversation.
+  note_zh: 原型系统将视频帧和语音整合到同一条时间线上，在对话时可以回忆之前发生的事件。
 - id: blog-gemini-31-flash-live
   name: Gemini 3.1 Flash Live
-  title: Gemini 3.1 Flash Live announcement
+  title: Build real-time conversational agents with Gemini 3.1 Flash Live
   date: '2026-03-26'
   venue: ''
   org: Google DeepMind
   status: closed
   star: false
   links:
-    docs: https://ai.google.dev/gemini-api/docs/models
+    blog: https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-3-1-flash-live/
+    docs: https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-live-preview
   sections:
   - blogs
   - industry-google
-  note_en: Flash-tier live multimodal model in the Gemini Live lineage.
-  note_zh: Gemini Live 谱系中的 Flash 级实时多模态型号。
+  note_en: Google announced `gemini-3.1-flash-live-preview` for real-time voice and vision agents. This preview supports synchronous function calls only.
+  note_zh: 谷歌发布面向实时语音与视觉智能体的 `gemini-3.1-flash-live-preview`。该预览版仅支持同步函数调用。
 - id: blog-gemini-38-live
   name: Gemini 3.8 Live
-  title: Gemini 3.8 Live / Extended Thinking GA notes
+  title: Introducing Gemini 3.8 Live and 3.8 Live Extended Thinking
   date: '2026-09-15'
   venue: ''
   org: Google DeepMind
   status: closed
   star: false
   links:
+    blog: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-live-gemini-3-8-live-extended-thinking/
     docs: https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live
   sections:
   - blogs
   - industry-google
-  note_en: GA notes for Gemini 3.8 Live with async tools and extended thinking.
-  note_zh: Gemini 3.8 Live GA：异步工具与 Extended Thinking。
+  note_en: Two models reached general availability. Both support asynchronous tool calls; the Extended Thinking variant adds configurable reasoning levels.
+  note_zh: 两款模型同时正式发布，均支持异步工具调用；其中 Extended Thinking 版可配置推理强度。
 - id: blog-doubao-realtime-voice
   name: Doubao Realtime Voice
-  title: Doubao / Volcano realtime voice product notes
-  date: '2025-06-01'
+  title: Doubao Realtime Voice Model launch in the Doubao app
+  date: '2025-01-20'
   venue: ''
   org: ByteDance
   status: closed
   star: false
   links:
-    web: https://www.volcengine.com/
+    blog: https://seed.bytedance.com/en/blog/doubao-realtime-voice-model-is-available-upon-release-high-eq-and-iq
+    web: https://seed.bytedance.com/en/realtime_voice/
   sections:
   - blogs
-  note_en: ByteDance Doubao realtime voice product lineage before Seeduplex paper.
-  note_zh: 字节豆包实时语音产品线（Seeduplex 研究论文之前）。
+  note_en: The original app release combined speech understanding and generation in one model and supported user interruptions.
+  note_zh: 豆包 App 首发的实时语音模型将语音理解与生成整合到同一模型中，支持用户打断。
 - id: blog-nova-sonic
   name: Nova Sonic
-  title: Amazon Nova Sonic speech-to-speech announcement
-  date: '2025-04-01'
+  title: 'Introducing Amazon Nova Sonic: Human-like voice conversations for generative AI applications'
+  date: '2025-04-08'
   venue: ''
   org: Amazon
   status: closed
   star: false
   links:
-    docs: https://aws.amazon.com/ai/generative-ai/nova/
+    blog: https://aws.amazon.com/blogs/aws/introducing-amazon-nova-sonic-human-like-voice-conversations-for-generative-ai-applications/
+    web: https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html
   sections:
   - blogs
   - industry-others
-  note_en: AWS Nova Sonic realtime speech model family (check EOL for older SKUs).
-  note_zh: AWS Nova Sonic 实时语音型号族（旧 SKU 需核对停用）。
-- id: blog-livekit-eou
-  name: LiveKit EOU
-  title: LiveKit end-of-utterance / turn detector blog
-  date: '2024-11-01'
-  venue: ''
-  org: LiveKit
-  status: code_only
-  star: false
-  links:
-    code: https://github.com/livekit/agents
-    blog: https://blog.livekit.io/
-  sections:
-  - blogs
-  note_en: Practical EOU/turn-detection guidance in the LiveKit Agents stack.
-  note_zh: LiveKit Agents 栈中实用的句末/轮次检测指南。
+  note_en: 'The original `amazon.nova-sonic-v1:0` reached end of life on 2026-09-14. This date does not apply to Nova 2 or 2.5 Sonic.'
+  note_zh: '初代 `amazon.nova-sonic-v1:0` 已于 2026-09-14 退役。该日期不适用于 Nova 2 或 2.5 Sonic。'
 - id: tut-is24-slm
   name: IS24 SLM Tutorial
-  title: Interspeech 2024 tutorial on speech language models
+  title: Recent Advances in Speech Language Models
   date: '2024-09-01'
   venue: Interspeech 2024
   org: ''
   status: paper_only
   star: false
-  links: {}
+  links:
+    web: https://interspeech2024.org/tutorials/
+    docs: https://interspeech2024.org/program-at-a-glance/
   sections:
   - tutorials
-  note_en: IS 2024 tutorial introducing SLM architectures and training.
-  note_zh: Interspeech 2024 语音语言模型架构与训练教程。
+  note_en: Tutorial 6 covers speech units learned without transcripts, the components of speech language models, their applications and evaluation.
+  note_zh: 教程 6 介绍不依赖文本转写的语音单元学习、语音语言模型组件、应用与评测。
 - id: tut-emnlp25-sca
   name: EMNLP25 SCA
-  title: EMNLP 2025 tutorial on spoken conversational agents
-  date: '2025-11-01'
+  title: Spoken Conversational Agents with Large Language Models
+  date: '2025-11-08'
   venue: EMNLP 2025
   org: ''
   status: paper_only
   star: false
-  links: {}
+  links:
+    web: https://aclanthology.org/2025.emnlp-tutorials.3/
+    docs: https://2025.emnlp.org/program/tutorials/
   sections:
   - tutorials
-  note_en: EMNLP tutorial on building and evaluating spoken conversational agents.
-  note_zh: EMNLP 关于构建与评测口语对话 Agent 的教程。
+  note_en: Tutorial 3 compares cascaded and end-to-end spoken agents, including streaming, joint speech–text training and evaluation across accents.
+  note_zh: 教程 3 对比级联与端到端口语对话智能体，涵盖流式处理、语音与文本联合训练，以及不同口音下的评测。
 - id: tut-is26-slm
   name: IS26 SLM Tutorial
-  title: Interspeech 2026 tutorial on speech / duplex LMs
-  date: '2026-09-01'
+  title: On the Landscape of Spoken Language Models
+  date: '2026-09-27'
   venue: Interspeech 2026
   org: ''
   status: paper_only
   star: false
   links:
-    web: https://interspeech2026slm.github.io/assets/slides/interspeech-2026-slm-tutorial.pdf
+    web: https://interspeech2026slm.github.io/
+    docs: https://interspeech2026slm.github.io/assets/slides/interspeech-2026-slm-tutorial.pdf
   sections:
   - tutorials
-  note_en: IS 2026 tutorial covering duplex and interactive speech LMs.
-  note_zh: Interspeech 2026 覆盖双工与交互式语音大模型的教程。
+  note_en: Based on the TMLR survey, this tutorial covers speech representations, training, full-duplex models and evaluation, with a hands-on session.
+  note_zh: 基于 TMLR 综述的教程，涵盖语音表征、训练、全双工模型和评测，并包含实践环节。
 - id: tut-voice-ai-primer
   name: Voice AI Primer
-  title: Practical Voice AI primer for builders
+  title: 'Voice AI & Voice Agents: An Illustrated Primer'
   date: 2025-02
   venue: ''
   org: ''
@@ -665,18 +604,18 @@ entries:
   note_zh: 面向实践者的 Voice AI 入门：VAD、轮次、STT/TTS 与实时栈。
 - id: tut-rtvoiceagent
   name: RTVoiceAgent Tutorial
-  title: 'Building real-time voice agents: a tutorial'
+  title: 'Building Enterprise Realtime Voice Agents from Scratch: A Technical Tutorial'
   date: 2026-03
   venue: ''
-  org: ''
+  org: Salesforce AI Research
   status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2603.05413
   sections:
   - tutorials
-  note_en: Paper tutorial walking through realtime voice-agent pipelines and pitfalls.
-  note_zh: 论文教程：梳理实时语音 Agent 流水线与常见坑。
+  note_en: Walks through a streaming STT–LLM–TTS pipeline, including interruption handling, function calling and latency measurement.
+  note_zh: 逐步讲解流式 STT–LLM–TTS 级联流水线，包括打断处理、函数调用与延迟测量。
 - id: tut-gpt-live-guide
   name: GPT-Live Guide
   title: OpenAI GPT-Live developer guide
@@ -687,10 +626,11 @@ entries:
   star: false
   links:
     docs: https://developers.openai.com/api/docs/guides/live
+    web: https://developers.openai.com/api/docs/guides/live-migration
   sections:
   - tutorials
-  note_en: Official guide for GPT-Live sessions, delegation, and billing split.
-  note_zh: GPT-Live 官方指南：会话、委派与计费拆分。
+  note_en: Official guides to session setup, delegation and migration from Realtime or a speech cascade, including video and audio forwarding in Live 1.2.
+  note_zh: 会话初始化、任务委派及从 Realtime 或语音级联迁移的官方指南，含 Live 1.2 的视频接入与原声转发。
 - id: list-speech-trident
   name: Speech-Trident
   title: Awesome speech/audio LLMs, codecs, and representation learning
@@ -705,34 +645,6 @@ entries:
   - related-lists
   note_en: 'Curated trident list: representation, codec, and speech LM resources.'
   note_zh: 三叉戟资源列表：表征、codec 与语音语言模型。
-- id: list-wavchat-repo
-  name: WavChat-repo
-  title: Companion repository for the WavChat survey
-  date: 2024-11
-  venue: ''
-  org: ''
-  status: code_only
-  star: false
-  links:
-    code: https://github.com/jishengpeng/WavChat
-  sections:
-  - related-lists
-  note_en: Living paper list accompanying WavChat.
-  note_zh: WavChat 综述配套的持续更新论文列表。
-- id: list-awesome-speechlm-survey
-  name: Awesome-SpeechLM-Survey
-  title: GitHub list for the SpeechLM survey (ACL 2025)
-  date: 2024-10
-  venue: ''
-  org: ''
-  status: code_only
-  star: false
-  links:
-    code: https://github.com/dreamtheater123/Awesome-SpeechLM-Survey
-  sections:
-  - related-lists
-  note_en: Paper list for end-to-end SpeechLMs and related LALMs.
-  note_zh: 端到端 SpeechLM 及相关 LALM 论文列表。
 - id: list-awesome-fd-sdm
   name: Awesome-Full-Duplex-SDM
   title: Curated list of full-duplex spoken dialogue models & benchmarks
@@ -747,37 +659,9 @@ entries:
   - related-lists
   note_en: Actively maintained FD-SDM models, datasets, and benchmarks.
   note_zh: 持续维护的全双工口语对话模型、数据与基准列表。
-- id: list-duplexsurvey-repo
-  name: DuplexSurvey-repo
-  title: Official repo for the DuplexSurvey EMNLP paper
-  date: 2026-06
-  venue: ''
-  org: ''
-  status: code_only
-  star: false
-  links:
-    code: https://github.com/MM-Speech/DuplexSurvey
-  sections:
-  - related-lists
-  note_en: Models/datasets/benchmarks collected with the DuplexSurvey audit.
-  note_zh: 配合 DuplexSurvey 审计收集的模型/数据/基准。
-- id: list-fd-slms
-  name: FD-SLMs
-  title: Living repository for the FD-SLM survey
-  date: 2025-09
-  venue: ''
-  org: ''
-  status: code_only
-  star: false
-  links:
-    code: https://github.com/elpsykongloo/FD-SLMs
-  sections:
-  - related-lists
-  note_en: Engineered vs learned sync catalog from the FD-SLM survey.
-  note_zh: FD-SLM 综述的 engineered/learned 同步谱系列表。
 - id: list-awesome-audio-llm
-  name: Awesome-Audio-LLM
-  title: Awesome list of audio LLMs, datasets, and benchmarks
+  name: audio-ai-hub
+  title: 'audio-ai-hub: a curated hub for audio AI research'
   date: 2024-06
   venue: ''
   org: ''
@@ -785,38 +669,11 @@ entries:
   star: false
   links:
     code: https://github.com/BinWang28/audio-ai-hub
+    web: https://binwang28.github.io/audio-ai-hub/
   sections:
   - related-lists
   note_en: Broad audio-LLM hub spanning papers, datasets, and evals.
   note_zh: 覆盖论文、数据与评测的音频大模型资源汇集。
-- id: list-awesome-streaming-video
-  name: Awesome-Streaming-Video-Understanding
-  title: Curated streaming / online video understanding papers
-  date: 2025-12
-  venue: ''
-  org: ''
-  status: code_only
-  star: false
-  links:
-    code: https://github.com/sotayang/Awesome-Streaming-Video-Understanding
-  sections:
-  - related-lists
-  note_en: Proactive and reactive streaming video-LLM paper list.
-  note_zh: 主动/被动流式视频大模型论文列表。
-- id: list-awesome-streaming-llms
-  name: Awesome-Streaming-LLMs
-  title: Paper list for streaming LLMs/MLLMs
-  date: 2026-03
-  venue: ''
-  org: ''
-  status: code_only
-  star: false
-  links:
-    code: https://github.com/EIT-NLP/Awesome-Streaming-LLMs
-  sections:
-  - related-lists
-  note_en: Companion list to the Streaming-LLM survey (text/audio/video).
-  note_zh: Streaming-LLM 综述配套列表（文本/音频/视频）。
 - id: list-awesome-voice-agents
   name: awesome-voice-agents
   title: Curated voice agent frameworks, VAD, turn detection, STT/TTS
@@ -826,7 +683,7 @@ entries:
   status: code_only
   star: false
   links:
-    code: https://github.com/yzfly/awesome-voice-agents
+    code: https://github.com/whobot-ai/awesome-voice-agents
   sections:
   - related-lists
   note_en: Builder-oriented list of voice-agent stacks and components.
@@ -840,14 +697,14 @@ entries:
   status: code_only
   star: false
   links:
-    code: https://github.com/aidc-ai/awesome-unified-multimodal-models
+    code: https://github.com/ATH-MaaS/Awesome-Unified-Multimodal-Models
   sections:
   - related-lists
   note_en: Navigation list for unified multimodal model papers and releases.
   note_zh: 统一多模态/Omni 模型论文与发布导航列表。
 - id: audiolm-survey
   name: AudioLM-Survey
-  title: A survey on neural speech / audio language models
+  title: 'Towards audio language modeling -- an overview'
   date: 2024-02
   venue: ''
   org: ''
@@ -861,46 +718,36 @@ entries:
   note_zh: AudioLM 时代早期综述，可作历史背景。
 - id: blog-advanced-voice
   name: Advanced Voice Mode
-  title: ChatGPT Advanced Voice Mode announcement
+  title: ChatGPT Advanced Voice Mode with GPT-4o
   date: '2024-09-24'
   venue: ''
   org: OpenAI
   status: closed
   star: false
   links:
-    blog: https://openai.com/index/chatgpt-can-now-see-hear-and-speak/
+    docs: https://help.openai.com/en/articles/9624314-model-release-notes
+    blog: https://openai.com/index/introducing-gpt-live/
   sections:
   - blogs
-  note_en: Consumer Advanced Voice Mode; distinct from Realtime API SKUs.
-  note_zh: 面向消费者的 Advanced Voice Mode；与 Realtime API 型号不同。
+  - e2e-speech-dialogue
+  - industry-openai
+  note_en: Advanced Voice used GPT-4o’s native audio in discrete turns. It differed from both the original three-model voice pipeline and the full-duplex GPT-Live introduced in 2026.
+  note_zh: 高级语音模式使用 GPT-4o 原生音频能力，仍按话轮交互。它不同于早期的三模型级联语音系统，也不同于 2026 年推出的全双工 GPT-Live。
 - id: blog-gemini-live-api
   name: Gemini Live API
-  title: Google Gemini Live API developer blog / docs launch
-  date: '2024-12-01'
+  title: The next chapter of the Gemini era for developers
+  date: '2024-12-11'
   venue: ''
   org: Google DeepMind
   status: closed
   star: false
   links:
+    blog: https://developers.googleblog.com/en/the-next-chapter-of-the-gemini-era-for-developers/
     docs: https://ai.google.dev/gemini-api/docs/live
   sections:
   - blogs
-  note_en: Developer-facing Live API notes for Gemini realtime multimodal.
-  note_zh: 面向开发者的 Gemini 实时多模态 Live API 说明。
-- id: blog-minicpm-o
-  name: MiniCPM-o Blog
-  title: MiniCPM-o omni / streaming release notes
-  date: '2025-01-01'
-  venue: ''
-  org: OpenBMB
-  status: open_weights
-  star: false
-  links:
-    code: https://github.com/OpenBMB/MiniCPM-o
-  sections:
-  - blogs
-  note_en: OpenBMB omni model release notes used widely as open baseline.
-  note_zh: OpenBMB Omni 发布说明，常用作开源基线。
+  note_en: Google introduced the experimental Multimodal Live API alongside Gemini 2.0 Flash Experimental, with bidirectional streaming and support for interruptions.
+  note_zh: 谷歌随 Gemini 2.0 Flash 实验版推出实验性 Multimodal Live API，支持双向流式传输和用户打断。
 - id: list-large-audio-models
   name: Large-Audio-Models
   title: Curated large audio models paper list
@@ -913,11 +760,11 @@ entries:
     code: https://github.com/liusongxiang/Large-Audio-Models
   sections:
   - related-lists
-  note_en: Companion list often cross-linked from Speech-Trident.
-  note_zh: 常与 Speech-Trident 交叉引用的大音频模型列表。
+  note_en: Collects work on spoken language models, prompt-based audio synthesis and self-supervised audio learning.
+  note_zh: 收录口语语言模型、提示驱动的音频合成和音频自监督学习工作。
 - id: list-spoken-dialogue-survey
   name: Spoken-Dialogue-Model-Survey
-  title: Repo for TiCo / spoken dialogue model survey
+  title: Comparison table of spoken dialogue models with speech input and output
   date: 2026-03
   venue: ''
   org: ''
@@ -927,35 +774,5 @@ entries:
     code: https://github.com/ga642381/Spoken-Dialogue-Model-Survey
   sections:
   - related-lists
-  note_en: Living list paired with arXiv 2603.22267.
-  note_zh: 与 arXiv 2603.22267 配套的持续更新列表。
-- id: tut-pipecat-docs
-  name: Pipecat Docs
-  title: Pipecat voice-agent builder documentation
-  date: 2024-05
-  venue: ''
-  org: ''
-  status: code_only
-  star: false
-  links:
-    code: https://github.com/pipecat-ai/pipecat
-    docs: https://docs.pipecat.ai/
-  sections:
-  - tutorials
-  note_en: Hands-on docs for composing VAD/STT/LLM/TTS pipelines.
-  note_zh: 组合 VAD/STT/LLM/TTS 流水线的实践文档。
-- id: tut-livekit-agents
-  name: LiveKit Agents Guide
-  title: LiveKit Agents documentation and recipes
-  date: 2024-01
-  venue: ''
-  org: ''
-  status: code_only
-  star: false
-  links:
-    code: https://github.com/livekit/agents
-    docs: https://docs.livekit.io/agents/
-  sections:
-  - tutorials
-  note_en: Production-oriented guide for LiveKit voice agents and EOU.
-  note_zh: 面向生产的 LiveKit 语音 Agent 与 EOU 指南。
+  note_en: Compares intermediate representations, speech tokens and sequential, parallel or interleaved generation patterns.
+  note_zh: 对比各模型的中间表示、语音 token，以及顺序、并行或交错生成方式。

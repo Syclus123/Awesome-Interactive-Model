@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Batch-verify arXiv IDs via the public API; report title mismatches."""
+"""Verify arXiv citations against the Atom API or the public abstract pages."""
 from __future__ import annotations
 
 import argparse
+import html
 import re
 import sys
 import time
+import unicodedata
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -19,8 +21,15 @@ NS = {"a": "http://www.w3.org/2005/Atom"}
 
 
 def extract_id(url: str) -> str | None:
-    m = re.search(r"(\d{4}\.\d{4,5})", url)
+    m = re.fullmatch(r"https?://(?:export\.)?arxiv\.org/abs/(\d{4}\.\d{4,5})(?:v\d+)?", url)
     return m.group(1) if m else None
+
+
+def normalize_title(title: str) -> str:
+    """Tolerate typesetting differences, but compare the whole title."""
+    text = unicodedata.normalize("NFKC", html.unescape(title)).casefold()
+    text = text.replace(r"\tau", "τ").replace(r"\mu", "μ")
+    return re.sub(r"[\W_]+", "", text)
 
 
 def collect_arxiv() -> dict[str, list[dict]]:
@@ -35,8 +44,7 @@ def collect_arxiv() -> dict[str, list[dict]]:
                 continue
             aid = extract_id(url)
             if not aid:
-                print(f"WARN: cannot parse arxiv from {e.get('id')}: {url}")
-                continue
+                raise ValueError(f"{e.get('id')}: invalid arXiv URL {url!r}")
             mapping.setdefault(aid, []).append(e)
     return mapping
 
@@ -59,42 +67,67 @@ def fetch_batch(ids: list[str]) -> dict[str, str]:
     return out
 
 
-def main() -> int:
+def fetch_page(aid: str) -> str:
+    """Check the returned paper ID too: an HTTP 200 alone is not evidence."""
+    url = f"https://arxiv.org/abs/{aid}"
+    req = urllib.request.Request(url, headers={"User-Agent": "AwesomeInteractiveModel/0.1"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        page = resp.read().decode("utf-8")
+    match = re.search(r"<title>\s*\[([\d.]+)(?:v\d+)?\]\s*(.+?)</title>", page, re.S | re.I)
+    if not match or match[1] != aid:
+        raise ValueError(f"Unexpected abstract page for {aid}")
+    return " ".join(html.unescape(match[2]).split())
+
+
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--batch-size", type=int, default=20)
-    parser.add_argument("--sleep", type=float, default=1.0)
-    parser.add_argument("--fix", action="store_true", help="Write verified titles into YAML notes")
-    args = parser.parse_args()
+    parser.add_argument("--sleep", type=float, default=3.0, help="Seconds between requests")
+    parser.add_argument(
+        "--source", choices=("api", "pages"), default="api",
+        help="Use pages for a slower check without the batch API",
+    )
+    args = parser.parse_args(argv)
+    if args.batch_size < 1 or args.sleep < 0:
+        parser.error("batch size must be positive and sleep must be nonnegative")
 
-    mapping = collect_arxiv()
+    try:
+        mapping = collect_arxiv()
+    except (ValueError, yaml.YAMLError) as exc:
+        print(exc, file=sys.stderr)
+        return 1
     ids = sorted(mapping.keys())
     print(f"Found {len(ids)} unique arXiv IDs across entries")
 
-    missing = []
-    for i in range(0, len(ids), args.batch_size):
-        batch = ids[i : i + args.batch_size]
+    size = 1 if args.source == "pages" else args.batch_size
+    missing = failed = mismatches = 0
+    for i in range(0, len(ids), size):
+        if i:
+            time.sleep(args.sleep)
+        batch = ids[i : i + size]
         try:
-            titles = fetch_batch(batch)
-        except Exception as exc:  # noqa: BLE001
-            print(f"ERROR fetching batch {batch[0]}…: {exc}", file=sys.stderr)
-            time.sleep(args.sleep * 2)
+            if args.source == "api":
+                titles = fetch_batch(batch)
+            else:
+                titles = {batch[0]: fetch_page(batch[0])}
+        except (OSError, ET.ParseError, ValueError) as exc:
+            failed += len(batch)
+            print(f"UNVERIFIED {batch[0]}…{batch[-1]}: {exc}", file=sys.stderr)
             continue
         for aid in batch:
-            if aid not in titles:
-                missing.append(aid)
+            if not titles.get(aid):
+                missing += 1
                 print(f"MISSING: {aid} (used by {[e.get('id') for e in mapping[aid]]})")
-            else:
-                # soft title check vs first entry title
-                for e in mapping[aid]:
-                    et = (e.get("title") or "").strip()
-                    at = titles[aid]
-                    # only flag if completely different start
-                    if et and at and et.lower()[:20] not in at.lower() and at.lower()[:20] not in et.lower():
-                        print(f"TITLE DIFF {aid}: entry={et[:80]!r} arxiv={at[:80]!r}")
-        time.sleep(args.sleep)
+                continue
+            for entry in mapping[aid]:
+                title = entry.get("title") or ""
+                if normalize_title(title) != normalize_title(titles[aid]):
+                    mismatches += 1
+                    print(f"TITLE DIFF {aid} ({entry['id']}): {title!r} != {titles[aid]!r}")
 
-    print(f"Done. Missing IDs: {len(missing)}")
-    return 1 if missing else 0
+    print(f"Retrieved: {len(ids) - missing - failed}/{len(ids)}; missing: {missing}; "
+          f"unverified: {failed}; title mismatches: {mismatches}")
+    return int(bool(missing or failed or mismatches))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,15 @@
+# Unverified search leads only. These are NOT citations, releases or counted entries.
+# 仅保留待核检索线索，不是正式引文或发布记录，不计入 README。核实原始来源后再收录。
+leads:
+  - former_id: dates-survey
+    search_hint: DATES / speech dialogue and tool-use evaluation survey
+    reason: No independently verifiable paper or author page for this title.
+  - former_id: s1-to-s2
+    search_hint: From System-1 to System-2 speech agents
+    reason: The similarly named general LLM reasoning survey does not establish a speech-agent survey.
+  - former_id: relay-style-filler
+    search_hint: Speech Fillers Dual
+    reason: Describes a pattern, but no separate publication or implementation was identified.
+  - former_id: aiden
+    search_hint: Aiden foreground and background voice agents
+    reason: The cited documentation was inaccessible and the available product documentation did not substantiate the voice delegation claim.

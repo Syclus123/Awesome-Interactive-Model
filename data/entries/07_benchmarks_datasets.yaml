@@ -1,7 +1,7 @@
 entries:
 - id: fdb-v1
   name: Full-Duplex-Bench v1
-  title: Benchmarking turn-taking capabilities of full-duplex spoken dialogue models
+  title: 'Full-Duplex-Bench: A Benchmark to Evaluate Full-duplex Spoken Dialogue Models on Turn-taking Capabilities'
   date: 2025-03
   venue: ''
   org: ''
@@ -10,13 +10,14 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2503.04721
     code: https://github.com/DanielLin94144/Full-Duplex-Bench
+    data: https://huggingface.co/datasets/betterup/candor-full-duplex-bench
   sections:
   - bench-timing
-  note_en: 'Landmark offline duplex bench: pause, backchannel, turn-taking, interruption.'
-  note_zh: 全双工评测里程碑：停顿、附和、接话与打断。
+  note_en: Tests pauses, backchannels, turn-taking and interruptions offline. The linked CANDOR subsets require accepting the license.
+  note_zh: 离线评测停顿、附和、接话与打断。下载所链接的 CANDOR 子集需接受许可条款。
 - id: fdb-v1.5
   name: Full-Duplex-Bench v1.5
-  title: Evaluating overlap handling for full-duplex speech models
+  title: 'Full-Duplex-Bench v1.5: Evaluating Overlap Handling for Full-Duplex Speech Models'
   date: 2025-07
   venue: ''
   org: ''
@@ -31,7 +32,7 @@ entries:
   note_zh: 增加重叠处理指标（停说/响应时延、RESPOND/RESUME）。
 - id: fdb-v2
   name: Full-Duplex-Bench v2
-  title: Multi-turn duplex evaluation with an automated examiner
+  title: 'Full-Duplex-Bench-v2: A Multi-Turn Evaluation Framework for Duplex Dialogue Systems with an Automated Examiner'
   date: 2025-10
   venue: ''
   org: ''
@@ -46,7 +47,7 @@ entries:
   note_zh: 实时 WebRTC/WebSocket 编排，AI 考官对考生的多轮评测。
 - id: talking-turns
   name: Talking Turns
-  title: Benchmarking audio foundation models on turn-taking dynamics
+  title: 'Talking Turns: Benchmarking Audio Foundation Models on Turn-Taking Dynamics'
   date: 2025-03
   venue: ''
   org: ''
@@ -56,11 +57,11 @@ entries:
     arxiv: https://arxiv.org/abs/2503.01174
   sections:
   - bench-timing
-  note_en: Turn-taking dynamics bench for audio foundation models.
-  note_zh: 面向音频基础模型的轮次动态评测。
+  note_en: Uses Switchboard examples and a judge trained on human conversations to assess how models understand, predict and perform turn-taking.
+  note_zh: 利用 Switchboard 样本及在真人对话上训练的评判模型，考察模型理解、预测与执行话轮转换的能力。
 - id: fd-bench
   name: FD-Bench
-  title: A full-duplex benchmarking pipeline for spoken dialogue systems
+  title: 'FD-Bench: A Full-Duplex Benchmarking Pipeline Designed for Full Duplex Spoken Dialogue Systems'
   date: 2025-07
   venue: ''
   org: ''
@@ -68,55 +69,63 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2507.19040
+    code: https://github.com/pengyizhou/FD-Bench
+    data: https://huggingface.co/datasets/pengyizhou/FD-Bench-Audio-Input
+    hf: https://huggingface.co/datasets/pengyizhou/FD-Bench-Audio-Output
   sections:
   - bench-timing
-  note_en: End-to-end duplex benchmarking pipeline with released dataset links.
-  note_zh: 端到端全双工评测流水线，附数据链接。
+  note_en: Uses 293 simulated conversations with 1,200 interruptions to measure interruption handling, delay and robustness to noise.
+  note_zh: 通过 293 段含 1,200 次打断的模拟对话评测打断处理、时延与抗噪能力。
 - id: mtr-duplexbench
   name: MTR-DuplexBench
-  title: Multi-round conversation evaluation for duplex systems
+  title: 'MTR-DuplexBench: Towards a Comprehensive Evaluation of Multi-Round Conversations for Full-Duplex Speech Language Models'
   date: 2025-11
-  venue: ''
+  venue: Findings of ACL 2026
   org: ''
-  status: open_weights
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2511.10262
+    data: https://huggingface.co/datasets/Jeff0918/MTR-DuplexBench
+    hf: https://huggingface.co/datasets/betterup/candor-mtr-duplexbench
   sections:
   - bench-timing
-  note_en: Multi-round duplex scenarios; data often on Hugging Face.
-  note_zh: 多轮全双工场景；数据多在 Hugging Face 发布。
+  note_en: Tests conversational behavior, instruction following, safety and dialogue quality over multiple turns. The CANDOR audio for dialogue quality requires separate approval.
+  note_zh: 多轮评测交互行为、指令遵循、安全性与对话质量。对话质量部分的 CANDOR 录音需单独申请。
 - id: game-time
   name: Game-Time
-  title: Game-Time duplex timing / interaction benchmark
+  title: 'Game-Time: Evaluating Temporal Dynamics in Spoken Language Models'
   date: 2025-09
   venue: ''
   org: ''
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2509.26388
+    data: https://huggingface.co/datasets/gametime-benchmark/gametime
   sections:
   - bench-timing
-  note_en: Timing-focused duplex evaluation in game-like interactive settings.
-  note_zh: 游戏化交互设定下的双工时机评测。
+  note_en: Compares basic spoken instruction following with tasks that require keeping tempo or synchronizing speech.
+  note_zh: 对比普通语音指令遵循与需要跟随节拍、同步发声的任务。
 - id: flexi-bench
   name: FLEXI
-  title: FLEXI duplex / flexible turn-taking benchmark
+  title: 'FLEXI: Benchmarking Full-duplex Human-LLM Speech Interaction'
   date: 2025-09
   venue: ''
   org: ''
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2509.22243
+    code: https://github.com/ChristineCHEN274/FLEXI
+    data: https://huggingface.co/datasets/qibai/FLEXI
   sections:
   - bench-timing
-  note_en: Flexible interaction timing benchmark for spoken agents.
-  note_zh: 面向语音 Agent 的灵活交互时机基准。
+  note_en: Six simulated speech scenarios test latency and response quality, including whether the model interrupts in emergencies.
+  note_zh: 通过六种模拟语音场景评测时延和回复质量，包括模型能否在紧急情况下主动打断。
 - id: humdial-fdbench
   name: HumDial-FDBench
-  title: HumDial full-duplex benchmark track
+  title: 'Full-Duplex Interaction in Spoken Dialogue Systems: A Comprehensive Study from the ICASSP 2026 HumDial Challenge'
   date: 2026-04
   venue: ''
   org: ''
@@ -124,15 +133,15 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2604.21406
-    hf: https://huggingface.co/datasets/ASLP-lab/HumDial
+    data: https://huggingface.co/datasets/ASLP-lab/HumDial-FDBench
   sections:
   - bench-timing
   - surveys-duplex
-  note_en: Human-recorded interruption/rejection track aligned with FDB-style metrics.
-  note_zh: 真人录音的打断/拒识赛道，指标对齐 FDB 风格。
+  note_en: ICASSP 2026 HumDial's full-duplex track uses two-channel human recordings to test interruption and rejection across eight scenarios.
+  note_zh: ICASSP 2026 HumDial 全双工赛道采用真人双通道录音，在八种场景下评测打断与拒识。
 - id: turnbench
   name: TurnBench
-  title: Measuring conversational turn-taking timing on dual-channel speech
+  title: 'TurnBench: A Multi-Domain Benchmark for Turn-Taking Dynamics in Spoken Dialogue'
   date: 2026-08
   venue: ''
   org: Sesame
@@ -140,30 +149,37 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2608.25218
-    web: https://turnbench.sesame.com/
-    blog: https://www.sesame.com/blog/turnbench
+    web: https://turnbench.sesame.com/#scoring-notice
+    code: https://github.com/SesameAILabs/turnbench
+    blog: https://www.sesame.com/journal/turnbench
+    data: https://huggingface.co/datasets/mundo-ai/turn-benchmark-dev
+    hf: https://huggingface.co/datasets/mundo-ai/turn-benchmark-test
   sections:
   - bench-timing
   - bench-leaderboards
-  note_en: 30h dual-channel EOT/interruption bench with public leaderboard.
-  note_zh: 30 小时双通道 EOT/打断基准，含公开排行榜。
+  - blogs
+  note_en: About 30 hours of gated two-channel studio dialogue. December's v2 ranks by AUC at hidden decision points 200 ms after a speaker stops or a listener starts. Do not compare with v1 event recall.
+  note_zh: 约 30 小时棚录双通道对话，下载需接受访问条件。12 月的 v2 在说话人停下或听者开口后 200 ms 的隐藏决策点按 AUC 排名，不可直接对比 v1 的事件召回率。
 - id: duplexact-bench
   name: DuplexAct-Bench
-  title: Benchmark for duplex action / interaction decisions
+  title: 'DuplexAct-Bench: Broadening Full-Duplex Speech Evaluation toward Proactive Interaction across Diverse Behavioral Requirements'
   date: 2026-09
   venue: ''
   org: ''
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2609.39446
+    code: https://github.com/Alita-xky/DuplexAct-Bench
+    data: https://huggingface.co/datasets/KeyueXing/DuplexAct-Bench
   sections:
   - bench-timing
-  note_en: Evaluates action-level decisions under duplex listening/speaking. Distinct from DuplexAct (arXiv 2610.17738 / id duplexact).
-  note_zh: 在双工听说下评测动作级交互决策。与 DuplexAct（arXiv 2610.17738 / id duplexact）不同。
+  - bench-proactive
+  note_en: Bilingual streaming tests of proactive behaviour. The December release contains 1,240 of 1,290 trials, excluding 50 Chinese backchannel trials. Distinct from DuplexAct.
+  note_zh: 双语流式主动交互评测。12 月公开了论文 1,290 个试例中的 1,240 个，不含 50 个中文附和试例。与 DuplexAct 是不同工作。
 - id: tact-bench
   name: TACT
-  title: TACT timing and conversational turn benchmark
+  title: 'Neither Silence nor Overlap Is Failure: Intent-Conditioned Evaluation of Turn-Taking in Full-Duplex Spoken Dialogue Models'
   date: 2026-09
   venue: ''
   org: ''
@@ -173,97 +189,102 @@ entries:
     arxiv: https://arxiv.org/abs/2609.27372
   sections:
   - bench-timing
-  note_en: Timing-aware conversational turn evaluation suite.
-  note_zh: 关注时机的对话轮次评测套件。
+  note_en: Scores response timing against speaker intent across 9,728 episodes, allowing for appropriate silence or anticipatory overlap.
+  note_zh: 在 9,728 个片段中依据说话意图评估回复时机，允许符合语境的静默或提前接话。
 - id: easy-turn-testset
-  name: Easy Turn testset
-  title: Held-out turn-state test set for Easy Turn
+  name: Easy Turn Testset
+  title: 'Easy Turn: Integrating Acoustic and Linguistic Modalities for Robust Turn-Taking in Full-Duplex Spoken Dialogue Systems'
   date: 2025-09
   venue: ''
   org: ''
-  status: open_weights
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2509.23938
     code: https://github.com/ASLP-lab/Easy-Turn
-    hf: https://huggingface.co/ASLP-lab/Easy-Turn
+    data: https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset
   sections:
   - bench-timing
-  note_en: 'Four-way turn states: complete / incomplete / backchannel / wait.'
-  note_zh: 四类轮次状态：完整/未完/附和/等待。
+  note_en: 800 manually labeled examples, half recorded and half synthesized, covering complete, incomplete, backchannel and wait states.
+  note_zh: 800 条人工标注样本，真人录音与合成语音各半，覆盖完整、未完、附和与等待四种状态。
 - id: dsb-ifeval
   name: DSB-IFEval
-  title: Duplex / spoken instruction-following evaluation set
+  title: 'DuplexSpeechBench-IFEval: Evaluating Implicit Instruction Following in Full-Duplex Voice Agents'
   date: 2026-09
   venue: ''
   org: ''
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2609.03423
+    data: https://huggingface.co/datasets/puneetUMD/DSB-IFEval
   sections:
   - bench-timing
-  note_en: Instruction-following checks under duplex or spoken interactive settings.
-  note_zh: 双工或口语交互设定下的指令遵循检查。
+  note_en: 1,038 cases based on 240 spoken interactions test whether a voice agent infers the turn-taking behavior implied by its assigned role.
+  note_zh: 基于 240 段语音交互构造 1,038 个案例，评测智能体能否推断并执行角色隐含的接话要求。
 - id: echochain
   name: EchoChain
-  title: State update and recovery under conversational revisions
+  title: 'EchoChain: A Full-Duplex Benchmark for State-Update Reasoning Under Interruptions'
   date: 2026-04
   venue: ''
-  org: ''
+  org: Labelbox
   status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2604.16456
+    web: https://labelbox.com/leaderboards/echochain/
   sections:
   - bench-state
-  note_en: Stresses belief/state consistency when users revise mid-dialogue.
-  note_zh: 用户中途修订时检验信念/状态一致性。
+  note_en: Interrupts at a fixed offset from the start of the assistant's reply to test whether it updates the task without losing the original goal.
+  note_zh: 在助手开始回复后按固定时差插入打断，检查它能否更新任务状态并保留原始目标。
 - id: ihbench
   name: IHBench
-  title: Interactive history / state tracking benchmark
+  title: 'IHBench: Evaluating Post-Interruption Recovery in Voice Agents with Structured Workflows'
   date: 2026-06
   venue: ''
-  org: ''
-  status: paper_only
+  org: Boson AI
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2606.19595
+    data: https://huggingface.co/datasets/bosonai/IHBench
   sections:
   - bench-state
-  note_en: Evaluates recovery and state tracking after interruptions and repairs.
-  note_zh: 评测打断与修复后的状态追踪与恢复。
+  note_en: Checks whether an agent answers an interruption and resumes at the right workflow step without repeating information already heard.
+  note_zh: 检查智能体能否回应打断并从正确步骤继续，避免重复用户已听到的信息。
 - id: duplex-mpe
   name: Duplex-MPE
-  title: Multi-party evaluation for duplex spoken systems
+  title: 'Duplex-MPE: Benchmarking Multi-Party Interaction in Full-Duplex Dialogue'
   date: 2026-09
   venue: ''
   org: ''
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2609.31948
+    data: https://huggingface.co/datasets/ChengqianMa/Duplex-MPE
   sections:
   - bench-multiparty
-  note_en: 'Multi-party duplex scenarios: addressee, barge-in, side talk.'
-  note_zh: 多方双工场景：称呼对象、插话与旁谈。
+  note_en: Tests when a full-duplex assistant should answer, remain silent or stop speaking in conversations with three or four human speakers.
+  note_zh: 在三至四人参与的对话中评测全双工助手何时应回答、保持静默或停止说话。
 - id: mp-bench
   name: MP-Bench
-  title: Multi-party spoken interaction benchmark
+  title: 'MP-Bench: Evaluating Voice Agents as a Multiparty Conversation Participant'
   date: 2026-09
   venue: ''
   org: ''
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2609.13076
+    code: https://github.com/atosystem/MP-Bench
   sections:
   - bench-multiparty
-  note_en: Benchmarking multi-party turn allocation and grounding.
-  note_zh: 评测多方轮次分配与共同接地。
+  note_en: 927 evaluation-only tasks test who said what, when to take a turn and whether the reply fits a group discussion or turn-based game.
+  note_zh: 927 项仅供评测的任务，考察在多人讨论或轮流游戏中能否分清谁说了什么、何时接话以及回复是否恰当。
 - id: voicebench
   name: VoiceBench
-  title: Benchmarking LLM-based voice assistants
+  title: 'VoiceBench: Benchmarking LLM-Based Voice Assistants'
   date: 2024-10
   venue: ''
   org: ''
@@ -272,13 +293,14 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2410.17196
     code: https://github.com/MatthewCYM/VoiceBench
+    data: https://huggingface.co/datasets/hlt-lab/voicebench
   sections:
   - bench-content
   note_en: Landmark spoken-assistant content bench across skills and voice conditions.
   note_zh: 语音助手内容能力里程碑基准，覆盖多技能与声音条件。
 - id: uro-bench
   name: URO-Bench
-  title: Under-explored reasoning opportunities for spoken LMs
+  title: 'URO-Bench: Towards Comprehensive Evaluation for End-to-End Spoken Dialogue Models'
   date: 2025-02
   venue: ''
   org: ''
@@ -286,13 +308,15 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2502.17810
+    data: https://huggingface.co/datasets/Honggao/URO-Bench
   sections:
   - bench-content
-  note_en: Harder spoken reasoning/content suite beyond simple QA.
-  note_zh: 超越简单问答的口语推理/内容评测。
+  - bench-paraling
+  note_en: Speech-to-speech evaluation of Understanding, Reasoning and Oral conversation. The Basic and Pro tracks each have 20 test sets, covering multilingual, multi-turn and paralinguistic tasks.
+  note_zh: 语音到语音评测，考察理解、推理与口语对话。基础和进阶两条赛道各含 20 个测试集，覆盖多语言、多轮对话及副语言任务。
 - id: vocalbench
   name: VocalBench
-  title: Vocal / spoken LLM capability benchmark
+  title: 'VocalBench: Benchmarking the Vocal Conversational Abilities for Speech Interaction Models'
   date: 2025-05
   venue: ''
   org: ''
@@ -300,6 +324,7 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2505.15727
+    data: https://huggingface.co/datasets/VocalNet/VocalBench
   sections:
   - bench-content
   note_en: Broad vocal interaction capability evaluation.
@@ -315,13 +340,15 @@ entries:
   links:
     web: https://voxdialogue.github.io/
     code: https://github.com/Exgc/VoxDialogue
+    data: https://huggingface.co/datasets/Exgc/VoxDialogue
   sections:
   - bench-content
-  note_en: 'ICLR 2025: 12 acoustic attributes beyond text in multi-turn speech.'
-  note_zh: ICLR 2025：多轮口语中 12 类超越文本的声学属性。
+  - bench-paraling
+  note_en: Tests 12 acoustic attributes beyond words in multi-turn speech. Dataset access is gated.
+  note_zh: 在多轮口语中评测 12 类超越文本的声学属性，下载数据需接受访问条件。
 - id: sd-eval
   name: SD-Eval
-  title: Spoken dialogue evaluation benchmark
+  title: 'SD-Eval: A Benchmark Dataset for Spoken Dialogue Understanding Beyond Words'
   date: 2024-06
   venue: ''
   org: ''
@@ -329,13 +356,15 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2406.13340
+    data: https://huggingface.co/datasets/Amphion/SD-Eval
   sections:
   - bench-content
-  note_en: Spoken dialogue eval covering style, emotion, and content facets.
-  note_zh: 口语对话评测，覆盖风格、情感与内容维度。
+  - bench-paraling
+  note_en: Tests whether spoken dialogue systems account for emotion, accent, age and background sounds across 7,303 utterances.
+  note_zh: 用 7,303 条语音考察口语对话系统能否利用情感、口音、年龄与背景声音信息。
 - id: mtalk-bench
   name: MTalk-Bench
-  title: Multi-turn talking / spoken dialogue benchmark
+  title: 'MTalk-Bench: Evaluating Speech-to-Speech Models in Multi-Turn Dialogues via Arena-style and Rubrics Protocols'
   date: 2025-08
   venue: ''
   org: ''
@@ -343,10 +372,11 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2508.18240
+    data: https://huggingface.co/datasets/FreedomIntelligence/MTalk-Bench
   sections:
   - bench-content
-  note_en: Multi-turn spoken dialogue quality evaluation.
-  note_zh: 多轮口语对话质量评测。
+  note_en: Multi-turn speech-to-speech tests use pairwise comparisons and rubrics for meaning, paralinguistic cues and ambient sound.
+  note_zh: 多轮语音到语音评测，结合成对比较和评分细则考察语义、副语言线索与环境声。
 - id: big-bench-audio
   name: Big Bench Audio
   title: Audio extension of BIG-bench style tasks
@@ -356,14 +386,14 @@ entries:
   status: code_only
   star: false
   links:
-    web: https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio
+    data: https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio
   sections:
   - bench-content
-  note_en: Audio-adapted BIG-bench style suite for LALMs.
-  note_zh: 面向 LALM 的音频版 BIG-bench 风格任务集。
+  note_en: 1,000 spoken reasoning questions across formal fallacies, navigation, object counting and tracking lies.
+  note_zh: 1,000 道口头推理题，覆盖形式谬误、导航、物体计数和谎言追踪。
 - id: voxeval
   name: VoxEval
-  title: Evaluation suite for voice / speech LLMs
+  title: 'VoxEval: Benchmarking the Knowledge Understanding Capabilities of End-to-End Spoken Language Models'
   date: 2025-01
   venue: ''
   org: ''
@@ -371,13 +401,14 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2501.04962
+    data: https://huggingface.co/datasets/qqjz/VoxEval
   sections:
   - bench-content
-  note_en: General voice LLM evaluation across understanding tasks.
-  note_zh: 语音大模型通用理解任务评测。
+  note_en: Evaluates knowledge understanding through spoken questions and spoken answers.
+  note_zh: 通过语音提问与语音作答评测知识理解能力。
 - id: wildspeech-bench
   name: WildSpeech-Bench
-  title: In-the-wild speech interaction benchmark
+  title: 'WildSpeech-Bench: Benchmarking End-to-End SpeechLLMs in the Wild'
   date: 2025-06
   venue: ''
   org: ''
@@ -385,27 +416,29 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2506.21875
+    data: https://huggingface.co/datasets/tencent/WildSpeech-Bench
   sections:
   - bench-content
   note_en: Stresses noisy, accented, and realistic speech conditions.
   note_zh: 强调噪声、口音与真实语音条件。
 - id: c3-bench
   name: C3
-  title: C3 spoken / conversational competence benchmark
+  title: 'C3: A Bilingual Benchmark for Spoken Dialogue Models Exploring Challenges in Complex Conversations'
   date: 2025-07
-  venue: ''
+  venue: EMNLP 2025
   org: ''
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2507.22968
+    data: https://huggingface.co/datasets/ChengqianMa/C3
   sections:
   - bench-content
-  note_en: Conversational competence-oriented spoken evaluation.
-  note_zh: 面向会话能力的口语评测。
+  note_en: English and Chinese dialogue tests cover ambiguity, omission, pauses, lexical tones, stress and intonation.
+  note_zh: 中英文对话测试覆盖歧义、省略、停顿、声调、重音与语调。
 - id: audio-multichallenge
   name: Audio MultiChallenge
-  title: Multi-challenge audio LLM evaluation suite
+  title: 'Audio MultiChallenge: A Multi-Turn Evaluation of Spoken Dialogue Systems on Natural Human Interaction'
   date: 2025-12
   venue: ''
   org: ''
@@ -413,13 +446,15 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2512.14865
+    data: https://huggingface.co/datasets/ScaleAI/audiomc
   sections:
   - bench-content
-  note_en: Aggregates diverse audio challenges for holistic scoring.
-  note_zh: 聚合多样音频挑战以做整体打分。
+  - bench-state
+  note_en: Scores the final response in 452 multi-turn conversations against 1,712 criteria for memory, instruction retention, consistency and spoken corrections.
+  note_zh: 对 452 段多轮对话的最终回复按 1,712 条细则评分，考察记忆、指令保持、前后一致性与口头修正。
 - id: speech-ifeval
   name: Speech-IFEval
-  title: Speech instruction-following evaluation
+  title: 'Speech-IFEval: Evaluating Instruction-Following and Quantifying Catastrophic Forgetting in Speech-Aware Language Models'
   date: 2025-05
   venue: ''
   org: ''
@@ -427,44 +462,47 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2505.19037
+    data: https://huggingface.co/datasets/kehanlu/Speech-IFEval
   sections:
   - bench-content
-  note_en: IFEval-style constraints evaluated in the speech modality.
-  note_zh: 在语音模态上评测 IFEval 风格约束遵循。
+  note_en: Separates speech perception from instruction following to measure how speech training affects text capabilities.
+  note_zh: 将语音感知与指令遵循分开评测，衡量语音训练对原有文本能力的影响。
 - id: s2s-arena
   name: S2S-Arena
-  title: Speech-to-speech arena-style evaluation
+  title: 'S2S-Arena: Evaluating Paralinguistic Instruction Following in Speech-to-Speech Models'
   date: 2025-03
-  venue: ''
+  venue: ACL 2026
   org: ''
   status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2503.05085
+    data: https://huggingface.co/datasets/FreedomIntelligence/S2S-Arena
   sections:
-  - bench-content
+  - bench-paraling
   - bench-leaderboards
-  note_en: Pairwise S2S preference / arena protocol.
-  note_zh: 语音到语音的成对偏好 / Arena 协议。
+  note_en: Compares spoken responses directly to test paralinguistic instruction following, including prosody, emotion and speaker traits, alongside semantic accuracy.
+  note_zh: 直接成对比较语音回复，重点考察韵律、情感及说话人特征等副语言指令遵循，同时评估语义准确性。
 - id: talk-arena
   name: Talk Arena
-  title: Human preference arena for talking / voice models
+  title: Mind the Gap! Static and Interactive Evaluations of Large Audio Models
   date: 2025-02
   venue: ''
-  org: ''
+  org: SALT-NLP
   status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2502.15919
-    web: https://huggingface.co/spaces
+    code: https://github.com/SALT-NLP/talk-arena
+    blog: https://huggingface.co/blog/WillHeld/talk-arena
   sections:
   - bench-content
   - bench-leaderboards
-  note_en: Arena leaderboard for conversational voice models.
-  note_zh: 对话语音模型的 Arena 排行榜。
+  note_en: People submit speech and compare anonymous text replies. The paper compares 7,500 pairwise votes against static benchmark rankings.
+  note_zh: 用户提交语音，比较匿名模型的文本回复。论文将 7,500 次成对偏好投票与静态评测排名相比较。
 - id: adu-bench
   name: ADU-Bench
-  title: Audio dialogue understanding benchmark
+  title: 'Benchmarking Open-ended Audio Dialogue Understanding for Large Audio-Language Models'
   date: 2024-12
   venue: ''
   org: ''
@@ -472,27 +510,29 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2412.05167
+    data: https://huggingface.co/datasets/KuofengGao/ADU-Bench
   sections:
   - bench-content
   note_en: Audio dialogue understanding across diverse skills.
   note_zh: 多样技能上的音频对话理解评测。
 - id: mmsu
   name: MMSU
-  title: Massive multi-task spoken understanding benchmark
+  title: 'MMSU: A Massive Multi-task Spoken Language Understanding and Reasoning Benchmark'
   date: 2025-06
-  venue: ''
+  venue: ICLR 2026
   org: ''
   status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2506.04779
+    data: https://huggingface.co/datasets/ddwang2000/MMSU
   sections:
   - bench-content
-  note_en: Large multi-task suite for spoken understanding.
-  note_zh: 大规模多任务口语理解评测集。
+  note_en: 47 subtasks test spoken language understanding and reasoning, including phonetics, prosody and rhetoric.
+  note_zh: 47 项子任务考察口语理解与推理，涵盖语音、韵律和修辞。
 - id: spoken-mqa
   name: Spoken-MQA
-  title: Spoken multi-hop / multi-choice QA benchmark
+  title: 'Towards Spoken Mathematical Reasoning: Benchmarking Speech-based Models over Multi-faceted Math Problems'
   date: 2025-05
   venue: ''
   org: ''
@@ -500,27 +540,29 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2505.15000
+    data: https://huggingface.co/datasets/amao0o0/spoken-mqa
   sections:
   - bench-content
-  note_en: Spoken QA stressing multi-hop or multi-choice reasoning.
-  note_zh: 强调多跳或多选推理的口语问答。
+  note_en: Spoken Math Question Answering tests arithmetic, single- and multi-step word problems and mathematical knowledge from spoken input.
+  note_zh: 口头数学问答，考察根据语音输入完成算术、单步与多步应用题及数学知识推理的能力。
 - id: paras2sbench
   name: ParaS2SBench
-  title: Paralinguistic speech-to-speech benchmark
+  title: 'ParaS2S: Benchmarking and Aligning Spoken Language Models for Paralinguistic-aware Speech-to-Speech Interaction'
   date: 2025-11
-  venue: ''
+  venue: ICLR 2026
   org: ''
-  status: code_only
+  status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2511.08723
+    web: https://paras2sbench.github.io/
   sections:
   - bench-paraling
-  note_en: Evaluates paralinguistic control in S2S generation.
-  note_zh: 评测语音到语音生成中的副语言控制。
+  note_en: Evaluates whether both reply content and speaking style fit cues such as emotion or sarcasm. The project page provides audio examples.
+  note_zh: 考察回复内容与说话风格能否同时契合情绪或讽刺等线索。项目页提供音频示例。
 - id: echomind
   name: EchoMind
-  title: Empathetic / mind-reading style speech benchmark
+  title: 'EchoMind: An Interrelated Multi-level Benchmark for Evaluating Empathetic Speech Language Models'
   date: 2025-10
   venue: ''
   org: ''
@@ -528,42 +570,43 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2510.22758
+    data: https://huggingface.co/datasets/hlt-cuhksz/EchoMind
   sections:
   - bench-paraling
   note_en: Tests emotional understanding and empathetic responses in speech.
   note_zh: 测试语音中的情绪理解与共情回复。
 - id: echat-eval
   name: EChat-eval
-  title: Emotional chat evaluation for speech models
+  title: 'OSUM-EChat: Enhancing End-to-End Empathetic Spoken Chatbot via Understanding-Driven Spoken Dialogue'
   date: 2025-08
   venue: ''
   org: ''
-  status: code_only
+  status: paper_only
   star: false
   links:
-    code: https://github.com/ASLP-lab/OSUM
     arxiv: https://arxiv.org/abs/2508.09600
   sections:
   - bench-paraling
-  note_en: Eval split paired with EChat-style emotional dialogue data.
-  note_zh: 与 EChat 类情感对话数据配套的评测划分。
+  note_en: Tests how spoken replies respond to paralinguistic cues. The authors describe 280 examples per task but the dataset card provides no evaluation files.
+  note_zh: 评测语音回复能否恰当回应副语言线索。作者报告每项任务 280 个样本，数据集页面尚未提供评测文件。
 - id: emo-reasoning
   name: EMO-Reasoning
-  title: Emotion reasoning benchmark for audio LMs
+  title: 'EMO-Reasoning: Benchmarking Emotional Reasoning Capabilities in Spoken Dialogue Systems'
   date: 2025-08
-  venue: ''
+  venue: ASRU 2025
   org: ''
-  status: code_only
+  status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2508.17623
+    web: https://berkeley-speech-group.github.io/emo-reasoning/
   sections:
   - bench-paraling
-  note_en: Requires reasoning about emotions, not only classification.
-  note_zh: 要求对情绪做推理，而非仅分类。
+  note_en: Combines categorical emotion labels with continuous valence, arousal and dominance to assess emotional coherence over turns.
+  note_zh: 结合情绪类别及效价、唤醒度、支配度的连续变化，评测多轮对话中的情绪连贯性。
 - id: speechrole
   name: SpeechRole
-  title: Speech role-play / persona adherence benchmark
+  title: 'SpeechRole: A Large-Scale Dataset and Benchmark for Evaluating Speech Role-Playing Agents'
   date: 2025-08
   venue: ''
   org: ''
@@ -571,27 +614,28 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2508.02013
+    data: https://huggingface.co/datasets/yuhui1038/SpeechRole-Eval
   sections:
   - bench-paraling
-  note_en: Measures staying in character under spoken role-play.
-  note_zh: 衡量口语角色扮演中的人设保持。
+  note_en: SpeechRole-Eval scores interaction, speech expressiveness and fidelity to a role directly from generated speech.
+  note_zh: SpeechRole-Eval 直接从生成语音评测交互能力、语音表现力与角色还原度。
 - id: voxrole
   name: VoxRole
-  title: Voice role-playing benchmark
+  title: 'VoxRole: A Comprehensive Benchmark for Evaluating Speech-Based Role-Playing Agents'
   date: 2025-09
   venue: ''
   org: ''
-  status: code_only
+  status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2509.03940
   sections:
   - bench-paraling
-  note_en: Role consistency and style control for voice agents.
-  note_zh: 语音 Agent 的角色一致性与风格控制。
+  note_en: Uses 13,335 multi-turn dialogues from 261 movies to test whether spoken role-playing agents maintain a consistent persona.
+  note_zh: 利用 261 部电影中的 13,335 段多轮对话，评测语音角色扮演智能体能否保持人设一致。
 - id: vstyle
   name: VStyle
-  title: Voice style control benchmark
+  title: 'VStyle: A Benchmark for Voice Style Adaptation with Spoken Instructions'
   date: 2025-09
   venue: ''
   org: ''
@@ -599,10 +643,11 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2509.09716
+    data: https://huggingface.co/datasets/zhanjun/VStyle
   sections:
   - bench-paraling
-  note_en: Evaluates controllable speaking style / persona attributes.
-  note_zh: 评测可控说话风格/人设属性。
+  note_en: Tests how Chinese and English spoken instructions change acoustic attributes, role-playing style and implicit empathy.
+  note_zh: 考察模型能否根据中英文口头指令调整声学属性与角色风格，并回应隐含的共情需求。
 - id: stepeval-audio-paraling
   name: StepEval-Audio-Paralinguistic
   title: StepFun audio paralinguistic evaluation track
@@ -612,28 +657,30 @@ entries:
   status: code_only
   star: false
   links:
-    code: https://github.com/stepfun-ai
+    data: https://huggingface.co/datasets/stepfun-ai/StepEval-Audio-Paralinguistic
   sections:
   - bench-paraling
-  note_en: Paralinguistic track in StepEval-Audio style suites.
-  note_zh: StepEval-Audio 系列中的副语言评测轨。
+  note_en: 550 single-turn speech-to-speech questions test 11 dimensions including pitch, timbre, rhythm and emotion.
+  note_zh: 550 道单轮语音到语音问答题，考察音高、音色、节奏、情感等 11 个维度。
 - id: tau-voice
   name: τ-Voice
-  title: Benchmarking full-duplex voice agents on real-world domains
+  title: 'τ-Voice: Benchmarking Full-Duplex Voice Agents on Real-World Domains'
   date: 2026-03
   venue: ''
-  org: ''
+  org: Sierra
   status: code_only
   star: true
   links:
     arxiv: https://arxiv.org/abs/2603.13686
+    blog: https://sierra.ai/blog/tau-voice-benchmarking-real-time-voice-agents-on-real-world-tasks
+    code: https://github.com/sierra-research/tau2-bench
   sections:
   - bench-agent
-  note_en: 'Landmark: grounded tasks + duplex + realistic audio; extends τ²-bench.'
-  note_zh: 里程碑：落地任务 + 双工 + 真实音频；扩展自 τ²-bench。
+  note_en: A reactive TTS caller and agent exchange audio in 200 ms ticks with optional noise and telephony effects. Success is graded against database state on 278 service tasks.
+  note_zh: 可响应的 TTS 模拟用户与智能体以 200 ms 为步长双向交换音频，可叠加噪声与电话链路效果。在 278 个服务任务中依据数据库终态判定成败。
 - id: fdb-v3
   name: FDB-v3
-  title: 'Full-Duplex-Bench-v3: tool use under real-world disfluency'
+  title: 'Full-Duplex-Bench-v3: Benchmarking Tool Use for Full-Duplex Voice Agents Under Real-World Disfluency'
   date: 2026-04
   venue: ''
   org: ''
@@ -645,27 +692,28 @@ entries:
     code: https://github.com/DanielLin94144/Full-Duplex-Bench
   sections:
   - bench-agent
-  note_en: Human-recorded disfluencies with multi-step tool calling.
-  note_zh: 真人录音不流利现象下的多步工具调用评测。
+  - bench-state
+  note_en: Tests tool use under disfluencies in 100 human-recorded scenarios. In 21 scenarios a mid-utterance correction requires the agent to revise tool arguments.
+  note_zh: 100 个真人录音场景评测不流利语音下的工具调用，其中 21 个场景要求智能体根据用户话语中的自我修正更新工具参数。
 - id: voiceagentbench
   name: VoiceAgentBench
-  title: Are voice assistants ready for agentic tasks?
+  title: 'VoiceAgentBench: Are Voice Assistants ready for agentic tasks?'
   date: 2025-10
   venue: ''
   org: ''
-  status: open_weights
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2510.07978
     code: https://github.com/ola-krutrim/VoiceAgentBench
-    hf: https://huggingface.co/datasets/krutrim-ai-labs/VoiceAgentBench
+    data: https://huggingface.co/datasets/krutrim-ai-labs/VoiceAgentBench
   sections:
   - bench-agent
-  note_en: Large speech agentic tool-use benchmark (HF dataset + eval code).
-  note_zh: 大规模语音 Agent 工具调用基准（HF 数据 + 评测代码）。
+  note_en: Evaluates whether voice agents can reason over spoken requests and invoke the right tools.
+  note_zh: 评测语音智能体能否根据口头请求推理并调用合适的工具。
 - id: eva-bench
   name: EVA-Bench
-  title: Evaluation of voice agents with tools / actions
+  title: 'EVA-Bench: A New End-to-end Framework for Evaluating Voice Agents'
   date: 2026-05
   venue: ''
   org: ''
@@ -673,10 +721,11 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2605.13841
+    data: https://huggingface.co/datasets/ServiceNow-AI/eva-bench
   sections:
   - bench-agent
-  note_en: Agentic voice evaluation emphasizing tool correctness.
-  note_zh: 强调工具正确性的语音 Agent 评测。
+  note_en: Simulates spoken conversations between two agents to score both task accuracy and the quality of the interaction.
+  note_zh: 通过两个智能体之间的模拟语音对话，同时评估任务准确性与交互体验。
 - id: stepeval-audio-toolcall
   name: StepEval-Audio-Toolcall
   title: StepFun audio tool-calling evaluation
@@ -685,14 +734,15 @@ entries:
   org: StepFun
   status: code_only
   star: false
-  links: {}
+  links:
+    data: https://huggingface.co/datasets/stepfun-ai/StepEval-Audio-Toolcall
   sections:
   - bench-agent
-  note_en: Tool-call track for Step audio models.
-  note_zh: Step 音频模型的工具调用评测轨。
+  note_en: Positive and negative Chinese multi-turn dialogues test whether to call a tool, which of four tools to select and what arguments to pass.
+  note_zh: 通过中文多轮对话的正负例，评测是否应调用工具、能否从四类工具中选对工具并传入正确参数。
 - id: audio2tool
   name: Audio2Tool
-  title: Speech-to-tool invocation benchmark
+  title: 'Audio2Tool: Speak, Call, Act -- A Dataset for Benchmarking Speech Tool Use'
   date: 2026-04
   venue: ''
   org: ''
@@ -700,97 +750,109 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2604.22821
+    web: https://audio2tool.github.io/
+    data: https://huggingface.co/datasets/RVtech/Audio2Tool
   sections:
   - bench-agent
-  note_en: Maps spoken requests to structured tool calls.
-  note_zh: 将口语请求映射为结构化工具调用。
+  note_en: Tests spoken tool calls for cars, smart homes and wearables, varying noise, the number of intents and the complexity of requests.
+  note_zh: 在汽车、智能家居和可穿戴设备场景评测语音工具调用，改变噪声、意图数量与请求复杂度。
 - id: sfc-bench
   name: SFC-Bench
-  title: Speech function-calling benchmark
+  title: 'Spoken Function Calling: A New Perspective on Spoken Language Understanding for Large Audio Language Models'
   date: 2026-08
-  venue: ''
-  org: ''
+  venue: ACM MM 2026
+  org: Qwen Audio / SJTU
   status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2608.05126
+    code: https://github.com/QwenAudio/FunResearch/tree/main/SpokenFC
+    blog: https://qwenaudio.github.io/en/blog/spokenfc/
   sections:
   - bench-agent
-  note_en: Function-calling accuracy under speech input.
-  note_zh: 语音输入下的函数调用准确率评测。
-- id: mfcl-audio
-  name: MFCL-Audio
-  title: Multi-turn function calling for audio agents
-  date: 2025-09
-  venue: ''
-  org: ''
+  note_en: 7,078 examples cover 300 tools, with single- and multi-intent requests across one or more spoken turns. Tests include 68 tools held out from training.
+  note_zh: 7,078 条样本覆盖 300 种工具，包括单轮与多轮、单意图与多意图请求。测试包含训练未见的 68 种工具。
+- id: bfcl-audio
+  name: BFCL Audio
+  title: 'BFCL Audio: An Audio Function Calling Evaluation for Large Language Models'
+  date: 2025-08
+  venue: ICML 2026
+  org: Salesforce AI Research / UC Berkeley
   status: code_only
   star: false
   links:
     web: https://icml.cc/virtual/2026/poster/61489
+    blog: https://www.salesforce.com/blog/bfcl-audio-benchmark/
+    code: https://github.com/ShishirPatil/gorilla
   sections:
   - bench-agent
-  note_en: Multi-turn function-calling scenarios in audio.
-  note_zh: 音频场景下的多轮函数调用。
+  note_en: The ICML benchmark evaluates function names and arguments on about 6,200 tasks using ASR transcripts or direct audio input.
+  note_zh: ICML 论文在约 6,200 项任务中，分别用 ASR 转写或直接音频输入评测函数名与参数的准确性。
 - id: audiocrag
   name: AudioCRAG
-  title: Audio retrieval-augmented generation benchmark
+  title: 'Stream RAG: Instant and Accurate Spoken Dialogue Systems with Streaming Tool Usage'
   date: 2025-10
   venue: ''
   org: ''
-  status: code_only
+  status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2510.02044
   sections:
   - bench-agent
-  note_en: RAG correctness/faithfulness for audio-grounded agents.
-  note_zh: 音频接地 Agent 的 RAG 正确性/忠实度评测。
+  note_en: Stream RAG evaluates spoken retrieval with 1,862 synthesized queries and 618 human-recorded queries derived from CRAG.
+  note_zh: Stream RAG 基于 CRAG 构造 1,862 条合成语音和 618 条真人录音查询，评测语音检索增强问答。
 - id: toolvoice
   name: ToolVoice
-  title: Tool use benchmark for voice agents
+  title: 'From Text to Voice: A Reproducible and Verifiable Framework for Evaluating Tool Calling LLM Agents'
   date: 2026-05
-  venue: ''
+  venue: TMLR
   org: ''
   status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2605.15104
+    code: https://github.com/talkiq/dialpad-ai-research/tree/main/toolvoice
   sections:
   - bench-agent
-  note_en: Focused tool-use metrics for realtime voice agents.
-  note_zh: 面向实时语音 Agent 的工具使用指标。
+  note_en: Converts Confetti and When2Call to synthesized speech while preserving tool schemas and reference labels for paired text–audio comparisons.
+  note_zh: 将 Confetti 和 When2Call 转为合成语音，保留工具定义与参考标签，进行文本和音频的配对比较。
 - id: vamos
-  name: VAmoS
-  title: Voice agent multi-step orchestration suite
+  name: VAmoS Bench
+  title: 'VAmoS Bench: Voice Agent Simulation Bench'
   date: 2026-07
   venue: ''
-  org: ''
+  org: Veris AI
   status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2607.27453
+    web: https://veris.ai/leaderboard/vamos
+    code: https://github.com/veris-ai/riley-agent
   sections:
   - bench-agent
-  note_en: Multi-step orchestration and policy adherence in voice.
-  note_zh: 语音中的多步编排与策略遵循。
+  note_en: Veris grades tool calls and database changes in 100 simulated credit-card support scenarios. The released code implements the reference agent, Riley.
+  note_zh: Veris 在 100 个模拟信用卡客服场景中检查工具调用与数据库变更。公开代码实现的是参考智能体 Riley。
 - id: tau-elicitation
-  name: τ-Elicitation
-  title: Elicitation / information-gathering voice agent bench
+  name: τ-Entity (τ-Elicitation)
+  title: 'τ-Elicitation: Benchmarking multi-turn entity extraction in voice agents'
   date: 2026-09
   venue: ''
-  org: ''
+  org: Sierra / Mercor
   status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2609.13602
+    blog: https://sierra.ai/blog/tau-entity-can-voice-agents-get-the-details-right
+    code: https://github.com/sierra-research/tau2-bench
+    docs: https://github.com/sierra-research/tau2-bench/blob/main/docs/elicitation.md
   sections:
   - bench-agent
-  note_en: Tests whether agents elicit missing slots under voice interaction.
-  note_zh: 测试语音交互下 Agent 是否会追问缺失槽位。
+  note_en: Released as τ-Entity. In 200 tasks across ten entity types, callers provide a missing value that agents must capture, verify and record exactly.
+  note_zh: 以 τ-Entity 名称发布。200 项任务覆盖十类实体，考察智能体能否向来电者询问、核实并准确记录缺失字段。
 - id: provoice-bench
   name: ProVoice-Bench
-  title: Proactive voice agent benchmark
+  title: 'From Reactive to Proactive: Assessing the Proactivity of Voice Agents via ProVoice-Bench'
   date: 2026-04
   venue: ''
   org: ''
@@ -798,13 +860,14 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2604.15037
+    data: https://huggingface.co/datasets/overji/ProVoice-Bench
   sections:
   - bench-proactive
-  note_en: When-to-speak / proactive initiation for voice agents.
-  note_zh: 语音 Agent 的何时发言/主动发起评测。
+  note_en: Combines audio and digital context in 1,182 cases testing implicit tool-use intent, topic triggers, fact-checking against records and environmental sound cues.
+  note_zh: 在 1,182 个案例中结合音频与数字上下文，评测隐含工具调用意图识别、话题触发、对照记录核实事实及环境声感知。
 - id: proactivevideoqa
   name: ProactiveVideoQA
-  title: Proactive video question answering benchmark
+  title: 'ProactiveVideoQA: A Comprehensive Benchmark Evaluating Proactive Interactions in Video Large Language Models'
   date: 2025-07
   venue: ''
   org: ''
@@ -812,13 +875,15 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2507.09313
+    data: https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA
   sections:
   - bench-proactive
+  - bench-omni
   note_en: Video QA requiring timely proactive responses.
   note_zh: 需要适时主动回复的视频问答。
 - id: omnipro
   name: OmniPro
-  title: Omni proactive interaction benchmark
+  title: 'OmniPro: A Comprehensive Benchmark for Omni-Proactive Streaming Video Understanding'
   date: 2026-05
   venue: ''
   org: ''
@@ -826,13 +891,15 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2605.18577
+    data: https://huggingface.co/datasets/RuixiangZhao/OmniPro
   sections:
   - bench-proactive
-  note_en: Proactivity under omni (AV) streaming contexts.
-  note_zh: Omni（音视频）流式场景下的主动性评测。
-- id: proactivebench
-  name: ProactiveBench
-  title: General proactive agent benchmark
+  - bench-omni
+  note_en: Tests whether models monitor a video stream and respond when a specified condition is met.
+  note_zh: 检查模型能否持续监测视频流，并在满足指定条件时主动回应。
+- id: liveprobench
+  name: LiveProBench
+  title: 'LiveProBench: Can Streaming Video Models Really Interact Like Humans?'
   date: 2026-09
   venue: ''
   org: ''
@@ -840,13 +907,15 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2609.12658
+    data: https://huggingface.co/datasets/v0yager33/LiveProBench
   sections:
   - bench-proactive
-  note_en: Broader proactive decision benchmark including speech/video agents.
-  note_zh: 更广的主动决策基准，含语音/视频 Agent。
+  - bench-omni
+  note_en: Six streaming-video subtasks test when to respond to a standing request and when to stay silent. The release contains 911 test examples.
+  note_zh: 六项流式视频子任务考察模型能否持续遵循先前请求，在合适时机回应、其余时间保持静默。公开测试集含 911 个样本。
 - id: omnibench
   name: OmniBench
-  title: Towards the holistic evaluation of omni-language models
+  title: 'OmniBench: Towards The Future of Universal Omni-Language Models'
   date: 2024-09
   venue: ''
   org: ''
@@ -854,13 +923,14 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2409.15272
+    data: https://huggingface.co/datasets/m-a-p/OmniBench
   sections:
   - bench-omni
-  note_en: Early omni-model holistic evaluation suite.
-  note_zh: 早期 Omni 模型整体评测套件。
+  note_en: Tests joint reasoning across visual, acoustic and textual inputs.
+  note_zh: 考察对视觉、声音和文本输入的联合推理能力。
 - id: worldsense
   name: WorldSense
-  title: World-centric omni / video understanding benchmark
+  title: 'WorldSense: Evaluating Real-world Omnimodal Understanding for Multimodal LLMs'
   date: 2025-02
   venue: ''
   org: ''
@@ -868,13 +938,14 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2502.04326
+    data: https://huggingface.co/datasets/honglyhly/WorldSense
   sections:
   - bench-omni
-  note_en: World knowledge and sensing-oriented multimodal eval.
-  note_zh: 面向世界知识与感知的多模态评测。
+  note_en: Tests whether models integrate visual and audio evidence in real-world videos.
+  note_zh: 考察模型能否整合真实场景视频中的视觉与听觉证据。
 - id: av-odyssey
   name: AV-Odyssey
-  title: Audio-visual odyssey benchmark
+  title: 'AV-Odyssey Bench: Can Your Multimodal LLMs Really Understand Audio-Visual Information?'
   date: 2024-12
   venue: ''
   org: ''
@@ -882,13 +953,14 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2412.02611
+    data: https://huggingface.co/datasets/AV-Odyssey/AV_Odyssey_Bench
   sections:
   - bench-omni
   note_en: Challenging audio-visual reasoning suite.
   note_zh: 高难度音视频推理评测集。
 - id: daily-omni
   name: Daily-Omni
-  title: Daily-life omni interaction benchmark
+  title: 'Daily-Omni: Towards Audio-Visual Reasoning with Temporal Alignment across Modalities'
   date: 2025-05
   venue: ''
   org: ''
@@ -896,13 +968,14 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2505.17862
+    data: https://huggingface.co/datasets/liarliar/Daily-Omni
   sections:
   - bench-omni
   note_en: Everyday omni scenarios for AV assistants.
   note_zh: 面向日常场景的音视频助手评测。
 - id: omnivideobench
   name: OmniVideoBench
-  title: Omni video understanding / interaction bench
+  title: 'OmniVideoBench: Towards Audio-Visual Understanding Evaluation for Omni MLLMs'
   date: 2025-10
   venue: ''
   org: ''
@@ -910,13 +983,14 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2510.10689
+    data: https://huggingface.co/datasets/NJU-LINK/OmniVideoBench
   sections:
   - bench-omni
-  note_en: Video-centric omni evaluation with interaction facets.
-  note_zh: 以视频为中心、含交互维度的 Omni 评测。
+  note_en: Evaluates joint audio-visual reasoning in video. Dataset access is gated.
+  note_zh: 评测视频中的音画联合推理能力。下载数据需接受访问条件。
 - id: streamingbench
   name: StreamingBench
-  title: Evaluating streaming video understanding
+  title: 'StreamingBench: Assessing the Gap for MLLMs to Achieve Streaming Video Understanding'
   date: 2024-11
   venue: ''
   org: ''
@@ -924,27 +998,29 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2411.03628
+    data: https://huggingface.co/datasets/mjuicem/StreamingBench
   sections:
   - bench-omni
   note_en: Causal streaming video understanding benchmark.
   note_zh: 因果流式视频理解基准。
 - id: ovo-bench
   name: OVO-Bench
-  title: Online video omnibench / streaming eval
+  title: 'OVO-Bench: How Far is Your Video-LLMs from Real-World Online Video Understanding?'
   date: 2025-01
-  venue: ''
+  venue: CVPR 2025
   org: ''
   status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2501.05510
+    data: https://huggingface.co/datasets/JoeLeelyf/OVO-Bench
   sections:
   - bench-omni
   note_en: Online video understanding with temporal constraints.
   note_zh: 带时间约束的在线视频理解评测。
 - id: omnimmi
   name: OmniMMI
-  title: Multi-modal interaction benchmark in streaming video contexts
+  title: 'OmniMMI: A Comprehensive Multi-modal Interaction Benchmark in Streaming Video Contexts'
   date: 2025-03
   venue: CVPR 2025
   org: ''
@@ -953,28 +1029,29 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2503.22952
     web: https://omnimmi.github.io/
+    data: https://huggingface.co/datasets/bigai-nlco/OmniMMI
   sections:
   - bench-omni
   note_en: 'CVPR 2025: state grounding, planning, alerting, turn-taking.'
   note_zh: CVPR 2025：状态接地、规划、告警与轮次。
 - id: videofdb
   name: VideoFDB
-  title: Video full-duplex benchmark (nonverbal dynamics)
+  title: 'VideoFDB: Evaluating Full-Duplex Vision-Speech Capabilities in Conversational Agents'
   date: 2026-05
   venue: ''
-  org: ''
-  status: paper_only
+  org: NVIDIA
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2605.30256
-    hf: https://huggingface.co/datasets/nvidia/video-full-duplex-benchmark
+    data: https://huggingface.co/datasets/nvidia/video-full-duplex-benchmark
   sections:
   - bench-omni
-  note_en: NVIDIA video full-duplex bench; gated dataset license.
-  note_zh: NVIDIA 视频全双工基准；数据集许可需申请。
+  note_en: 180 distinct video-call clips cover 11 verbal, nonverbal and mixed interaction patterns. NVIDIA reviews access requests for noncommercial evaluation only.
+  note_zh: 180 段不同的视频通话片段覆盖 11 类言语、非言语及混合交互模式。数据需经 NVIDIA 审批，仅供非商业评测。
 - id: omniinteract
   name: OmniInteract
-  title: Omni interactive AV agent benchmark
+  title: 'OmniInteract: Benchmarking Real-World Streaming Interaction for Real-Time Omnimodal Assistants'
   date: 2026-05
   venue: ''
   org: ''
@@ -982,13 +1059,14 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2605.26485
+    data: https://huggingface.co/datasets/lucky-lance/OmniInteract
   sections:
   - bench-omni
-  note_en: Interactive omni agents under continuous AV streams.
-  note_zh: 连续音视频流下的交互式 Omni Agent 评测。
+  note_en: Agents must decide whether, when and how to respond to spoken queries and events in a continuous audio-visual stream without lookahead.
+  note_zh: 在无法预看未来内容的连续音视频流中，智能体须根据语音请求和事件决定是否、何时及如何回应。
 - id: svbench
   name: SVBench
-  title: Streaming video benchmark with temporal multi-turn dialogues
+  title: 'SVBench: A Benchmark with Temporal Multi-Turn Dialogues for Streaming Video Understanding'
   date: 2025-02
   venue: ICLR 2025
   org: ''
@@ -996,13 +1074,14 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2502.10810
+    data: https://huggingface.co/datasets/yzy666/SVBench
   sections:
   - bench-omni
-  note_en: ICLR 2025 streaming video dialogues (StreamingChat).
-  note_zh: ICLR 2025 流式视频多轮对话（StreamingChat）。
+  note_en: Links questions across time to test long-context understanding in streaming video.
+  note_zh: 将不同时间点的问题串成多轮问答，考察流式视频的长上下文理解能力。
 - id: rtv-bench
   name: RTV-Bench
-  title: Real-time video interaction benchmark
+  title: 'RTV-Bench: Benchmarking MLLM Continuous Perception, Understanding and Reasoning through Real-Time Video'
   date: 2025-05
   venue: ''
   org: ''
@@ -1010,38 +1089,42 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2505.02064
+    data: https://huggingface.co/datasets/RTVBench/RTV-Bench
   sections:
   - bench-omni
   note_en: Realtime video assistant timing and content eval.
   note_zh: 实时视频助手的时机与内容评测。
 - id: aa-s2s-index
   name: AA S2S Index
-  title: Artificial Analysis speech-to-speech index / leaderboard
-  date: 2024-12
+  title: Artificial Analysis Speech to Speech Index
+  date: 2026-06
   venue: ''
-  org: ''
+  org: Artificial Analysis
   status: closed
   star: false
   links:
-    web: https://artificialanalysis.ai/
+    web: https://artificialanalysis.ai/speech-to-speech
+    blog: https://artificialanalysis.ai/articles/announcing-the-artificial-analysis-speech-to-speech-index
+    docs: https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking
   sections:
   - bench-leaderboards
-  note_en: Commercial S2S model index; methodology may differ from academic benches.
-  note_zh: 商业 S2S 指数；方法学可能与学术基准不同。
+  note_en: The December methodology gives equal weight to speech reasoning, agentic performance, arena preference and task success.
+  note_zh: 12 月的评分方法对语音推理、智能体表现、竞技场偏好与任务成功率赋予相同权重。
 - id: aa-speech-agent-arena
   name: AA Speech Agent Arena
-  title: Artificial Analysis speech agent arena
-  date: 2025-06
+  title: Artificial Analysis Speech Agent Arena
+  date: 2026-08
   venue: ''
-  org: ''
+  org: Artificial Analysis
   status: closed
   star: false
   links:
-    web: https://artificialanalysis.ai/
+    web: https://artificialanalysis.ai/speech-to-speech/arena
+    blog: https://artificialanalysis.ai/articles/announcing-the-speech-agent-arena
   sections:
   - bench-leaderboards
-  note_en: Arena-style ranking for speech agents from Artificial Analysis.
-  note_zh: Artificial Analysis 的语音 Agent Arena 排名。
+  note_en: Blind comparisons of live voice conversations yield preference Elo scores. Tool-use scenarios also report task success separately.
+  note_zh: 真人实时语音对话盲测产生偏好 Elo 分数，涉及工具调用的场景另报任务成功率。
 - id: scale-audiomc
   name: Scale AudioMC
   title: Scale AI Audio MultiChallenge leaderboard
@@ -1051,296 +1134,319 @@ entries:
   status: closed
   star: false
   links:
-    web: https://scale.com/
+    web: https://labs.scale.com/leaderboard/audiomc
   sections:
   - bench-leaderboards
   note_en: Hosted leaderboard related to Audio MultiChallenge.
   note_zh: 与 Audio MultiChallenge 相关的托管排行榜。
 - id: audiobench-lb
-  name: AudioBench LB
-  title: AudioBench / audio LLM leaderboard hubs
+  name: AudioBench Leaderboard
+  title: 'AudioBench: A Universal Benchmark for Audio Large Language Models'
   date: 2024-06
-  venue: ''
-  org: ''
+  venue: NAACL 2025
+  org: MERaLiON
   status: code_only
   star: false
   links:
-    web: https://huggingface.co/spaces
+    arxiv: https://arxiv.org/abs/2406.16020
+    web: https://huggingface.co/spaces/MERaLiON/AudioBench-Leaderboard
+    code: https://github.com/AudioLLMs/AudioBench
   sections:
   - bench-leaderboards
-  note_en: Aggregated audio LLM leaderboard portals.
-  note_zh: 音频大模型综合排行榜入口。
+  note_en: Compares models on speech, acoustic scene and paralinguistic understanding. The original benchmark covers eight tasks across 26 datasets.
+  note_zh: 对比语音、声音场景与副语言理解能力。原始基准覆盖 26 个数据集的八项任务。
 - id: fisher
   name: Fisher
-  title: Fisher English telephone conversation corpus
-  date: 2004-01
+  title: Fisher English Training Speech
+  date: 2004-12
   venue: ''
   org: LDC
-  status: open_weights
+  status: code_only
   star: false
   links:
-    web: https://catalog.ldc.upenn.edu/
+    data: https://catalog.ldc.upenn.edu/LDC2004S13
+    web: https://catalog.ldc.upenn.edu/LDC2005S13
   sections:
   - data-real
-  note_en: Classic dual-channel telephone dialogues (LDC); licensing required.
-  note_zh: 经典双通道电话对话（LDC）；需许可。
+  note_en: Parts 1 and 2 contain 11,699 two-channel English telephone conversations in total. An LDC license is required.
+  note_zh: 两部分共含 11,699 段双通道英语电话对话，需取得 LDC 许可。
 - id: switchboard
   name: Switchboard
-  title: Switchboard telephone speech corpus
-  date: 1992-01
+  title: Switchboard-1 Release 2
+  date: 1997-08
   venue: ''
   org: LDC
-  status: open_weights
+  status: code_only
   star: false
   links:
-    web: https://catalog.ldc.upenn.edu/
+    data: https://catalog.ldc.upenn.edu/LDC97S62
   sections:
   - data-real
-  note_en: Foundational conversational telephone speech; LDC license.
-  note_zh: 基础电话会话语料；LDC 许可。
+  note_en: About 2,400 English telephone conversations with each speaker recorded on a separate channel. An LDC license is required.
+  note_zh: 约 2,400 段英语电话对话，两位说话人分轨录制，需取得 LDC 许可。
 - id: candor
   name: CANDOR
-  title: CANDOR naturalistic conversation corpus
+  title: 'The CANDOR corpus: Insights from a large multimodal dataset of naturalistic conversation'
   date: 2023-03
-  venue: ''
-  org: ''
-  status: open_weights
+  venue: Science Advances
+  org: BetterUp Labs
+  status: code_only
   star: false
   links:
-    web: https://betterup-data-requests.herokuapp.com/
+    data: https://huggingface.co/datasets/betterup/candor-raw
+    hf: https://huggingface.co/datasets/betterup/candor-tabular
   sections:
   - data-real
-  note_en: Naturalistic dyadic video/audio; used by Full-Duplex-Bench subsets.
-  note_zh: 自然双人视听对话；Full-Duplex-Bench 子集有使用。
+  note_en: Unscripted video calls between pairs of strangers. BetterUp requires approval for the recordings and tabular data.
+  note_zh: 陌生人之间的双人即兴视频通话。原始音视频和表格数据均需经 BetterUp 审批。
 - id: ami
   name: AMI
   title: AMI Meeting Corpus
   date: 2005-01
   venue: ''
   org: ''
-  status: open_weights
+  status: code_only
   star: false
   links:
     web: https://groups.inf.ed.ac.uk/ami/corpus/
+    data: https://groups.inf.ed.ac.uk/ami/download/
   sections:
   - data-real
   note_en: Multi-party meeting audio/video with annotations.
   note_zh: 带标注的多方会议音视频语料。
 - id: magicdata-ramc
   name: MagicData-RAMC
-  title: MagicData RAMC conversational Mandarin corpus
-  date: 2021-01
+  title: 'Open Source MagicData-RAMC: A Rich Annotated Mandarin Conversational(RAMC) Speech Dataset'
+  date: 2022-03
   venue: ''
   org: Magic Data
-  status: open_weights
+  status: code_only
   star: false
   links:
-    web: https://www.magicdatatech.com/
+    arxiv: https://arxiv.org/abs/2203.16844
+    data: https://www.openslr.org/123/
   sections:
   - data-real
-  note_en: Mandarin conversational speech often used in Chinese duplex work.
-  note_zh: 中文双工研究常用的普通话会话语料。
+  note_en: 180 hours of manually transcribed spontaneous Mandarin conversation from 663 speakers, licensed CC BY-NC-ND 4.0.
+  note_zh: 663 位说话人的 180 小时普通话自发对话，含人工转写，采用 CC BY-NC-ND 4.0 许可。
 - id: otospeech-fd
-  name: otoSpeech-FD
-  title: otoSpeech full-duplex conversational corpus
-  date: 2026-02
+  name: otoSpeech 280h
+  title: 'otoSpeech-full-duplex-280h: Full-Duplex Conversational Speech Dataset'
+  date: 2025-12
   venue: ''
-  org: ''
-  status: open_weights
+  org: oto
+  status: code_only
   star: false
   links:
     data: https://huggingface.co/datasets/otoearth/otoSpeech-full-duplex-280h
   sections:
   - data-real
-  note_en: Full-duplex oriented real conversational speech resource.
-  note_zh: 面向全双工的真实会话语音资源。
+  note_en: 280 hours of two-speaker English conversations recorded on separate tracks. The CC BY 4.0 download requires an access request.
+  note_zh: 280 小时双人英语分轨对话，采用 CC BY 4.0 许可，下载需申请访问。
 - id: seamless-interaction
   name: Seamless Interaction
-  title: Seamless Interaction multimodal conversational dataset
+  title: 'Seamless Interaction: Dyadic Audiovisual Motion Modeling and Large-Scale Dataset'
   date: 2025-06
   venue: ''
   org: Meta
-  status: open_weights
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2506.22554
-    hf: https://huggingface.co/datasets/facebook/seamless-interaction
+    data: https://huggingface.co/datasets/facebook/seamless-interaction
   sections:
   - data-real
-  note_en: Large multimodal human interaction dataset from Meta Seamless line.
-  note_zh: Meta Seamless 线的大规模多模态人类交互数据。
+  note_en: Over 4,000 hours of face-to-face interactions capture both speech and nonverbal behavior.
+  note_zh: 超过 4,000 小时的面对面交互录像，同时记录语音与非言语行为。
 - id: easy-turn-trainset
-  name: Easy Turn trainset
-  title: 1145-hour turn-state training set for Easy Turn
+  name: Easy Turn Trainset
+  title: 'Easy Turn: Integrating Acoustic and Linguistic Modalities for Robust Turn-Taking in Full-Duplex Spoken Dialogue Systems'
   date: 2025-09
   venue: ''
   org: ''
-  status: open_weights
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2509.23938
     code: https://github.com/ASLP-lab/Easy-Turn
-    hf: https://huggingface.co/ASLP-lab/Easy-Turn
+    data: https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Trainset
   sections:
   - data-real
-  note_en: Large turn-taking training set (complete/incomplete/backchannel/wait).
-  note_zh: 大规模轮次训练数据（完整/未完/附和/等待）。
+  - data-synthetic
+  note_en: About 1,145 hours of recorded and synthesized speech with transcripts and four turn-state labels (complete, incomplete, backchannel, wait).
+  note_zh: 约 1,145 小时真人录音与合成语音，含转写及完整、未完、附和、等待四类轮次标签。
 - id: wildturn
   name: WildTurn
-  title: In-the-wild turn-taking conversational data
+  title: 'Enabling Proactive Spoken Turns via a Generalized Style-Aware Full-Duplex Framework'
   date: 2026-08
-  venue: ''
+  venue: ACM MM 2026
   org: ''
-  status: open_weights
+  status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2608.28630
+    blog: https://qwenaudio.github.io/en/blog/turn-taking/
   sections:
   - data-real
-  note_en: Wild conversational turns for robust EOT models.
-  note_zh: 用于稳健 EOT 模型的野外会话轮次数据。
+  - data-synthetic
+  note_en: About 2,981 hours of English speech labeled for turn-taking and backchannel styles, mostly face-to-face and phone recordings with a small synthetic component.
+  note_zh: 约 2,981 小时英语语音，标注了接话与附和风格，以面对面交谈和电话录音为主，另含少量合成数据。
 - id: j-chat
   name: J-CHAT
-  title: Japanese conversational chat corpus
+  title: 'J-CHAT: Japanese Large-scale Spoken Dialogue Corpus for Spoken Dialogue Language Modeling'
   date: 2024-07
-  venue: ''
+  venue: LREC 2026
   org: ''
-  status: open_weights
+  status: code_only
   star: false
-  links: {}
+  links:
+    arxiv: https://arxiv.org/abs/2407.15828
+    web: https://aclanthology.org/2026.lrec-1.444/
+    data: https://huggingface.co/datasets/sarulab-speech/J-CHAT
   sections:
   - data-real
-  note_en: Japanese conversational resource used in speech dialogue work.
-  note_zh: 日语会话资源，用于口语对话研究。
+  note_en: 76,000 hours of Japanese dialogue from YouTube and podcasts. Access requires agreement to noncommercial use under Article 30-4 of Japan's Copyright Act.
+  note_zh: 来自 YouTube 与播客的 7.6 万小时日语对话。访问需同意仅作符合日本《著作权法》第 30 条之 4 的非商业用途。
 - id: expresso
   name: Expresso
-  title: Expresso expressive speech corpus
+  title: 'EXPRESSO: A Benchmark and Analysis of Discrete Expressive Speech Resynthesis'
   date: 2023-08
   venue: ''
   org: Meta
-  status: open_weights
+  status: code_only
   star: false
   links:
-    hf: https://huggingface.co/datasets/facebook/expresso
+    arxiv: https://arxiv.org/abs/2308.05725
+    data: https://speechbot.github.io/expresso/
   sections:
   - data-real
-  note_en: Expressive styles for paralinguistic / TTS research.
-  note_zh: 面向副语言/TTS 的表现力语音语料。
+  note_en: Four actors recorded expressive read speech and improvised stereo dialogues in 26 styles. The dataset is licensed CC BY-NC 4.0.
+  note_zh: 四位演员录制表现力朗读语音和涵盖 26 种风格的双通道即兴对话，数据采用 CC BY-NC 4.0 许可。
 - id: dailytalk
   name: DailyTalk
-  title: DailyTalk multi-turn spoken dialogue dataset
-  date: 2022-01
+  title: 'DailyTalk: Spoken Dialogue Dataset for Conversational Text-to-Speech'
+  date: 2022-07
   venue: ''
   org: ''
-  status: open_weights
+  status: code_only
   star: false
   links:
+    arxiv: https://arxiv.org/abs/2207.01063
     code: https://github.com/keonlee9420/DailyTalk
   sections:
   - data-real
-  note_en: Multi-turn daily spoken dialogues with annotations.
-  note_zh: 带标注的多轮日常口语对话。
+  note_en: Two actors recorded 2,541 dialogues adapted from DailyDialog, retaining emotion, dialogue act and topic labels.
+  note_zh: 两位演员录制了由 DailyDialog 改编的 2,541 段对话，保留情感、对话行为与话题标注。
 - id: behavior-sd
   name: Behavior-SD
-  title: Synthetic spoken dialogue with behavior labels
+  title: 'Behavior-SD: Behaviorally Aware Spoken Dialogue Generation with Large Language Models'
   date: 2025-04
-  venue: ''
+  venue: NAACL 2025
   org: ''
-  status: open_weights
+  status: code_only
   star: false
   links:
     web: https://aclanthology.org/2025.naacl-long.484/
+    data: https://huggingface.co/datasets/yhytoto12/behavior-sd
   sections:
   - data-synthetic
-  note_en: Synthetic dialogues labeled for interaction behaviors.
-  note_zh: 带交互行为标签的合成对话。
+  note_en: 2,164 hours of synthetic dialogue annotated for turn-taking, interruptions, fillers and backchannels.
+  note_zh: 2,164 小时合成对话，标注了接话、打断、填充词与附和。
 - id: instructs2s-200k
   name: InstructS2S-200K
-  title: 200K speech-to-speech instruction pairs
+  title: 'LLaMA-Omni: Seamless Speech Interaction with Large Language Models'
   date: 2024-09
   venue: ''
-  org: ''
-  status: open_weights
+  org: ICTNLP
+  status: code_only
   star: false
-  links: {}
+  links:
+    arxiv: https://arxiv.org/abs/2409.06666
+    data: https://huggingface.co/datasets/ICTNLP/InstructS2S-200K
   sections:
   - data-synthetic
-  note_en: Large synthetic S2S instruction-tuning set.
-  note_zh: 大规模合成语音到语音指令微调数据。
+  note_en: LLaMA-Omni used 200,000 synthesized examples based on Alpaca and UltraChat. The public release for LLaMA-Omni and LLaMA-Omni 2 also contains multi-turn dialogues.
+  note_zh: LLaMA-Omni 使用基于 Alpaca 和 UltraChat 合成的 20 万条语音指令样本。供 LLaMA-Omni 和 LLaMA-Omni 2 使用的公开版本也包含多轮对话。
 - id: voiceassistant-400k
   name: VoiceAssistant-400K
-  title: 400K voice assistant interaction samples
-  date: 2024-08
+  title: VoiceAssistant-400K speech question-answering dataset
+  date: 2024-09
   venue: ''
-  org: ''
-  status: open_weights
+  org: gpt-omni
+  status: code_only
   star: false
-  links: {}
+  links:
+    data: https://huggingface.co/datasets/gpt-omni/VoiceAssistant-400K
   sections:
   - data-synthetic
-  note_en: Synthetic assistant-style spoken interactions.
-  note_zh: 助手风格的合成口语交互数据。
+  note_en: The released training split has 470,054 rows pairing question audio with text and SNAC-encoded answers.
+  note_zh: 已发布的训练集含 470,054 条样本，提供问题音频、文本与 SNAC 编码的回答。
 - id: ultravoice
   name: UltraVoice
-  title: UltraVoice large-scale synthetic voice interaction data
+  title: 'UltraVoice: Scaling Fine-Grained Style-Controlled Speech Conversations for Spoken Dialogue Models'
   date: 2025-10
   venue: ''
   org: ''
-  status: open_weights
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2510.22588
+    data: https://huggingface.co/datasets/tutu0604/UltraVoice
   sections:
   - data-synthetic
-  note_en: Large synthetic voice corpus for assistant / duplex training.
-  note_zh: 面向助手/双工训练的大规模合成语音语料。
+  note_en: Over 830 hours of synthetic speech with instructions for emotion, speed, volume, accent, language and combinations of styles.
+  note_zh: 超过 830 小时合成语音，包含情感、语速、音量、口音、语言及组合风格的控制指令。
 - id: echat-200k
   name: EChat-200K
-  title: 200K emotional chat speech samples
+  title: 'OSUM-EChat: Enhancing End-to-End Empathetic Spoken Chatbot via Understanding-Driven Spoken Dialogue'
   date: 2025-08
   venue: ''
   org: ''
-  status: open_weights
+  status: paper_only
   star: false
   links:
-    code: https://github.com/ASLP-lab/OSUM
     arxiv: https://arxiv.org/abs/2508.09600
   sections:
+  - data-real
   - data-synthetic
-  note_en: Emotional spoken chat data used with OSUM-EChat line.
-  note_zh: OSUM-EChat 线使用的情感口语聊天数据。
+  note_en: OSUM-EChat uses about 200,000 empathetic dialogues with synthesized and some recorded input speech. The dataset card provides no training files.
+  note_zh: OSUM-EChat 使用约 20 万段共情对话，输入以合成语音为主，也包含真人录音。数据集页面尚未提供训练文件。
 - id: interactspeech
   name: InteractSpeech
-  title: Synthetic interactive / duplex speech dataset
+  title: 'InteractSpeech: A Speech Dialogue Interaction Corpus for Spoken Dialogue Model'
   date: 2025-11
-  venue: ''
+  venue: Findings of EMNLP 2025
   org: ''
-  status: open_weights
+  status: code_only
   star: false
   links:
     web: https://aclanthology.org/2025.findings-emnlp.424/
+    docs: https://interactspeech.github.io/
+    data: https://huggingface.co/datasets/1f/interactspeech
   sections:
+  - data-real
   - data-synthetic
-  note_en: Synthesized interactive speech for duplex training.
-  note_zh: 用于双工训练的合成交互语音。
+  note_en: The corpus combines about 112 hours of synthesized English dialogue with 38 hours of real speech. The public dataset contains text, timing and interaction labels, not audio.
+  note_zh: 语料包含约 112 小时合成英语对话和 38 小时真实语音。公开数据集含文本、时间戳与交互标注，不含音频。
 - id: emilia
   name: Emilia
-  title: Emilia large-scale multilingual speech generation corpus
+  title: 'Emilia: An Extensive, Multilingual, and Diverse Speech Dataset for Large-Scale Speech Generation'
   date: 2024-07
-  venue: ''
-  org: ''
-  status: open_weights
+  venue: SLT 2024
+  org: Amphion
+  status: code_only
   star: false
   links:
+    arxiv: https://arxiv.org/abs/2407.05361
     code: https://github.com/open-mmlab/Amphion
-    hf: https://huggingface.co/datasets/amphion/Emilia-Dataset
+    data: https://huggingface.co/datasets/Amphion/Emilia-Dataset
   sections:
-  - data-synthetic
-  note_en: Large in-the-wild speech corpus widely used for TTS/SLM training.
-  note_zh: 大规模野外语音语料，广泛用于 TTS/SLM 训练。
+  - data-real
+  note_en: The original Emilia corpus contains over 101,000 hours of in-the-wild recordings in six languages, filtered by Emilia-Pipe. Download requires accepting the access terms.
+  note_zh: 原版 Emilia 含六种语言、超过 10.1 万小时的真实场景录音，由 Emilia-Pipe 筛选。下载需接受访问条款。
 - id: sommelier
   name: Sommelier
-  title: Scalable open multi-turn audio preprocessing for full-duplex SLMs
+  title: 'Sommelier: Scalable Open Multi-turn Audio Pre-processing for Full-duplex Speech Language Models'
   date: 2026-03
   venue: ''
   org: ''
@@ -1348,24 +1454,26 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2603.25750
+    code: https://github.com/naver-ai/sommelier
   sections:
   - data-pipelines
-  note_en: Pipeline to curate multi-turn duplex audio from open sources.
-  note_zh: 从开放来源整理多轮双工音频的预处理管线。
+  note_en: Uses speaker diarization, overlap handling and an ASR ensemble to curate multi-turn speech for duplex training.
+  note_zh: 通过说话人分离、重叠处理和多套 ASR 系统的集成，整理适合双工训练的多轮语音。
 - id: covomix
   name: CoVoMix
-  title: Mixing of human conversations for duplex-style training
+  title: 'CoVoMix: Advancing Zero-Shot Speech Generation for Human-like Multi-talker Conversations'
   date: 2024-04
-  venue: ''
+  venue: NeurIPS 2024
   org: ''
   status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2404.06690
+    code: https://github.com/vivian556123/NeurIPS2024-CoVoMix
   sections:
   - data-pipelines
-  note_en: Conversation mixing pipeline creating overlapping/duplex-like audio.
-  note_zh: 通过会话混合构造重叠/类双工音频的管线。
+  note_en: Synthesizes overlapping dialogue from text via per-speaker semantic tokens and a flow-matching acoustic model. Code is available without trained weights.
+  note_zh: 将对话文本转为各说话人的语义令牌，再通过流匹配声学模型合成含重叠的语音。已发布代码，未提供训练权重。
 - id: duplexact
   name: DuplexAct
   title: 'DuplexAct: How Interactive Are Frontier Full-Duplex Spoken Language Models?'
@@ -1376,11 +1484,11 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2610.17738
-    code: https://github.com/JiahengDong/DuplexAct
+    data: https://huggingface.co/datasets/LincolnD/DuplexAct
   sections:
   - bench-timing
-  note_en: Action-level taxonomy with 4,691 instances and success criteria for eight interaction actions; distinct from DuplexAct-Bench (arXiv 2609.39446).
-  note_zh: 八种交互动作的动作级分类与 4691 条实例及成功标准；与 DuplexAct-Bench（arXiv 2609.39446）不同。
+  note_en: Eight interaction actions across 4,691 cases. The gated release includes 3,456 audio examples and a recipe to rebuild 1,235 more from separately licensed CANDOR. Distinct from DuplexAct-Bench.
+  note_zh: 4,691 个案例覆盖八类交互动作。受限发布中含 3,456 条音频及其余 1,235 条的重建脚本，重建需另获 CANDOR 许可。与 DuplexAct-Bench 是不同工作。
 - id: people-conversation-bench
   name: People Conversation Bench
   title: 'People Making Conversation: Evaluating How Naturally Speech Models Converse'
@@ -1395,53 +1503,56 @@ entries:
   sections:
   - bench-timing
   - bench-content
-  note_en: Scores realtime systems at Seamless Interaction pauses and turn ends against what people actually did; releases labels, harness, and outputs.
-  note_zh: 在 Seamless Interaction 停顿与话轮末对照真人行为评分实时系统；公开标注、评测架与输出。
+  note_en: Compares real-time systems with human behavior at 427 pauses and 482 turn ends in 176 Seamless Interaction conversations. Labels, evaluation code and outputs are released.
+  note_zh: 在 Seamless Interaction 的 176 段对话中，对照真人行为评估实时系统在 427 次停顿和 482 个话轮末的表现。已公开标注、评测代码与输出。
 - id: dyafdb
   name: DyaFDB
   title: 'Conversation Is a Two-Body Problem: Dyadic Evaluation of Full-Duplex Dialogue Models'
   date: 2026-10
   venue: ''
   org: KAIST
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2610.08125
+    web: https://dyafdb.github.io/
+    code: https://github.com/sungnyun/dyafdb
   sections:
   - bench-method
   - bench-timing
-  note_en: Dyadic evaluation where two full-duplex models converse under assigned roles and both sides are scored.
-  note_zh: 双体评测：两个全双工模型在给定角色下直接对话并对双方打分。
+  note_en: Two full-duplex models converse under assigned roles and both are scored. The main study recorded 7,560 conversations across 140 scenarios.
+  note_zh: 两个全双工模型在给定角色下直接对话，双方均接受评分。主实验在 140 个场景中记录了 7,560 段对话。
 - id: multiparty-turnbench
   name: MultiPartyTurnBench
   title: 'MultiPartyTurnBench: Benchmarking Floor Control in Multi-Party Spoken Dialogue'
   date: 2026-10
   venue: ''
   org: University of Maryland
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2610.20172
-    web: https://multiparty-turnbench.github.io/
+    data: https://huggingface.co/datasets/puneetUMD/MultiPartyTurnBench
   sections:
   - bench-multiparty
-  note_en: 240 channel-separated multi-party conversations evaluating end-of-turn and interruption floor control for 2–5 speakers.
-  note_zh: 240 段分轨多方对话，评测 2–5 人场景的句末与打断控场。
+  note_en: 240 synthetic conversations with separate channels for 2–5 speakers test whether a pause ends a turn and whether an interruption takes the floor. Dataset access is gated.
+  note_zh: 240 段 2–5 人分轨合成对话，评测停顿是否意味着话轮结束，以及打断是否真正取得话语权。下载需接受访问条件。
 - id: p3ibench
   name: P3IBench
-  title: 'P3IBench: Benchmarking Proactive Video Assistants in Real-Life Scenarios'
+  title: 'From Perception to Prediction and Intervention: Benchmarking Proactive Video Assistants in Real-Life Scenarios'
   date: 2026-10
   venue: ''
   org: Fudan University
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2610.21568
+    data: https://huggingface.co/datasets/AstroCuibing/P3IBench
   sections:
   - bench-proactive
   - bench-omni
-  note_en: Proactive streaming-video benchmark covering perception, risk prediction, and intervention timing; also trains P3I-Assistant-4B.
-  note_zh: 主动流式视频基准，覆盖感知、风险预测与介入时机；并训练 P3I-Assistant-4B。
+  note_en: Tests perception, risk prediction and intervention timing in streaming video. The authors trained P3I-Assistant-4B on separate data.
+  note_zh: 评测流式视频中的感知、风险预测与介入时机。作者使用额外数据训练了 P3I-Assistant-4B。
 - id: interactionbench
   name: InteractionBench
   title: 'InteractionBench: A Real-Time Interaction Benchmark for Streaming Video Systems'
@@ -1453,16 +1564,16 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2610.05775
     code: https://github.com/Espere-1119-Song/InteractionBench
-    hf: https://huggingface.co/datasets/InteractionBench/InteractionBench
+    data: https://huggingface.co/datasets/InteractionBench/InteractionBench
     web: https://www.enxinsong.com/projects/interactionbench/
   sections:
   - bench-proactive
   - bench-omni
-  note_en: 1,060 interactions over 812 videos scoring content, timing, and silence compliance for streaming video assistants.
-  note_zh: 812 段视频上 1060 次交互，对流式视频助手评内容、时机与保持静默合规。
+  note_en: 1,060 items across 812 videos test response content, timing and silence. In 69 items the assistant must remain silent throughout.
+  note_zh: 812 段视频上的 1,060 个测试项考察回复内容、时机和静默行为，其中 69 项要求全程静默。
 - id: smoothconv-duplexconv
   name: SmoothConv / DuplexConv
-  title: 'SmoothConv and DuplexConv: Complementary Mandarin Multi-Party Conversational Speech Corpora'
+  title: 'SmoothConv and DuplexConv: Complementary Mandarin Multi-Party Conversational Speech Corpora for Speech Interaction'
   date: 2026-10
   venue: ''
   org: NWPU ASLP / QualiaLabs
@@ -1471,11 +1582,202 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2610.11150
     code: https://github.com/qualialabsAI/SmoothConv-DuplexConv
-    hf: https://huggingface.co/datasets/qualialabsAI/SmoothConv
-    data: https://huggingface.co/datasets/qualialabsAI/DuplexConv
+    data: https://huggingface.co/datasets/qualialabsAI/SmoothConv
+    hf: https://huggingface.co/datasets/qualialabsAI/DuplexConv
   sections:
   - data-real
   - multiparty
   - bench-multiparty
-  note_en: '2,100h Mandarin multi-party corpora: SmoothConv (~100h expert) plus DuplexConv (~2,000h LLM-assisted) with synchronized tracks.'
-  note_zh: 2100 小时普通话多方语料：SmoothConv（约 100h 人工）与 DuplexConv（约 2000h LLM 辅助），含同步分轨。
+  note_en: Synchronized tracks for two to four Mandarin speakers. SmoothConv has 100 hours of human-verified annotations for evaluation; DuplexConv has 2,000 hours of automatically annotated speech for training.
+  note_zh: 两至四人普通话对话，同步分轨录音。SmoothConv 含 100 小时人工核验标注，供评测使用；DuplexConv 含 2,000 小时自动标注语音，供训练使用。
+- id: emilia-duplex
+  name: EmiliaDuplex
+  title: Multilingual Two-Channel Speech and Asynchronous Delegation Data for AmphionLive
+  date: 2026-12
+  org: Amphion
+  status: code_only
+  links:
+    web: https://emiliaduplex.github.io/
+    data: https://huggingface.co/datasets/AmphionLive/EmiliaDuplex
+    hf: https://huggingface.co/datasets/AmphionLive/EmiliaDuplex-Compact
+  sections:
+  - data-synthetic
+  note_en: About 55,800 hours generated and 46,500 kept for training. Ten-language delegation sessions align two speech tracks with pasted text, tool calls and progress reports. Compact retains only user audio.
+  note_zh: 约合成 5.58 万小时，过滤后保留 4.65 万小时用于训练。十种语言的委派会话将双轨语音与粘贴文本、工具调用和进度消息对齐。Compact 版仅保留用户侧音频。
+- id: turnbench-scoring
+  name: TurnBench Scoring Study
+  title: 'TurnBench (v1) Can Be Solved Without Predicting Turn-Taking: Lessons for Turn-Taking Benchmarks'
+  date: 2026-12
+  org: KTH
+  status: code_only
+  links:
+    arxiv: https://arxiv.org/abs/2612.05869
+    code: https://github.com/gabriel-skantze/turnbench-shortcuts
+    web: https://turnbench.sesame.com/#scoring-notice
+  sections:
+  - bench-method
+  note_en: A long scoring window can reward detecting a floor change after it happened. Fixed decision points with matching filters for positive and negative examples separate prediction from reaction.
+  note_zh: 过长的计分窗口可能奖励「事后检测到换人」。固定决策时刻，对正负样本采用相同过滤规则，才能区分预测与事后反应。
+- id: tau-i18n
+  name: τ-i18n
+  title: 'τ-i18n: Evaluation across languages and beyond task completion'
+  date: 2026-10
+  org: Sierra
+  status: code_only
+  links:
+    blog: https://sierra.ai/blog/tau-i18n
+    web: https://taubench.com/
+    code: https://github.com/sierra-research/tau2-bench
+  sections:
+  - bench-agent
+  - bench-paraling
+  note_en: Extends τ-Voice to six languages including Mandarin with matched tasks, tools and policies. Scores completion, interaction and spoken generation quality separately.
+  note_zh: 将 τ-Voice 扩展至含普通话在内的六种语言，对齐任务、工具和规则，分开报告完成度、交互表现与口语生成质量。
+- id: duplexledger
+  name: DuplexLedger
+  title: 'DuplexLedger: Benchmarking Transactional Memory in Full-Duplex Speech Agents'
+  date: 2026-10
+  status: code_only
+  links:
+    arxiv: https://arxiv.org/abs/2610.27581
+    code: https://github.com/lyx-researcher/DuplexLedger
+    data: https://huggingface.co/datasets/dontdef/DuplexLedger
+  sections:
+  - bench-state
+  - agentic-memory
+  note_en: In 1,094 synthetic English and Chinese sessions, checks which facts should be written, updated, ignored or retained through interruptions, backchannels and side talk.
+  note_zh: 在 1,094 段中英合成会话中，检查打断、附和及旁人交谈时哪些事实应写入、更新、忽略或保留。
+- id: joi-bench-task
+  name: Joi-Bench-Task
+  title: 'Joi-Bench-Task: Benchmarking Task Coordination in Full-duplex Voice Agents through Interactive Simulation'
+  date: 2026-11
+  status: paper_only
+  links:
+    arxiv: https://arxiv.org/abs/2611.12118
+  sections:
+  - bench-agent
+  - bench-state
+  note_en: 140 cases across 60 scenarios test whether agents preserve pending tasks after request changes and resume unfinished reports after interruptions.
+  note_zh: 60 个场景下的 140 个案例检查用户变更请求后智能体能否保留其余任务，以及被打断后能否补报未说完的结果。
+- id: mu-bench
+  name: μ-Bench
+  title: 'μ-Bench: Benchmarking Multi-User Task Completion in Shared Interaction Voice Agents'
+  date: 2026-11
+  status: code_only
+  links:
+    arxiv: https://arxiv.org/abs/2611.34920
+    code: https://github.com/lqh1106/mu-bench
+    data: https://huggingface.co/datasets/linqihao/mu-bench
+  sections:
+  - bench-multiparty
+  - bench-agent
+  note_en: Multiple simulated callers react in one full-duplex session. Eight variants of 100 scenarios yield 800 baseline cases testing joint task completion, per-user authority and privacy, with and without tools.
+  note_zh: 多名模拟用户在同一全双工会话中动态回应。100 个场景各有八个变体，共 800 个基础案例，在有无工具两种设置下考察共同任务、各用户权限与隐私边界。
+- id: asyncvoicebench
+  name: AsyncVoiceBench
+  title: Streaming Speech Evaluation for Concurrent Dialogue and Background Tasks
+  date: 2026-12
+  org: SJTU X-LANCE / Shanghai Innovation Institute
+  status: code_only
+  links:
+    web: https://hengtaowu.github.io/xlive/
+    code: https://github.com/HengtaoWu/xlive
+    data: https://huggingface.co/datasets/HengtaoWu/AsyncVoiceBench
+  sections:
+  - bench-agent
+  - bench-state
+  note_en: X-Live's 100 English episodes use 456 recorded utterances. Tasks finish out of order or mid-speech; the agent must handle follow-ups, selective cancellation and delayed delivery.
+  note_zh: X-Live 配套的 100 个英文场景使用 456 条录音。任务可能乱序完成或在用户说话时返回，考察追问、选择性取消与延后播报。
+- id: cekura-bench
+  name: Cekura Bench
+  title: 'Cekura Bench: Benchmarking Realtime Voice Agents Under Cue-Anchored Perturbations'
+  date: 2026-12
+  org: Cekura
+  status: code_only
+  links:
+    arxiv: https://arxiv.org/abs/2612.12131
+    code: https://github.com/cekura-ai/cekura-bench
+    data: https://huggingface.co/datasets/cekura/s2s-agent-bench
+  sections:
+  - bench-agent
+  - bench-state
+  note_en: In 82 live-call scenarios a synthetic caller introduces pauses, noise and interruptions at dialogue cues rather than fixed timestamps. Mock tools allow exact argument checks.
+  note_zh: 82 个实时通话场景中，合成用户按对话线索而非固定时间点引入停顿、噪声和打断。模拟工具后端可精确核对参数。
+- id: duplexcua-bench
+  name: DuplexCUA-Bench
+  title: 'DuplexCUA-Bench: Benchmarking Full-Duplex Voice Agents for Computer Use'
+  date: 2026-12
+  org: CyboPal Lab et al.
+  status: code_only
+  links:
+    arxiv: https://arxiv.org/abs/2612.32416
+    web: https://lab.cybopal.com/full-duplex-cua-bench
+    code: https://github.com/cybopal/full-duplex-cua-bench
+    data: https://huggingface.co/datasets/cybopal/full-duplex-cua-bench
+  sections:
+  - bench-agent
+  - bench-state
+  note_en: Aligns recorded and synthesized speech with GUI actions across 15 web and 14 macOS apps. Checks actual app state after a goal change, side talk or stop request. Data access is gated.
+  note_zh: 将真人录音及合成语音与 15 个 Web 和 14 个 macOS 应用中的 GUI 操作对齐，检查改目标、旁人说话或要求停止后的应用状态。数据需接受访问条件。
+- id: av-duplexbench
+  name: AV-DuplexBench
+  title: 'AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue'
+  date: 2026-12
+  org: Renmin University of China / Xiaomi MiLM Plus
+  status: code_only
+  links:
+    arxiv: https://arxiv.org/abs/2612.11004
+    web: https://seerray-lab.github.io/AV-DuplexBench/
+    code: https://github.com/SeerRay-Lab/AV-DuplexBench
+    data: https://huggingface.co/datasets/SeerRay-Lab/AV_DuplexBench
+  sections:
+  - bench-omni
+  - bench-timing
+  note_en: Replays 845 clips with synthesized user speech. Nine tasks pair cues that should change behaviour with cues that should not, both during speech and during silence.
+  note_zh: 回放 845 段叠加合成用户语音的视听片段。九项任务配对考察应当改变与应当维持行为的线索，覆盖助手发言和静默两种状态。
+- id: duplexworld-omni
+  name: DuplexWorld-Omni
+  title: 'DuplexWorld-Omni: Live benchmarking of full-duplex audio-visual agents on everyday tasks'
+  date: 2026-12
+  status: code_only
+  links:
+    arxiv: https://arxiv.org/abs/2612.14354
+    web: https://duplexworld.github.io/omni/
+    code: https://github.com/duplexworld/duplexworld-benchmark/tree/main/omni
+    data: https://huggingface.co/datasets/CentificResearchLab/duplex-world-omni
+  sections:
+  - bench-omni
+  - bench-agent
+  note_en: A simulated caller and five responsive audiovisual worlds support 360 three-stage tasks. The agent's actions change what it will see and hear next, unlike fixed video replay.
+  note_zh: 模拟用户与五个可响应的视听环境构成 360 个三阶段任务。智能体的操作会改变接下来看到和听到的内容，有别于固定视频回放。
+- id: omni-life
+  name: Omni-Life
+  title: "Omni-Life: Benchmarking Omnimodal Real-Time AI Assistants in People's Daily Lives"
+  date: 2026-11
+  status: code_only
+  links:
+    arxiv: https://arxiv.org/abs/2611.02835
+    code: https://github.com/todayai-labs/omni-life
+    data: https://huggingface.co/datasets/mengze-hong/omni-life
+  sections:
+  - bench-omni
+  - bench-proactive
+  note_en: Among 400 real and synthetic videos, 103 require complete silence. Streaming intervention timing is scored separately from bilingual turn-based QA.
+  note_zh: 400 段真实与合成视频中有 103 段要求全程静默。流式主动介入时机与双语轮次问答分开计分。
+- id: sitcom
+  name: SitCom
+  title: 'SitCom: Scaling Egocentric Multi-Party Spoken Dialogue for Situated Communication Assistance'
+  date: 2026-12
+  venue: NeurIPS 2026
+  status: code_only
+  links:
+    arxiv: https://arxiv.org/abs/2612.11378
+    web: https://hs-yn.github.io/SitCom/
+    code: https://github.com/HS-YN/SitCom
+    data: https://huggingface.co/datasets/yhytoto12/SitCom-Bench
+  sections:
+  - bench-multiparty
+  - data-real
+  - data-synthetic
+  note_en: Pairs 15,816 hours of spatially rendered dialogue with 144 hours of real recordings. SitCom-Bench has 4,173 human-validated questions, including queries based only on the conversation so far.
+  note_zh: 15,816 小时空间渲染合成对话配合 144 小时真实录音。SitCom-Bench 含 4,173 道人工核验问题，其中部分仅基于提问前已发生的对话作答。

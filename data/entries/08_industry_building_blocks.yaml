@@ -1,32 +1,36 @@
 entries:
 - id: ind-gpt-live-1-mini
-  name: gpt-live-1-mini
-  title: OpenAI GPT-Live 1 mini
+  name: GPT-Live-1 mini
+  title: OpenAI GPT-Live-1 mini for ChatGPT Voice
   date: 2026-07
   venue: ''
   org: OpenAI
   status: closed
   star: false
   links:
-    docs: https://developers.openai.com/api/docs/models/gpt-live-1
+    blog: https://openai.com/index/introducing-gpt-live/
+    docs: https://deploymentsafety.openai.com/gpt-live-1-1
   sections:
+  - duplex-documented
   - industry-openai
-  note_en: Smaller/cheaper Live tier; verify modality and delegation parity with full.
-  note_zh: 更小/更便宜的 Live 档；需核对与完整版模态和委派能力是否一致。
+  note_en: July ChatGPT Voice model succeeded by GPT-Live-1.1 Quip. These are product names, not documented Live API model IDs.
+  note_zh: 7 月推出的 ChatGPT Voice 型号，后继为 GPT-Live-1.1 Quip。两者均为产品端名称，并非已公布的 Live API 模型 ID。
 - id: ind-gpt-realtime-2.1
   name: gpt-realtime-2.1
   title: OpenAI GPT Realtime 2.1 / 2.1 mini
-  date: 2026-05
+  date: 2026-07
   venue: ''
   org: OpenAI
   status: closed
   star: true
   links:
     docs: https://developers.openai.com/api/docs/models/gpt-realtime-2.1
+    web: https://developers.openai.com/api/docs/changelog
   sections:
+  - agentic-native
   - industry-openai
-  note_en: Realtime session with configurable reasoning and tools; not identical to Live.
-  note_zh: Realtime 会话，可配推理与工具；架构不等于 GPT-Live。
+  note_en: 'Released July 6 on `/v1/realtime` with configurable reasoning and tool use. This is a separate API from delegated GPT-Live sessions.'
+  note_zh: '7 月 6 日在 `/v1/realtime` 上线，支持可配置推理与工具调用。与可委派后台的 GPT-Live 会话是不同接口。'
   license: Commercial terms of service
   modalities: A/I/T → A/T
 - id: ind-gpt-realtime-translate
@@ -38,8 +42,9 @@ entries:
   status: closed
   star: false
   links:
-    docs: https://developers.openai.com/api/docs/
+    docs: https://developers.openai.com/api/docs/models/gpt-realtime-translate
   sections:
+  - simul-s2st
   - industry-openai
   note_en: Realtime translation-oriented endpoint; not a general duplex chat model.
   note_zh: 面向实时翻译的端点；不是通用双工闲聊模型。
@@ -68,42 +73,61 @@ entries:
   status: closed
   star: true
   links:
-    docs: https://ai.google.dev/gemini-api/docs/live-api/thinking
+    docs: https://ai.google.dev/gemini-api/docs/live-api/tools
+    web: https://ai.google.dev/gemini-api/docs/changelog
   sections:
   - industry-google
   - dual-closed
-  note_en: Keeps interaction while backend extended thinking runs.
-  note_zh: 后台 Extended Thinking 期间仍保持交互。
+  note_en: 'Google launched `gemini-3.8-live-extended-thinking` separately from `gemini-3.8-live` on September 15, 2026. It can speak while reasoning and supports only asynchronous function calls. March’s `gemini-3.1-flash-live-preview` supports only synchronous calls.'
+  note_zh: '2026 年 9 月 15 日与 `gemini-3.8-live` 一同发布的独立型号。`gemini-3.8-live-extended-thinking` 可在后台推理时继续对话，仅支持异步函数调用；3 月的 `gemini-3.1-flash-live-preview` 仅支持同步调用。'
 - id: ind-gemini-25-flash-native-audio
   name: Gemini 2.5 Flash Native Audio
-  title: Gemini 2.5 Flash native audio Live preview lineage
-  date: 2025-04
+  title: Gemini 2.5 Flash Native Audio in the Live API
+  date: '2025-05-20'
   venue: ''
   org: Google DeepMind
   status: closed
   star: false
   links:
-    docs: https://ai.google.dev/gemini-api/docs/live
+    docs: https://ai.google.dev/gemini-api/docs/changelog
+    web: https://ai.google.dev/gemini-api/docs/deprecations
+    blog: https://developers.googleblog.com/en/google-io-2025-developer-keynote-recap/
   sections:
   - industry-google
-  note_en: Native-audio preview generation; some live-preview endpoints are retired, so look up exact model IDs in the deprecation table.
-  note_zh: 原生音频预览代；部分 live-preview 端点已退役，需按精确模型 ID 查停用表。
+  - blogs
+  note_en: 'First native-audio preview on 2025-05-20. Google lists 2027-03-31 as the earliest shutdown for `gemini-2.5-flash-native-audio-preview-12-2025` and recommends `gemini-live-1`. This is not a confirmed shutdown day.'
+  note_zh: '首个原生音频预览版于 2025-05-20 发布。Google 列出的 `gemini-2.5-flash-native-audio-preview-12-2025` 最早停服日期为 2027-03-31，建议迁移至 `gemini-live-1`；这不是确定的停服日。'
   license: Commercial terms of service
   modalities: A/V/T → A/T
 - id: ind-gemini-35-live-translate
-  name: Gemini 3.5 Live Translate
-  title: Gemini Live speech translation SKU
+  name: Gemini 3.5 Live Translate Preview
+  title: Gemini Live Speech Translation Preview
   date: 2026-06
   venue: ''
   org: Google DeepMind
   status: closed
   star: false
   links:
-    docs: https://ai.google.dev/gemini-api/docs/
+    docs: https://ai.google.dev/gemini-api/docs/deprecations
   sections:
+  - simul-s2st
   - industry-google
-  note_en: Live translation-oriented Gemini SKU; separate from general Live chat.
-  note_zh: 面向实时翻译的 Gemini SKU；与通用 Live 闲聊分开。
+  note_en: 'Google recommends `gemini-4-live-translate` for `gemini-3.5-live-translate-preview` but has not announced a shutdown date.'
+  note_zh: 'Google 建议从 `gemini-3.5-live-translate-preview` 升级至 `gemini-4-live-translate`，尚未公布停服日期。'
+- id: gemini-4-live-translate
+  name: Gemini 4 Live Translate
+  title: Gemini 4 Live Translate for Streaming Speech-to-Speech Translation
+  date: 2026-12
+  org: Google DeepMind
+  status: closed
+  links:
+    docs: https://ai.google.dev/gemini-api/docs/models/gemini-4-live-translate
+    web: https://ai.google.dev/gemini-api/docs/changelog
+  sections:
+  - simul-s2st
+  - industry-google
+  note_en: 'Dedicated live speech translation model released Dec 2. Matches the speaker’s voice by default or uses a preset; distinct from the conversational `gemini-4-live`.'
+  note_zh: '12 月 2 日发布的实时语音翻译专用模型。默认匹配原说话人音色，也可选预设音色；区别于对话型号 `gemini-4-live`。'
 - id: ind-qwen-audio-30
   name: Qwen-Audio 3.0
   title: Qwen-Audio 3.0 Realtime Plus / Flash
@@ -122,20 +146,22 @@ entries:
   modalities: A/T → A/T
 - id: ind-qwen38-omni-flash-realtime
   name: Qwen3.8-Omni-Flash-Realtime
-  title: Qwen3.8 Omni Flash Realtime API
+  title: 'Qwen3.8-Omni: Towards Native Omni-Modal Agents'
   date: 2026-09
   venue: ''
   org: Alibaba / Qwen
   status: closed
   star: false
   links:
-    docs: https://docs.modelstudio.console.alibabacloud.com/en/model-studio/omni
+    docs: https://www.alibabacloud.com/help/en/model-studio/qwen3-8-omni-flash-realtime
     arxiv: https://arxiv.org/abs/2609.25611
     code: https://github.com/QwenLM/Qwen-Live-Harness
   sections:
+  - streaming-omni-assistants
+  - agentic-native
   - industry-alibaba
-  note_en: Flash realtime omni API in the Qwen3.8 line; the regular qwen3.8-omni-flash Chat/Responses endpoint outputs text only.
-  note_zh: Qwen3.8 线的 Flash 实时 Omni API；普通 qwen3.8-omni-flash 的 Chat/Responses 接口只输出文本。
+  note_en: Streams audio and image frames, supports interruption and function or MCP tools, and returns audio and text. The standard `qwen3.8-omni-flash` endpoint outputs text only.
+  note_zh: 流式接收音频与图像帧，支持打断、函数调用和 MCP 工具，输出音频与文本。普通 `qwen3.8-omni-flash` 端点只输出文本。
   license: Commercial terms of service; harness Apache-2.0
   modalities: 'A/V/I/T → Realtime: A/T; standard: T'
 - id: ind-qwen35-omni-plus-realtime
@@ -147,7 +173,7 @@ entries:
   status: closed
   star: false
   links:
-    docs: https://www.alibabacloud.com/help/en/model-studio/
+    docs: https://www.alibabacloud.com/help/en/model-studio/qwen3-5-omni-plus-realtime
     code: https://github.com/QwenAudio/qwen-audio-agent
   sections:
   - industry-alibaba
@@ -162,11 +188,13 @@ entries:
   status: closed
   star: false
   links:
-    docs: https://www.alibabacloud.com/help/en/model-studio/
+    web: https://www.alibabacloud.com/en/notice/detail?id=2345
+    docs: https://www.alibabacloud.com/help/en/model-studio/model-depreciation
   sections:
+  - simul-s2st
   - industry-alibaba
-  note_en: Live translation SKU; not a general duplex assistant.
-  note_zh: 实时翻译型号；不是通用双工助手。
+  note_en: '`qwen3-livetranslate-flash-realtime` retired on 2026-10-10. `qwen3-livetranslate-flash` and its `-2025-12-01` snapshot are scheduled for shutdown on 2027-03-01.'
+  note_zh: '`qwen3-livetranslate-flash-realtime` 已于 2026-10-10 退役。`qwen3-livetranslate-flash` 及其 `-2025-12-01` 快照计划于 2027-03-01 停服。'
 - id: ind-doubao-o20
   name: Doubao O2.0
   title: Doubao O2.0 omni / voice product line
@@ -176,12 +204,12 @@ entries:
   status: closed
   star: false
   links:
-    web: https://www.volcengine.com/
-    docs: https://docs.volcengine.com/docs/real_time_communication/Accessend-to-endreal-timespeechlargemodel?lang=zh
+    web: https://docs.volcengine.com/docs/doubao-voice/end-to-endreal-time-speech-large-model-api-access-document?lang=zh
+    docs: https://docs.volcengine.com/docs/real-time-communication/integrate-end-to-end-real-time-speech-llm?lang=zh
   sections:
   - industry-bytedance
-  note_en: Doubao omni/voice product naming; verify against current console IDs.
-  note_zh: 豆包 Omni/语音产品命名；以控制台当前 ID 为准。
+  note_en: 'The December 17, 2025 API update introduced O2.0 (`1.2.1.1`) and SC2.0 (`2.2.0.0`). The legacy RTC integration does not support visual input.'
+  note_zh: '2025 年 12 月 17 日的 API 更新推出 O2.0（`1.2.1.1`）和 SC2.0（`2.2.0.0`）。旧版 RTC 接入不支持视觉输入。'
   license: Commercial terms of service
   modalities: A/T → A/T; this RTC integration has no vision
 - id: ind-seed-realtime-voice-2025
@@ -201,18 +229,24 @@ entries:
   license: No open model license
   modalities: A → A
 - id: ind-seedrealtime-2026-08
-  name: SeedRealtime 2026-08
-  title: Seed Realtime voice update (2026-08)
+  name: SeedRealtime / Doubao-Seed-Realtime-1.0
+  title: 'SeedRealtime: An Audio-Visual Full-Duplex LLM'
   date: 2026-08
   venue: ''
   org: ByteDance / Seed
   status: closed
-  star: false
-  links: {}
+  star: true
+  links:
+    blog: https://seed.bytedance.com/en/seedrealtime
+    web: https://docs.volcengine.com/docs/doubao-voice/product-dynamics-1?lang=zh
+    docs: https://docs.volcengine.com/docs/doubao-voice/seedrealtime?lang=zh
   sections:
+  - duplex-documented
+  - streaming-omni-assistants
+  - when-to-speak
   - industry-bytedance
-  note_en: 2026-08 Seed realtime voice refresh; check Volcano console for SKU.
-  note_zh: 2026-08 Seed 实时语音更新；SKU 以火山控制台为准。
+  note_en: 'Announced Aug 5; listed by Volcengine in November. `session.model=1.3.0.0` adds camera or screen frames (up to 2 FPS) to duplex speech for visual triggers and tool use.'
+  note_zh: '8 月 5 日发布，11 月列入火山引擎产品动态。`session.model=1.3.0.0` 在双工语音上增加摄像头或屏幕画面（最高 2 FPS），支持视觉触发与工具调用。'
 - id: ind-nova-25-sonic
   name: Nova 2.5 Sonic
   title: Amazon Nova 2.5 Sonic
@@ -222,25 +256,28 @@ entries:
   status: closed
   star: false
   links:
-    docs: https://aws.amazon.com/ai/generative-ai/nova/
+    docs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html
+    web: https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-nova-2.5-Sonic/
   sections:
+  - agentic-native
   - industry-others
-  note_en: 2.5 Sonic tier; confirm region/feature matrix in AWS docs.
-  note_zh: 2.5 Sonic 档；区域与功能以 AWS 文档为准。
+  note_en: '`amazon.nova-2-5-sonic` uses Bedrock bidirectional streaming with configurable interruptions. Tool calls can run asynchronously while dialogue continues.'
+  note_zh: '`amazon.nova-2-5-sonic` 通过 Bedrock 双向流式接口提供可配置的打断控制。工具可在后台异步执行，对话仍可继续。'
 - id: ind-hume-evi
-  name: Hume EVI 3 / 4-mini
-  title: Hume Empathic Voice Interface 3 and 4-mini
-  date: 2025-05
+  name: Hume EVI 3 / 4 mini
+  title: Hume Empathic Voice Interface 3 and 4 mini APIs
+  date: 2025-07
   venue: ''
   org: Hume
   status: closed
   star: false
   links:
-    docs: https://dev.hume.ai/docs/speech-to-speech-evi/configuration/evi-version
+    blog: https://www.hume.ai/blog/announcing-evi-3-api
+    docs: https://dev.hume.ai/home/support/retired-voice-apis
   sections:
   - industry-others
-  note_en: Empathic voice API focused on expressive/emotional interaction; EVI 1/2 are no longer supported. TTS and EVI APIs sunset announced 2026-10-02 with access ending 2026-11-13.
-  note_zh: 强调表达/情绪交互的共情语音 API；EVI 1/2 已停止支持。2026-10-02 宣布 TTS 与 EVI API 将于 2026-11-13 停服。
+  note_en: 'Retired: access to the hosted EVI 3, EVI 4 mini and Octave TTS APIs ended for new and existing integrations on 2026-11-13.'
+  note_zh: '已停服：2026-11-13 起，托管的 EVI 3、EVI 4 mini 与 Octave TTS API 均已对新老接入方停止服务。'
   license: Commercial terms of service
   modalities: A/T → A/T
 - id: ind-sensenova-omni
@@ -268,11 +305,13 @@ entries:
   status: closed
   star: false
   links:
-    docs: https://open.bigmodel.cn/dev/api/rtav/GLM-Realtime
+    docs: https://docs.bigmodel.cn/cn/guide/models/sound-and-video/glm-realtime
   sections:
+  - streaming-omni-assistants
+  - agentic-native
   - industry-others
-  note_en: Closed realtime AV API; distinct from open GLM-4-Voice weights.
-  note_zh: 闭源实时音视频 API；与开源 GLM-4-Voice 权重不同。
+  note_en: The WebSocket API accepts audio and video frames, supports function calls and offers server or client VAD. Barge-in support alone does not establish native speech duplex.
+  note_zh: WebSocket 接口接收音频和视频帧，支持函数调用及服务端或客户端 VAD。仅凭可打断不能认定原生语音全双工。
 - id: ind-baidu-speech-llm
   name: Baidu Speech LLM
   title: Baidu Qianfan / speech LLM realtime offerings
@@ -316,7 +355,8 @@ entries:
   status: closed
   star: false
   links:
-    web: https://www.sesame.com/
+    web: https://www.sesame.com/faq
+    blog: https://www.sesame.com/journal/crossing-the-uncanny-valley-of-voice
   sections:
   - industry-others
   note_en: Product personas demoing Sesame conversational speech tech.
@@ -332,24 +372,29 @@ entries:
   status: open_weights
   star: false
   links:
-    web: https://www.liquid.ai/
+    hf: https://huggingface.co/LiquidAI/LFM2.5-Audio-1.5B
+    code: https://github.com/Liquid4All/liquid-audio
+    blog: https://www.liquid.ai/blog/introducing-lfm2-5-the-next-generation-of-on-device-ai
   sections:
   - industry-others
-  note_en: Liquid Foundation Models audio variant.
-  note_zh: Liquid Foundation Models 音频变体。
+  note_en: 'Released January 5, 2026. LFM2.5-Audio-1.5B interleaves text and speech for conversation and uses sequential generation for ASR and TTS.'
+  note_zh: '2026 年 1 月 5 日发布。LFM2.5-Audio-1.5B 在对话中交错生成文本与语音，识别和合成则采用顺序生成。'
+  license: LFM Open License v1.0
 - id: ind-talkingmachines
   name: TalkingMachines
-  title: Character.AI TalkingMachines voice stack
+  title: 'TalkingMachines: Real-Time Audio-Driven FaceTime-Style Video via Autoregressive Diffusion Models'
   date: 2025-06
   venue: ''
   org: Character.AI
-  status: closed
+  status: paper_only
   star: false
-  links: {}
+  links:
+    arxiv: https://arxiv.org/abs/2506.03099
+    blog: https://blog.character.ai/character-ais-real-time-video-breakthrough/
   sections:
   - industry-others
-  note_en: Character.AI conversational voice / talking machines product line.
-  note_zh: Character.AI 对话语音 / TalkingMachines 产品线。
+  note_en: Research demo of streaming avatar video driven by speech from a separate audio LLM. Character.AI explicitly described it as research, not a product launch.
+  note_zh: 研究演示使用独立音频大模型生成的语音驱动虚拟角色视频流。Character.AI 明确说明这是研究成果，并非产品发布。
 - id: ind-ernie-50
   name: ERNIE 5.0
   title: Baidu ERNIE 5.0 multimodal / voice capabilities
@@ -358,24 +403,28 @@ entries:
   org: Baidu
   status: closed
   star: false
-  links: {}
+  links:
+    docs: https://cloud.baidu.com/doc/qianfan/s/Kmh4stnjp
+    blog: https://ernie.baidu.com/research/posts/ernie5.0/
   sections:
   - industry-others
-  note_en: ERNIE 5.0 product multimodal/voice features via Qianfan.
-  note_zh: 文心 5.0 通过千帆提供的多模态/语音能力。
+  note_en: Baidu reports audio understanding and TTS for the unified model. Qianfan listed the November 13 preview for text generation and visual understanding, not realtime speech chat.
+  note_zh: 百度报告了统一模型的音频理解和语音合成能力。千帆 11 月 13 日上线的预览版列出的是文本生成和视觉理解，并非实时语音对话。
 - id: ind-apple-live-translation
-  name: Apple Live Translation / Siri AI
-  title: Apple Live Translation and Siri AI voice features
+  name: Apple Live Translation
+  title: Apple Intelligence Live Translation in Phone, FaceTime and Messages
   date: 2025-06
   venue: ''
   org: Apple
   status: closed
   star: false
-  links: {}
+  links:
+    web: https://www.apple.com/newsroom/2025/06/apple-intelligence-gets-even-more-powerful-with-new-capabilities-across-apple-devices/
   sections:
+  - simul-s2st
   - industry-others
-  note_en: On-device/OS-integrated live translation and Siri AI voice.
-  note_zh: 端侧/系统集成的实时翻译与 Siri AI 语音。
+  note_en: 'Announced June 9, 2025. On-device models speak translations aloud in Phone, show translated captions in FaceTime and translate text in Messages.'
+  note_zh: '2025 年 6 月 9 日公布。端侧模型在电话中朗读译文，在 FaceTime 中显示翻译字幕，在信息中翻译文字。'
 - id: ind-claude-voice
   name: Claude Voice Mode
   title: Anthropic Claude voice mode
@@ -385,7 +434,7 @@ entries:
   status: closed
   star: false
   links:
-    web: https://www.anthropic.com/
+    docs: https://support.claude.com/en/articles/11101966-using-voice-mode-on-claude-mobile-apps
   sections:
   - industry-others
   note_en: Claude app voice mode; cascade vs native duplex not fully public.
@@ -398,7 +447,9 @@ entries:
   org: Meta
   status: closed
   star: false
-  links: {}
+  links:
+    web: https://about.fb.com/news/2024/09/metas-ai-product-news-connect/
+    blog: https://about.fb.com/news/2024/09/ray-ban-meta-glasses-new-ai-features-and-partner-integrations/
   sections:
   - industry-others
   note_en: Meta AI assistant voice experiences across apps/devices.
@@ -430,17 +481,19 @@ entries:
   star: false
   links:
     docs: https://developers.deepgram.com/docs/voice-agent-llm-models
+    blog: https://deepgram.com/blog/introducing-ai-voice-agent-api
+    web: https://deepgram.com/blog/voice-agent-api-generally-available
   sections:
   - industry-others
   - bb-platforms
   - dual-cascade
-  note_en: 'Hosted listen–think–speak voice agent: STT-centric realtime stack with an external LLM as the thinking stage.'
-  note_zh: 托管的听–想–说语音 Agent：以 STT 为中心的实时栈，外接 LLM 作为思考环节。
+  note_en: 'Early access began September 19, 2024; GA followed June 16, 2025. The STT–LLM–TTS pipeline supports managed LLMs or a custom reasoning endpoint.'
+  note_zh: '2024 年 9 月 19 日开放抢先体验，2025 年 6 月 16 日正式可用。STT–LLM–TTS 流水线支持托管大模型或自定义推理端点。'
   license: Commercial terms of service
   modalities: Flux/Nova STT + think LLM + TTS
 - id: bb-mimi
   name: Mimi
-  title: Kyutai Mimi neural audio codec for Moshi
+  title: 'Moshi: a speech-text foundation model for real-time dialogue'
   date: 2024-09
   venue: ''
   org: Kyutai
@@ -452,8 +505,8 @@ entries:
     hf: https://huggingface.co/kyutai/mimi
   sections:
   - bb-codec
-  note_en: Landmark streaming codec used by Moshi full-duplex models.
-  note_zh: Moshi 全双工模型使用的里程碑式流式 codec。
+  note_en: The cited Moshi report introduces Mimi, its causal streaming audio codec operating at 12.5 frames per second.
+  note_zh: 所引 Moshi 技术报告介绍了配套的 Mimi 因果流式音频编解码器，每秒处理 12.5 帧。
 - id: bb-snac
   name: SNAC
   title: Multi-scale neural audio codec
@@ -464,13 +517,14 @@ entries:
   star: false
   links:
     code: https://github.com/hubertsiuzdak/snac
+    hf: https://huggingface.co/hubertsiuzdak/snac_24khz
   sections:
   - bb-codec
   note_en: Multi-resolution codec popular in open TTS/SLM stacks.
   note_zh: 多分辨率 codec，常见于开源 TTS/SLM 栈。
 - id: bb-encodec
   name: EnCodec
-  title: Meta EnCodec neural audio codec
+  title: 'High Fidelity Neural Audio Compression'
   date: 2022-10
   venue: ''
   org: Meta
@@ -479,6 +533,7 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2210.13438
     code: https://github.com/facebookresearch/encodec
+    hf: https://huggingface.co/facebook/encodec_24khz
   sections:
   - bb-codec
   note_en: Widely used RVQ audio codec baseline.
@@ -493,13 +548,14 @@ entries:
   star: false
   links:
     code: https://github.com/descriptinc/descript-audio-codec
+    hf: https://huggingface.co/descript/dac_24khz
   sections:
   - bb-codec
   note_en: High-quality neural audio codec (Descript).
   note_zh: Descript 高质量神经音频 codec。
 - id: bb-speechtokenizer
   name: SpeechTokenizer
-  title: Unified speech tokenizer with semantic+acoustic tokens
+  title: 'SpeechTokenizer: Unified Speech Tokenizer for Speech Large Language Models'
   date: 2023-08
   venue: ''
   org: ''
@@ -508,6 +564,7 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2308.16692
     code: https://github.com/ZhangXInFD/SpeechTokenizer
+    hf: https://huggingface.co/OpenMOSS-Team/SpeechTokenizer
   sections:
   - bb-codec
   note_en: Supervised semantic + acoustic residual tokenization.
@@ -522,6 +579,7 @@ entries:
   star: false
   links:
     code: https://github.com/jishengpeng/WavTokenizer
+    hf: https://huggingface.co/novateur/WavTokenizer
   sections:
   - bb-codec
   note_en: Compact wav tokenizer for generative speech models.
@@ -542,17 +600,20 @@ entries:
   note_zh: 改进的 X-Codec 族 tokenizer，用于 SLM。
 - id: bb-bicodec
   name: BiCodec
-  title: BiCodec dual-stream speech tokenizer
+  title: BiCodec single-stream speech codec for Spark-TTS
   date: 2025-03
   venue: ''
-  org: ''
+  org: SparkAudio
   status: open_weights
   star: false
-  links: {}
+  links:
+    hf: https://huggingface.co/SparkAudio/Spark-TTS-0.5B/tree/main/BiCodec
+    code: https://github.com/SparkAudio/Spark-TTS
   sections:
   - bb-codec
-  note_en: Dual-stream codec design for speech generation.
-  note_zh: 面向语音生成的双流 codec 设计。
+  note_en: 'Spark-TTS uses a single stream with two token types: semantic tokens for content and fixed-length global tokens for speaker attributes.'
+  note_zh: Spark-TTS 使用单流编码，包含两类 token：语义 token 表示内容，定长全局 token 表示说话人属性。
+  license: CC-BY-NC-SA-4.0 (Spark-TTS weights)
 - id: bb-glm4voice-tok
   name: GLM-4-Voice tokenizer
   title: Tokenizer stack from GLM-4-Voice
@@ -563,6 +624,7 @@ entries:
   star: false
   links:
     code: https://github.com/THUDM/GLM-4-Voice
+    hf: https://huggingface.co/zai-org/glm-4-voice-tokenizer
   sections:
   - bb-codec
   note_en: Speech tokenizer released with GLM-4-Voice.
@@ -577,6 +639,7 @@ entries:
   star: false
   links:
     code: https://github.com/FunAudioLLM/CosyVoice
+    hf: https://huggingface.co/FunAudioLLM/CosyVoice-300M
   sections:
   - bb-codec
   note_en: Tokenizer component in the CosyVoice TTS lineage.
@@ -590,14 +653,15 @@ entries:
   status: open_weights
   star: false
   links:
-    code: https://github.com/QwenLM
+    code: https://github.com/QwenLM/Qwen3-TTS
+    hf: https://huggingface.co/Qwen/Qwen3-TTS-Tokenizer-12Hz
   sections:
   - bb-codec
-  note_en: Tokenizer used by Qwen3-TTS models.
-  note_zh: Qwen3-TTS 使用的语音 tokenizer。
+  note_en: 'The `Qwen3-TTS-Tokenizer-12Hz` checkpoint encodes speech at 12.5 frames per second using 16 codebooks.'
+  note_zh: '`Qwen3-TTS-Tokenizer-12Hz` 使用 16 个码本，以每秒 12.5 帧的速率编码语音。'
 - id: bb-codec-superb
   name: Codec-SUPERB
-  title: SUPERB-style evaluation for neural codecs
+  title: 'Codec-SUPERB: An In-Depth Analysis of Sound Codec Models'
   date: 2024-02
   venue: ''
   org: ''
@@ -612,17 +676,20 @@ entries:
   note_zh: 比较语音 codec/tokenizer 的评测套件。
 - id: bb-dasb
   name: DASB
-  title: Discrete audio / speech benchmark for tokenizers
+  title: DASB - Discrete Audio and Speech Benchmark
   date: 2024-06
   venue: ''
   org: ''
   status: code_only
   star: false
-  links: {}
+  links:
+    arxiv: https://arxiv.org/abs/2406.14294
+    web: https://poonehmousavi.github.io/DASB-website/
+    code: https://github.com/speechbrain/benchmarks
   sections:
   - bb-codec
-  note_en: Evaluation harness for discrete audio representations.
-  note_zh: 离散音频表征的评测框架。
+  note_en: SpeechBrain evaluation code and leaderboards for discrete tokens across speech, music and general audio tasks.
+  note_zh: 基于 SpeechBrain 的评测代码与排行榜，用于比较离散 token 在语音、音乐和通用音频任务中的表现。
 - id: bb-cosyvoice-2-3
   name: CosyVoice 2/3
   title: FunAudioLLM CosyVoice 2 and 3 streaming TTS
@@ -633,6 +700,7 @@ entries:
   star: false
   links:
     code: https://github.com/FunAudioLLM/CosyVoice
+    hf: https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B
   sections:
   - bb-tts
   note_en: Strong open streaming/zero-shot TTS lineage.
@@ -646,33 +714,35 @@ entries:
   status: open_weights
   star: false
   links:
-    code: https://github.com/kyutai-labs
+    code: https://github.com/kyutai-labs/delayed-streams-modeling
+    hf: https://huggingface.co/kyutai/tts-1.6b-en_fr
+    web: https://kyutai.org/next/tts
   sections:
   - bb-tts
-  note_en: Streaming TTS components from Kyutai.
-  note_zh: Kyutai 流式 TTS 组件。
+  note_en: The English/French model delays the audio stream relative to the text so it can start speaking before the entire text arrives.
+  note_zh: 英法双语模型让音频流相对文本流延后，因此无需等到全文到齐即可开始合成语音。
 - id: bb-sesame-csm
   name: Sesame CSM
   title: Sesame Conversational Speech Model
-  date: 2025-02
+  date: 2025-03
   venue: ''
   org: Sesame
-  status: open_weights
+  status: code_only
   star: false
   links:
     code: https://github.com/SesameAILabs/csm
     hf: https://huggingface.co/sesame/csm-1b
-    blog: https://www.sesame.com/research/crossing_the_uncanny_valley_of_voice
+    blog: https://www.sesame.com/journal/crossing-the-uncanny-valley-of-voice
   sections:
   - bb-tts
   - blogs
-  note_en: Open conversational speech generator (CSM-1B).
-  note_zh: 开放对话式语音生成（CSM-1B）。
+  note_en: 'CSM-1B was released March 13, 2025. Code is public; Hugging Face automatically grants access to the gated weights after sign-in and consent to share account information.'
+  note_zh: 'CSM-1B 于 2025 年 3 月 13 日发布。代码公开；权重需登录 Hugging Face 并同意共享账户信息后方可自动获准下载。'
   license: Apache-2.0 (model card)
   modalities: T + audio context → A
 - id: bb-spark-tts
   name: Spark-TTS
-  title: Spark-TTS efficient speech synthesis
+  title: 'Spark-TTS: An Efficient LLM-Based Text-to-Speech Model with Single-Stream Decoupled Speech Tokens'
   date: 2025-03
   venue: ''
   org: ''
@@ -680,10 +750,13 @@ entries:
   star: false
   links:
     code: https://github.com/SparkAudio/Spark-TTS
+    hf: https://huggingface.co/SparkAudio/Spark-TTS-0.5B
+    arxiv: https://arxiv.org/abs/2503.01710
   sections:
   - bb-tts
-  note_en: Open TTS model aimed at efficient high-quality synthesis.
-  note_zh: 面向高效高质量合成的开源 TTS。
+  note_en: Spark-TTS combines BiCodec with Qwen2.5. Its public weights are licensed for noncommercial use only.
+  note_zh: Spark-TTS 结合 BiCodec 和 Qwen2.5，公开权重仅限非商业使用。
+  license: CC-BY-NC-SA-4.0 (weights)
 - id: bb-qwen3-tts
   name: Qwen3-TTS
   title: Qwen3 text-to-speech models
@@ -693,25 +766,28 @@ entries:
   status: open_weights
   star: false
   links:
-    code: https://github.com/QwenLM
+    code: https://github.com/QwenLM/Qwen3-TTS
+    hf: https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base
+    blog: https://qwen.ai/blog?id=qwen3tts-0115
   sections:
   - bb-tts
-  note_en: Qwen TTS line for streaming / controllable speech.
-  note_zh: 通义 TTS 线，支持流式/可控语音。
+  note_en: The January 2026 release includes 0.6B and 1.7B streaming checkpoints. The 1.7B CustomVoice and VoiceDesign variants support instruction-based voice control.
+  note_zh: 2026 年 1 月发布 0.6B 和 1.7B 流式模型权重。1.7B 的 CustomVoice 和 VoiceDesign 版本支持通过指令控制声音。
 - id: bb-orpheus
   name: Orpheus
   title: Orpheus TTS / speech LM
   date: 2025-03
   venue: ''
-  org: ''
-  status: open_weights
+  org: Canopy Labs
+  status: code_only
   star: false
   links:
-    hf: https://huggingface.co/canopylabs
+    code: https://github.com/canopyai/Orpheus-TTS
+    hf: https://huggingface.co/canopylabs/orpheus-3b-0.1-ft
   sections:
   - bb-tts
-  note_en: Open Orpheus TTS models on Hugging Face.
-  note_zh: Hugging Face 上的开源 Orpheus TTS。
+  note_en: Inference code is public. Hugging Face access to both pretrained and fine-tuned Orpheus 3B weights is gated, with automatic approval.
+  note_zh: 推理代码公开。Orpheus 3B 的预训练和微调权重均需在 Hugging Face 申请访问，申请自动获批。
 - id: bb-fireredtts-2
   name: FireRedTTS-2
   title: FireRedTeam TTS 2
@@ -721,7 +797,8 @@ entries:
   status: open_weights
   star: false
   links:
-    code: https://github.com/FireRedTeam/FireRedTTS
+    code: https://github.com/FireRedTeam/FireRedTTS2
+    hf: https://huggingface.co/FireRedTeam/FireRedTTS2
   sections:
   - bb-tts
   note_en: TTS component in FireRedChat full-duplex stacks.
@@ -731,14 +808,16 @@ entries:
   title: VibeVoice realtime TTS
   date: 2025-12
   venue: ''
-  org: ''
+  org: Microsoft
   status: open_weights
   star: false
-  links: {}
+  links:
+    hf: https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B
+    code: https://github.com/microsoft/VibeVoice
   sections:
   - bb-tts
-  note_en: Realtime-oriented VibeVoice synthesis.
-  note_zh: 面向实时的 VibeVoice 合成。
+  note_en: VibeVoice-Realtime-0.5B accepts streaming text and synthesizes a single speaker, unlike the long-form multi-speaker variants.
+  note_zh: VibeVoice-Realtime-0.5B 接收流式文本，仅合成单人语音，区别于支持多人的长音频版本。
 - id: bb-f5-tts
   name: F5-TTS
   title: F5-TTS flow-matching TTS
@@ -749,13 +828,15 @@ entries:
   star: false
   links:
     code: https://github.com/SWivid/F5-TTS
+    hf: https://huggingface.co/SWivid/F5-TTS
   sections:
   - bb-tts
   note_en: Popular open non-autoregressive TTS baseline.
   note_zh: 流行的开源非自回归 TTS 基线。
+  license: CC-BY-NC-4.0 (weights)
 - id: bb-whisper
   name: Whisper
-  title: OpenAI Whisper ASR family
+  title: 'Robust Speech Recognition via Large-Scale Weak Supervision'
   date: 2022-09
   venue: ''
   org: OpenAI
@@ -764,6 +845,7 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2212.04356
     code: https://github.com/openai/whisper
+    hf: https://huggingface.co/openai/whisper-large
   sections:
   - bb-asr
   note_en: Ubiquitous open ASR; streaming needs chunked/VAD wrappers.
@@ -777,26 +859,30 @@ entries:
   status: open_weights
   star: false
   links:
-    code: https://github.com/kyutai-labs
+    code: https://github.com/kyutai-labs/delayed-streams-modeling
+    hf: https://huggingface.co/kyutai/stt-1b-en_fr
+    web: https://kyutai.org/next/stt
   sections:
   - bb-asr
-  note_en: Streaming STT models from Kyutai.
-  note_zh: Kyutai 流式语音识别模型。
+  note_en: The 1B English/French model includes semantic voice activity detection. The 2.6B streaming model is English-only.
+  note_zh: 1B 英法双语模型内置语义语音活动检测，2.6B 流式模型仅支持英语。
 - id: bb-voxtral-asr
   name: Voxtral Realtime
-  title: Mistral Voxtral realtime ASR / audio understanding
+  title: Mistral Voxtral Realtime streaming speech recognition
   date: 2026-02
   venue: ''
   org: Mistral
   status: open_weights
   star: false
   links:
-    docs: https://docs.mistral.ai/
+    hf: https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602
+    blog: https://mistral.ai/news/voxtral-transcribe-2
   sections:
   - bb-asr
   - industry-others
-  note_en: Realtime audio understanding API useful as ASR front-end.
-  note_zh: 可用作 ASR 前端的实时音频理解 API。
+  note_en: 'Released February 4, 2026 as a 4B streaming transcription model with configurable delay, distinct from the batch Voxtral Mini Transcribe V2.'
+  note_zh: '2026 年 2 月 4 日发布的 4B 流式转写模型，支持调节延迟；区别于批量转写型号 Voxtral Mini Transcribe V2。'
+  license: Apache-2.0
 - id: bb-qwen3-asr
   name: Qwen3-ASR
   title: Qwen3 automatic speech recognition
@@ -806,11 +892,13 @@ entries:
   status: open_weights
   star: false
   links:
-    code: https://github.com/QwenLM
+    code: https://github.com/QwenLM/Qwen3-ASR
+    hf: https://huggingface.co/Qwen/Qwen3-ASR-1.7B
+    blog: https://qwen.ai/blog?id=qwen3asr
   sections:
   - bb-asr
-  note_en: Qwen ASR models for multilingual recognition.
-  note_zh: 通义多语种语音识别模型。
+  note_en: Both 0.6B and 1.7B checkpoints support streaming and offline speech recognition across 30 languages and 22 Chinese dialects.
+  note_zh: 0.6B 和 1.7B 两款模型均支持流式与离线语音识别，覆盖 30 种语言和 22 种中文方言。
 - id: bb-nemotron-speech-streaming
   name: Nemotron Speech Streaming
   title: NVIDIA Nemotron streaming speech recognition
@@ -820,7 +908,8 @@ entries:
   status: open_weights
   star: false
   links:
-    code: https://github.com/NVIDIA/NeMo
+    code: https://github.com/NVIDIA-NeMo/Speech
+    hf: https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b
   sections:
   - bb-asr
   note_en: NVIDIA streaming ASR / speech models for agents.
@@ -835,24 +924,27 @@ entries:
   star: false
   links:
     code: https://github.com/FunAudioLLM/SenseVoice
+    hf: https://huggingface.co/FunAudioLLM/SenseVoiceSmall
   sections:
   - bb-asr
   note_en: Multilingual ASR with emotion/event tags.
   note_zh: 多语种 ASR，含情感/事件标签。
 - id: bb-paraformer
   name: Paraformer
-  title: FunASR Paraformer non-autoregressive ASR
-  date: 2022-01
+  title: 'Paraformer: Fast and Accurate Parallel Transformer for Non-autoregressive End-to-End Speech Recognition'
+  date: 2022-06
   venue: ''
   org: ''
   status: open_weights
   star: false
   links:
+    arxiv: https://arxiv.org/abs/2206.08317
     code: https://github.com/modelscope/FunASR
+    hf: https://huggingface.co/funasr/paraformer-zh
   sections:
   - bb-asr
-  note_en: Industrial NAR ASR widely used in Chinese stacks.
-  note_zh: 中文栈常用的工业级非自回归 ASR。
+  note_en: The June 2022 paper introduced non-autoregressive ASR with parallel decoding. FunASR provides the Chinese checkpoint.
+  note_zh: 2022 年 6 月的论文提出了采用并行解码的非自回归语音识别模型。FunASR 提供中文模型权重。
 - id: bb-moonshine-v2
   name: Moonshine v2
   title: Useful Sensors Moonshine v2 efficient ASR
@@ -863,6 +955,7 @@ entries:
   star: false
   links:
     code: https://github.com/usefulsensors/moonshine
+    hf: https://huggingface.co/moonshine-ai/moonshine-streaming-small
   sections:
   - bb-asr
   note_en: Edge-friendly open ASR models.
@@ -876,11 +969,12 @@ entries:
   status: open_weights
   star: false
   links:
-    code: https://github.com/FireRedTeam
+    code: https://github.com/FireRedTeam/FireRedASR
+    hf: https://huggingface.co/FireRedTeam/FireRedASR-AED-L
   sections:
   - bb-asr
-  note_en: ASR component released with FireRedChat stack.
-  note_zh: 随 FireRedChat 栈发布的 ASR 组件。
+  note_en: 'FireRedASR-AED-L weights were released January 24, 2025, followed by FireRedASR-LLM-L on February 17, before FireRedChat.'
+  note_zh: 'FireRedASR-AED-L 权重于 2025 年 1 月 24 日发布，FireRedASR-LLM-L 于 2 月 17 日发布，均早于 FireRedChat。'
 - id: bb-silero-vad
   name: Silero VAD
   title: Silero Voice Activity Detection
@@ -891,6 +985,7 @@ entries:
   star: false
   links:
     code: https://github.com/snakers4/silero-vad
+    web: https://github.com/snakers4/silero-vad/tree/master/src/silero_vad/data
   sections:
   - bb-vad
   note_en: Default lightweight VAD in many voice-agent pipelines.
@@ -905,25 +1000,28 @@ entries:
   star: false
   links:
     code: https://github.com/TEN-framework/ten-vad
+    hf: https://huggingface.co/TEN-framework/ten-vad
   sections:
   - bb-vad
   note_en: VAD module in the TEN conversational framework.
   note_zh: TEN 对话框架中的 VAD 模块。
 - id: bb-deepgram-flux
   name: Deepgram Flux
-  title: Deepgram Flux endpointing / turn features
+  title: Deepgram Flux STT with integrated turn detection
   date: 2025-10
   venue: ''
   org: Deepgram
   status: closed
   star: false
   links:
-    docs: https://developers.deepgram.com/
+    docs: https://developers.deepgram.com/docs/flux/feature-overview
+    blog: https://deepgram.com/blog/introducing-flux-conversational-speech-recognition
   sections:
+  - bb-asr
   - bb-vad
   - turn-taking-methods
-  note_en: Hosted endpointing features in Deepgram realtime APIs.
-  note_zh: Deepgram 实时 API 中的托管端点检测能力。
+  note_en: 'Launched October 1, 2025. The same streaming model transcribes speech and detects turn endings from acoustic and semantic context.'
+  note_zh: '2025 年 10 月 1 日发布。由同一流式模型转写语音，并结合声学和语义上下文判断轮次结束。'
 - id: bb-parakeet-realtime-eou
   name: Parakeet-Realtime-EOU
   title: NVIDIA Parakeet realtime end-of-utterance
@@ -933,7 +1031,8 @@ entries:
   status: open_weights
   star: false
   links:
-    code: https://github.com/NVIDIA/NeMo
+    code: https://github.com/NVIDIA-NeMo/Speech
+    hf: https://huggingface.co/nvidia/parakeet_realtime_eou_120m-v1
   sections:
   - bb-vad
   note_en: Realtime EOU models in the NeMo / Parakeet line.
@@ -941,17 +1040,19 @@ entries:
 - id: bb-webrtc-apm
   name: WebRTC APM
   title: WebRTC Audio Processing Module (AEC/NS/AGC)
-  date: 2011-01
+  date: 2011-05
   venue: ''
   org: ''
   status: code_only
   star: false
   links:
-    code: https://webrtc.googlesource.com/src
+    code: https://webrtc.googlesource.com/src/+/refs/heads/main/modules/audio_processing/
+    docs: https://webrtc.googlesource.com/src/+/refs/heads/main/modules/audio_processing/g3doc/audio_processing_module.md
+    web: https://lists.w3.org/Archives/Public/public-webrtc/2011May/0022.html
   sections:
   - bb-aec
-  note_en: Industry-standard AEC/NS building block for voice clients.
-  note_zh: 语音客户端的工业标准 AEC/NS 组件。
+  note_en: The date marks the WebRTC source release. APM provides echo cancellation, noise suppression and automatic gain control, also usable outside WebRTC.
+  note_zh: 日期指 WebRTC 源码首次公开。APM 提供回声消除、降噪和自动增益控制，也可独立于 WebRTC 使用。
 - id: bb-fireredchat-pvad
   name: FireRedChat pVAD
   title: FireRedChat personalized / duplex VAD
@@ -962,42 +1063,47 @@ entries:
   star: false
   links:
     code: https://github.com/FireRedTeam/FireRedChat
+    hf: https://huggingface.co/FireRedTeam/FireRedChat-pvad
   sections:
   - bb-aec
   note_en: pVAD component for full-duplex self-hosted voice stacks.
   note_zh: 面向自托管全双工语音栈的 pVAD 组件。
 - id: bb-wesep
   name: WeSep
-  title: Speaker separation toolkit
+  title: 'WeSep: A Scalable and Flexible Toolkit Towards Generalizable Target Speaker Extraction'
   date: 2024-09
-  venue: ''
+  venue: Interspeech'24
   org: ''
   status: open_weights
   star: false
   links:
     code: https://github.com/wenet-e2e/wesep
+    arxiv: https://arxiv.org/abs/2409.15799
+    web: https://www.modelscope.cn/datasets/wenet/wesep_pretrained_models
   sections:
   - bb-aec
-  note_en: Open speaker separation useful before duplex ASR.
-  note_zh: 开源说话人分离，可用于双工 ASR 前处理。
+  note_en: Target speaker extraction from overlapping speech. The linked BSRNN weights are for the 2024 audio-only recipe, not every model in the toolkit.
+  note_zh: 从重叠语音中提取指定说话人的声音。所附 BSRNN 权重对应 2024 年的纯音频方案，并不覆盖工具包中所有模型。
 - id: bb-streaming-sortformer
   name: Streaming Sortformer
-  title: Streaming Sortformer diarization / separation
+  title: 'Streaming Sortformer: Speaker Cache-Based Online Speaker Diarization with Arrival-Time Ordering'
   date: 2025-07
   venue: ''
   org: NVIDIA
   status: open_weights
   star: false
   links:
-    code: https://github.com/NVIDIA/NeMo
+    code: https://github.com/NVIDIA-NeMo/Speech
+    hf: https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2
+    arxiv: https://arxiv.org/abs/2507.18446
   sections:
   - bb-aec
-  note_en: Streaming diarization/separation for multi-speaker clients.
-  note_zh: 多方客户端的流式日志化/分离。
+  note_en: Labels who spoke when in a stream, returning speaker IDs and time intervals rather than separate audio tracks.
+  note_zh: 流式标注每段语音的说话人及起止时间，不输出分离后的音轨。
 - id: bb-vllm-omni
   name: vLLM-Omni
-  title: vLLM serving extensions for omni / multimodal models
-  date: 2026-10
+  title: 'vLLM-Omni Technical Report: A Unified Serving Runtime for Omni-Modality Generation'
+  date: 2025-11
   venue: ''
   org: vLLM Community
   status: code_only
@@ -1005,11 +1111,11 @@ entries:
   links:
     code: https://github.com/vllm-project/vllm-omni
     arxiv: https://arxiv.org/abs/2610.09307
+    blog: https://vllm.ai/blog/2025-11-30-vllm-omni
   sections:
   - bb-serving
-  - agentic-harness
-  note_en: Unified serving runtime for omni-modality generation; tech report arXiv 2610.09307 (2026-10).
-  note_zh: 面向全模态生成的统一服务运行时；技术报告 arXiv 2610.09307（2026-10）。
+  note_en: 'The team released the multimodal serving runtime on November 30, 2025 and published the technical report on October 7, 2026.'
+  note_zh: '全模态服务运行时于 2025 年 11 月 30 日发布，技术报告于 2026 年 10 月 7 日公开。'
 - id: bb-sglang-omni
   name: SGLang-Omni
   title: SGLang serving for omni / speech models
@@ -1019,27 +1125,28 @@ entries:
   status: code_only
   star: false
   links:
-    code: https://github.com/sgl-project/sglang
+    code: https://github.com/sgl-project/sglang-omni
+    web: https://pypi.org/project/sglang-omni/
+    blog: https://www.sglang.io/blog/omni-interactive-runtime
   sections:
   - bb-serving
-  - agentic-harness
   note_en: SGLang runtime used for fast omni/speech serving.
   note_zh: 用于快速 Omni/语音服务的 SGLang 运行时。
 - id: bb-livekit
   name: LiveKit
-  title: LiveKit realtime transport and Agents framework
+  title: LiveKit WebRTC Server and Realtime Transport
   date: 2021-07
   venue: ''
   org: ''
   status: code_only
   star: false
   links:
-    code: https://github.com/livekit/agents
-    docs: https://docs.livekit.io/agents/
+    code: https://github.com/livekit/livekit
+    docs: https://docs.livekit.io/transport/
   sections:
   - bb-serving
-  note_en: WebRTC transport + Agents SDK for production voice apps.
-  note_zh: 面向生产语音应用的 WebRTC 传输 + Agents SDK。
+  note_en: Carries audio, video and data between participants. The separate Agents SDK orchestrates voice pipelines.
+  note_zh: 在参与者之间传输音频、视频和数据。用于编排语音流水线的 Agents SDK 另列。
 - id: bb-moshi-server
   name: moshi-server
   title: Kyutai Moshi realtime server
@@ -1063,14 +1170,15 @@ entries:
   status: code_only
   star: false
   links:
-    code: https://github.com/NVIDIA/NeMo
+    code: https://github.com/NVIDIA-NeMo/labs-Voice-Agent
+    docs: https://docs.nvidia.com/nemo/labs-voice-agent/about/release-notes
   sections:
   - bb-serving
-  note_en: NeMo components and recipes for speech agents.
-  note_zh: NeMo 语音 Agent 组件与配方。
+  note_en: A Pipecat-based runtime for streaming ASR, diarization, LLM inference and TTS. First released in September 2025, it moved to a standalone repository in August 2026.
+  note_zh: 基于 Pipecat 的运行时，串联流式语音识别、说话人标注、大模型推理和语音合成。2025 年 9 月首次发布，2026 年 8 月迁至独立仓库。
 - id: bb-qwen2-audio
   name: Qwen2-Audio
-  title: Qwen2-Audio large audio language model
+  title: 'Qwen2-Audio Technical Report'
   date: 2024-07
   venue: ''
   org: Alibaba / Qwen
@@ -1079,11 +1187,12 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2407.10759
     code: https://github.com/QwenLM/Qwen2-Audio
+    hf: https://huggingface.co/Qwen/Qwen2-Audio-7B
   sections:
   - bb-audio-understanding
   note_en: Strong open audio→text LALM baseline.
   note_zh: 强力开源音频→文本 LALM 基线。
-  license: 'Original: Qwen-specific license; Qwen2: per model card'
+  license: Apache-2.0 (Qwen2-Audio-7B)
   modalities: A/T → T
 - id: bb-audio-flamingo-3
   name: Audio Flamingo 3
@@ -1094,17 +1203,17 @@ entries:
   status: open_weights
   star: false
   links:
-    hf: https://huggingface.co/nvidia
+    hf: https://huggingface.co/nvidia/audio-flamingo-3
     code: https://github.com/NVIDIA/audio-flamingo
   sections:
   - bb-audio-understanding
   note_en: Audio understanding LALM from NVIDIA.
   note_zh: NVIDIA 音频理解 LALM。
-  license: Terms differ by generation; not uniformly Apache
+  license: NVIDIA OneWay Noncommercial License
   modalities: A/T → T; Chat system can add streaming TTS
 - id: bb-salmonn
   name: SALMONN
-  title: SALMONN speech audio language model
+  title: 'SALMONN: Towards Generic Hearing Abilities for Large Language Models'
   date: 2023-10
   venue: ''
   org: ByteDance
@@ -1130,12 +1239,10 @@ entries:
   star: false
   links:
     code: https://github.com/fixie-ai/ultravox
-    hf: https://huggingface.co/fixieai
-    docs: https://docs.ultravox.ai/
+    hf: https://huggingface.co/fixie-ai/ultravox-v0_2
   sections:
   - bb-audio-understanding
   - industry-others
-  - bb-tts
   note_en: Speech→text LLM often paired with external TTS.
   note_zh: 语音→文本 LLM，常外接 TTS。
 - id: bb-phi4-multimodal
@@ -1179,6 +1286,7 @@ entries:
   star: false
   links:
     code: https://github.com/infinigence/Infini-Megrez-Omni
+    hf: https://huggingface.co/Infinigence/Megrez-3B-Omni
   sections:
   - bb-audio-understanding
   note_en: Omni understanding model from Megrez line.
@@ -1186,21 +1294,21 @@ entries:
   license: Apache-2.0 (model release)
   modalities: A/I/T → T
 - id: bb-step-audio-r1
-  name: Step-Audio R1 / R1.1
-  title: StepFun Step-Audio R1 / R1.1 reasoning audio models
+  name: Step-Audio-R1
+  title: Step-Audio-R1 Technical Report
   date: 2025-11
   venue: ''
   org: StepFun
-  status: open_weights
+  status: code_only
   star: false
   links:
+    arxiv: https://arxiv.org/abs/2511.15848
     code: https://github.com/stepfun-ai/Step-Audio-R1
-    hf: https://huggingface.co/stepfun-ai/Step-Audio-R1.1
+    hf: https://huggingface.co/stepfun-ai/Step-Audio-R1
   sections:
   - bb-audio-understanding
-  note_en: Audio reasoning / understanding model in Step-Audio series.
-  note_zh: Step-Audio 系列中的音频推理/理解模型。
-  license: Apache-2.0 (verified on R1.1 model card)
+  note_en: The original R1 returns text from speech or text input and requires accepting access conditions. The later R1.1 checkpoint is linked under Mind-Paced Speaking.
+  note_zh: 初代 R1 接收语音或文本并输出文本，下载权重需接受访问条件。后续的 R1.1 权重见 Mind-Paced Speaking 条目。
   modalities: A/T → T
 - id: bb-azure-voice-live
   name: Azure Voice Live
@@ -1211,11 +1319,13 @@ entries:
   status: closed
   star: false
   links:
-    docs: https://learn.microsoft.com/azure/ai-services/
+    docs: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to
+    blog: https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/
   sections:
   - bb-platforms
-  note_en: Azure-hosted realtime voice live API for agents.
-  note_zh: Azure 托管的实时 Voice Live Agent API。
+  - agentic-harness
+  note_en: 'Foundry voice agents reached GA in November. The separate `microsoft-realtime-flash-1` preview accepts speech and text and renders output via Azure TTS; it is not MAI Realtime 1.'
+  note_zh: 'Foundry 语音智能体于 11 月正式可用。另有 `microsoft-realtime-flash-1` 预览版，接收语音和文本，经 Azure TTS 发声；它与 MAI Realtime 1 不同。'
 - id: bb-vapi
   name: Vapi
   title: Vapi hosted voice agent platform
@@ -1225,7 +1335,7 @@ entries:
   status: closed
   star: false
   links:
-    docs: https://docs.vapi.ai/
+    docs: https://docs.vapi.ai/quickstart/introduction
   sections:
   - bb-platforms
   note_en: Orchestrates STT/LLM/TTS or realtime providers for phone/web.
@@ -1239,7 +1349,7 @@ entries:
   status: closed
   star: false
   links:
-    docs: https://docs.retellai.com/
+    docs: https://docs.retellai.com/get-started/quick-start
   sections:
   - bb-platforms
   note_en: Phone-centric voice agent platform with tool calling.
@@ -1255,7 +1365,7 @@ entries:
   status: closed
   star: false
   links:
-    docs: https://www.twilio.com/docs
+    docs: https://www.twilio.com/docs/voice/conversationrelay
   sections:
   - bb-platforms
   note_en: Twilio telephony relay into LLM/voice pipelines.
@@ -1301,7 +1411,7 @@ entries:
   status: closed
   star: false
   links:
-    docs: https://docs.volcengine.com/docs/real_time_communication/Accessend-to-endreal-timespeechlargemodel?lang=zh
+    docs: https://docs.volcengine.com/docs/real-time-communication/integrate-end-to-end-real-time-speech-llm?lang=zh
   sections:
   - bb-platforms
   note_en: Volcano RTC AI for realtime conversational experiences.
@@ -1317,12 +1427,13 @@ entries:
   status: closed
   star: true
   links:
-    blog: https://x.ai/news/grok-voice-3
-    docs: https://docs.x.ai/developers/release-notes
+    blog: https://grok.com/news/grok-voice-3
+    docs: https://docs.grok.com/developers/model-capabilities/audio/speech-to-speech
+    web: https://docs.grok.com/developers/release-notes
   sections:
   - industry-others
-  note_en: 'Model grok-voice-3.0; grok-voice-latest now routes here and grok-voice-2.0 is deprecated. Reports #1 AA S2S Index 86.9, FDB 97%, tau-Voice 71.6%, EVA-Bench 74%.'
-  note_zh: 模型 grok-voice-3.0；grok-voice-latest 现指向该版且 2.0 弃用。报告 AA S2S Index 86.9 第一、FDB 97%、τ-Voice 71.6%、EVA-Bench 74%。
+  note_en: 'Pin `grok-voice-3.0` to reproduce a test. `grok-voice-latest` currently points here; `grok-voice-2.0` is marked deprecated, not shut down.'
+  note_zh: '复现实验请固定 `grok-voice-3.0`。`grok-voice-latest` 目前指向该版本；`grok-voice-2.0` 标为弃用，并非已停服。'
 - id: mai-voice-2-1
   name: MAI-Voice-2.1
   title: Microsoft MAI-Voice-2.1 and MAI-Voice-2.1-Flash
@@ -1337,8 +1448,8 @@ entries:
   sections:
   - bb-tts
   - industry-others
-  note_en: Multilingual TTS for voice agents; Flash targets ~150ms latency and 23 languages with gated instant cloning via Azure Speech / Voice Live.
-  note_zh: 面向语音智能体的多语 TTS；Flash 约 150ms 延迟、23 语种，经 Azure Speech / Voice Live 提供门控即时克隆。
+  note_en: 'Both models support 23 languages and gated instant voice cloning. Microsoft reports 150 ms latency for 45 seconds of audio with Flash, available via Azure Speech and Voice Live.'
+  note_zh: '两款模型均支持 23 种语言，即时声音克隆需获准使用。Flash 可通过 Azure Speech 和 Voice Live 接入，微软称其生成 45 秒音频的延迟为 150 毫秒。'
 - id: mai-transcribe-2-streaming
   name: MAI-Transcribe-2-Streaming
   title: Microsoft MAI-Transcribe-2-Streaming
@@ -1349,8 +1460,189 @@ entries:
   star: false
   links:
     blog: https://microsoft.ai/news/our-first-streaming-transcription-model/
+    docs: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe-2-streaming
   sections:
   - bb-asr
   - industry-others
-  note_en: 'Low-latency streaming transcription in 60 languages with partials in just over 100ms; ranks #1 on Artificial Analysis streaming ASR.'
-  note_zh: 60 语种低延迟流式转写，约 100ms 出部分结果；在 Artificial Analysis 流式 ASR 排名第一。
+  note_en: 'Azure public preview for streaming transcription in 60 languages. At launch on October 1, Microsoft reported first partial transcripts in just over 100 ms.'
+  note_zh: 'Azure 公开预览版，支持 60 种语言的流式转写。微软在 10 月 1 日发布时称，首个中间转写结果的延迟略高于 100 毫秒。'
+- id: moss-live
+  name: MOSS-Live 1.1
+  title: MOSS-Live 1.1 with Proactive Vision and Asynchronous Tasks
+  date: 2026-12
+  org: MOSS
+  status: closed
+  links:
+    web: https://www.moss.cn/en/models/moss-live
+    blog: https://www.moss.cn/blog/moss-live-1-1-upgrade-outperforms-gpt-doubao-interaction
+    docs: https://platform.moss.cn/docs/models/moss-live-1.1
+  sections:
+  - duplex-documented
+  - dual-closed
+  - streaming-omni-assistants
+  - multiparty
+  - industry-others
+  note_en: 'Dec 14 update: selects when to join a group conversation, watches for visual cues and delegates longer tasks. Video requires WebSocket; WebRTC is audio-only. The 1.0 ID now routes to 1.1.'
+  note_zh: '12 月 14 日更新：选择何时插入多人对话，监看视觉线索并委派长任务。视频需用 WebSocket，WebRTC 仅语音。旧版 1.0 ID 现映射到 1.1。'
+- id: hy-realtime
+  name: HY Realtime
+  title: Tencent Hunyuan End-to-End Voice Interaction via TRTC
+  date: 2026-12
+  org: Tencent
+  status: closed
+  links:
+    web: https://cloud.tencent.com/document/product/647/142547
+    docs: https://cloud.tencent.com/document/product/647/140385
+  sections:
+  - agentic-native
+  - industry-others
+  note_en: 'Dec 21 TRTC documentation: `trtc-hy` supports semantic turn detection, reply preparation during input, search and function calls. The application supplies the MCP service; no video in this S2S mode.'
+  note_zh: '12 月 21 日 TRTC 文档：`trtc-hy` 支持语义断句、边听边预推理、搜索和函数调用。MCP 服务由应用方提供，该 S2S 模式不含视频。'
+- id: mai-realtime-1
+  name: MAI Realtime 1
+  title: Microsoft MAI Realtime 1 Speech-to-Speech Model
+  date: 2026-11
+  org: Microsoft AI
+  status: closed
+  links:
+    blog: https://microsoft.ai/news/introducing-mai-realtime-1/
+    web: https://microsoft.ai/models/mai-realtime-1/
+  sections:
+  - dual-closed
+  - industry-others
+  note_en: A fast dialogue system handles acknowledgments and interruptions and calls a stronger reasoning engine when needed. Announced Nov 17 for MAI Labs and a limited Foundry preview.
+  note_zh: 快速对话系统处理附和与打断，按需调用更强的推理引擎。11 月 17 日公布，可通过 MAI Labs 或 Foundry 限量预览体验。
+- id: muse-realtime-voice
+  name: Muse Realtime Voice
+  title: Meta Muse Realtime Voice with Client or Server Delegation
+  date: 2026-12
+  org: Meta
+  status: closed
+  links:
+    blog: https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice
+    docs: https://dev.meta.ai/docs/muse-realtime-voice
+  sections:
+  - dual-closed
+  - e2e-speech-dialogue
+  - industry-others
+  note_en: '`muse-realtime-voice-1.0` uses discrete speech turns. Optional delegation lets the conversation continue while a client agent or server-side Muse model works in the background.'
+  note_zh: '`muse-realtime-voice-1.0` 使用离散语音轮次。开启委派后，客户端智能体或服务端 Muse 模型可在后台执行任务，前台对话继续。'
+- id: fish-live-3
+  name: Fish Audio Live 3
+  title: Fish Audio Live 3 Full-Duplex Voice Interaction Layer
+  date: 2026-11
+  org: Fish Audio
+  status: closed
+  links:
+    blog: https://fish.audio/blog/introducing-live-3/
+    docs: https://docs.fish.audio/features/duplex-api
+    web: https://docs.fish.audio/developer-guide/getting-started/changelog
+  sections:
+  - duplex-documented
+  - industry-others
+  note_en: 'Introduced Nov 10; Duplex API GA Dec 7. `live-3` manages turn-taking, speech and interruption reports while the application supplies reply text, dialogue policy and tools.'
+  note_zh: '11 月 10 日发布，Duplex API 于 12 月 7 日正式可用。`live-3` 管理接话、发声与打断后播报进度的回传，应用端负责回复文本、对话策略和工具。'
+- id: eleven-realtime-v1
+  name: Eleven Realtime v1 Mini / Max
+  title: ElevenLabs Realtime Speech-to-Speech Models
+  date: 2026-10
+  org: ElevenLabs
+  status: closed
+  links:
+    blog: https://elevenlabs.io/blog/realtime
+    docs: https://elevenlabs.io/docs/changelog/2026/11/2
+  sections:
+  - duplex-engineered
+  - industry-others
+  note_en: 'One model ID wraps a tuned ASR, turn-control, LLM and TTS cascade. Available to all workspaces Nov 2 via ElevenAgents or a Realtime-compatible WebSocket.'
+  note_zh: '一个模型 ID 封装调优后的 ASR、轮次控制、LLM 和 TTS 级联。11 月 2 日向所有工作区开放，可用 ElevenAgents 或兼容 Realtime 的 WebSocket。'
+- id: deepgram-think-live
+  name: Deepgram Think-Live
+  title: Deepgram Voice Agent with Parallel Conversation and Reasoning Models
+  date: 2026-10
+  org: Deepgram
+  status: closed
+  links:
+    blog: https://deepgram.com/blog/voice-agents-that-keep-the-thread
+    docs: https://developers.deepgram.com/docs/voice-agent-think-live
+  sections:
+  - duplex-engineered
+  - dual-closed
+  - industry-others
+  note_en: 'In the STT–LLM–TTS cascade, `think_live` handles backchannels, silence and fillers while `think` reasons and calls functions. Both run alongside each other.'
+  note_zh: '在 STT–LLM–TTS 级联中，`think_live` 负责附和、静默处理与等待时的短句，`think` 同时负责推理与函数调用。'
+- id: higgs-realtime-duplex
+  name: Higgs Realtime Duplex
+  title: 'Higgs Realtime Duplex: Face to Face, Working in the Background'
+  date: 2026-11
+  org: Boson AI
+  status: paper_only
+  links:
+    blog: https://www.boson.ai/blog/higgs-realtime-duplex
+    web: https://www.boson.ai/higgs-realtime-duplex
+  sections:
+  - duplex-tdm
+  - dual-closed
+  - streaming-omni-assistants
+  - industry-others
+  note_en: 'Technology preview, not the 1.5 API. The front-end aligns voice and visual events in 160 ms chunks, calls tools directly and selectively delegates harder requests.'
+  note_zh: '技术预览，并非 1.5 API。前台按 160 ms 分块对齐语音和视觉事件，既能直接调用工具，也可选择将复杂请求委派给后台。'
+- id: higgs-realtime-15
+  name: Higgs Realtime 1.5
+  title: Boson Higgs Realtime 1.5 with Asynchronous Tools and Visual Input
+  date: 2026-12
+  org: Boson AI
+  status: closed
+  links:
+    blog: https://www.boson.ai/blog/higgs-realtime-1-5
+    docs: https://docs.boson.ai/models/higgs-realtime/overview
+  sections:
+  - think-while
+  - agentic-native
+  - streaming-omni-assistants
+  - industry-others
+  note_en: 'Dec 3 API update: adaptive reasoning behind a spoken reply, streamed camera frames and cancellable background calls. Canceling a pending request cannot undo a completed tool action.'
+  note_zh: '12 月 3 日 API 更新：边说边自适应推理、流式摄像头画面与可取消的后台调用。取消待处理请求无法撤销工具已经完成的操作。'
+- id: resia-fullplex
+  name: Resia Fullplex-1 / 1.1
+  title: Resia Fullplex Voice Sessions with Asynchronous Delegation
+  date: 2026-11
+  org: Resia
+  status: closed
+  links:
+    blog: https://www.resia.ai/blog/fullplex-1
+    docs: https://docs.resia.ai/concepts/fullplex
+  sections:
+  - duplex-engineered
+  - dual-closed
+  - industry-others
+  note_en: 'Fullplex-1 launched Nov 19. Both versions delegate to client code or a backend assistant. In 1.1 a separate Jev model reads recent transcripts for turn decisions, falling back to the v1 controller.'
+  note_zh: 'Fullplex-1 于 11 月 19 日发布。两版均可委派给客户端代码或后台助手。1.1 通过独立 Jev 模型读取近期转写并决定轮次，必要时回退到 v1 控制器。'
+- id: phonic-1
+  name: Phonic-1 / 1.1
+  title: Phonic Speech-to-Speech Agents with Early Tool Execution
+  date: 2026-10
+  org: Phonic
+  status: closed
+  links:
+    web: https://phonic.ai/blog/phonic-1
+    blog: https://phonic.ai/blog/phonic-1-1
+  sections:
+  - agentic-native
+  - industry-others
+  note_en: Phonic-1 (Oct 29) can initiate a tool call before the caller finishes. The Nov 23 update targets hesitation and competing background speech.
+  note_zh: 10 月 29 日发布的 Phonic-1 可在用户说完前发起工具调用。11 月 23 日的 1.1 更新针对犹豫停顿和背景人声改进接话。
+- id: rime-prism
+  name: Rime Prism
+  title: Rime Prism Speech-to-Speech Model with Editable Intermediate Text
+  date: 2026-10
+  org: Rime
+  status: closed
+  links:
+    blog: https://www.rime.ai/resources/prism-first-speech-to-speech-for-enterprise
+    docs: https://docs.rime.ai/docs/changelog
+  sections:
+  - agentic-native
+  - industry-others
+  note_en: Tool calls run in parallel with speech. An intermediate text checkpoint lets the application inspect or rewrite what will be said before playback.
+  note_zh: 工具调用可与说话并行。发声前保留可检查的中间文本，应用可在播报前审核或改写即将说出的内容。

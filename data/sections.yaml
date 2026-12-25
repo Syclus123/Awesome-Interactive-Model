@@ -2,7 +2,7 @@
 # Each section has: id, anchor, title_en, title_zh, intro_en, intro_zh, children?
 
 meta:
-  as_of: "2026-10-19"
+  as_of: "2026-12-25"
 
 sections:
   - id: surveys
@@ -47,13 +47,13 @@ sections:
     emoji: "🎙️"
     title_en: "1. Turn-based Speech & Omni LLMs"
     title_zh: "1. 轮次式语音与 Omni 大模型"
-    intro_en: "Half-duplex or request–response speech/Omni models that understand audio (and often vision) and generate text and/or speech. Streaming output does not imply listening while speaking."
-    intro_zh: "半双工或请求–响应式语音/Omni 模型：能理解音频（常含视觉）并生成文本和/或语音。流式输出不等于说话时仍在聆听。"
+    intro_en: "Speech modeling foundations and request–response models. Speech continuation, streaming output and parallel text/audio generation do not by themselves demonstrate listening while speaking."
+    intro_zh: "涵盖语音建模基础与轮次式对话模型。语音续写、流式输出或并行生成文本与音频，本身都不能证明模型能边说边听。"
     children:
       - id: early-speech-lm
         anchor: early-speech-lm
-        title_en: "Early Speech–Language Models"
-        title_zh: "早期语音–语言模型"
+        title_en: "Speech Language Modeling Foundations"
+        title_zh: "语音语言建模基础"
       - id: e2e-speech-dialogue
         anchor: e2e-speech-dialogue
         title_en: "End-to-End Spoken Dialogue Models"
@@ -68,8 +68,8 @@ sections:
     emoji: "🔄"
     title_en: "2. Full-Duplex Interaction Models"
     title_zh: "2. 全双工交互模型"
-    intro_en: "Systems whose time axis supports (or explicitly coordinates) listening and speaking concurrently. We follow the engineered vs learned synchronization taxonomy from FD-SLM surveys—not a quality ranking."
-    intro_zh: "时间轴支持（或显式协调）同时听说的系统。分类沿用 FD-SLM 综述中的 engineered vs learned 同步谱系——这不是质量排行。"
+    intro_en: "Systems that listen while speaking, plus models of overlapping dialogue on aligned channels. Sections 2.1–2.3 distinguish external coordination from learned synchronization; notes identify text-only or offline models. Section 2.4 records documented behaviour without guessing the implementation. Streaming or barge-in alone is insufficient."
+    intro_zh: "覆盖能边说边听的系统，以及在对齐通道上建模重叠对话的方法。2.1–2.3 区分外部协调与模型学到的同步机制；仅文本或离线建模的限制见条目。2.4 只记录已披露的同时听说行为，不推测实现。流式输出或支持打断本身并不足以证明全双工。"
     children:
       - id: duplex-engineered
         anchor: duplex-engineered
@@ -83,23 +83,27 @@ sections:
         anchor: duplex-tdm
         title_en: "2.3 Learned Sync: Time-Division / Chunk / State Tokens"
         title_zh: "2.3 Learned 同步：时分复用 / 分块 / 状态 Token"
+      - id: duplex-documented
+        anchor: duplex-documented
+        title_en: "2.4 Documented Full Duplex (Sync Undisclosed)"
+        title_zh: "2.4 已公开全双工行为（同步机制未披露）"
 
   - id: dual-system
     anchor: dual-system
     emoji: "🧠"
     title_en: "3. Brain–Cerebellum Dual Systems"
     title_zh: "3. 大小脑双系统"
-    intro_en: "Fast front-end interaction (cerebellum / System 1 / Talker) runs concurrently with a slower back-end reasoner or agent (brain / System 2). Results are injected back into the live conversation. Distinct from Thinker–Talker (semantic vs acoustic modules inside one model)."
-    intro_zh: "快速前台交互（小脑 / System 1 / Talker）与较慢的后台推理或智能体（大脑 / System 2）并发运行，结果回流到实时对话。区别于 Thinker–Talker（同一模型内语义 vs 声学模块）。"
+    intro_en: "In a dual system the fast conversational front-end runs alongside a slower reasoner or agent and receives its results. A semantic Thinker plus an acoustic Talker alone is not enough. Section 3.3 also covers related routing and prefetch designs without continuous concurrency."
+    intro_zh: "大小脑双系统中，快速对话前台与较慢的推理器或智能体并发运行，结果回流前台。仅有语义 Thinker 和声学 Talker 不构成双系统。3.3 也收录相关的路由、预取等设计，不要求持续并发。"
     children:
       - id: dual-concepts
         anchor: dual-concepts
-        title_en: "3.1 Concepts & Frameworks"
-        title_zh: "3.1 概念与框架"
+        title_en: "3.1 Concepts & Research Designs"
+        title_zh: "3.1 概念与研究方案"
       - id: dual-open
         anchor: dual-open
-        title_en: "3.2 Open Dual-System Models"
-        title_zh: "3.2 开放双系统模型"
+        title_en: "3.2 Released Dual-System Models & Runtimes"
+        title_zh: "3.2 已发布权重或代码的双系统"
       - id: dual-cascade
         anchor: dual-cascade
         title_en: "3.3 Fast–Slow Cascades & Speculative Handoff"
@@ -141,14 +145,18 @@ sections:
         anchor: agentic-memory
         title_en: "5.4 Memory for Interactive Agents"
         title_zh: "5.4 交互智能体的记忆"
+      - id: agentic-computer-use
+        anchor: agentic-computer-use
+        title_en: "5.5 Voice-Driven Computer Use"
+        title_zh: "5.5 语音驱动的电脑操作"
 
   - id: streaming-omni
     anchor: streaming-omni
     emoji: "👁️"
     title_en: "6. Streaming Omni & Proactive Vision"
     title_zh: "6. 流式 Omni 与主动视觉交互"
-    intro_en: "Audio–visual assistants that process continuous video, decide when to speak, and optionally generate speech. Includes proactive when-to-speak Video-LLMs."
-    intro_zh: "处理连续视频、决定何时发言、并可生成语音的音视频助手。包含主动式 when-to-speak 视频大模型。"
+    intro_en: "Continuous perception, deciding when to respond and generating speech are distinct capabilities. Query-driven video QA is listed separately from models that decide when to intervene."
+    intro_zh: "持续感知、自主决定回应时机与生成语音是不同能力。由用户提问触发的流式视频问答，与主动判断介入时机的模型分开收录。"
     children:
       - id: streaming-omni-assistants
         anchor: streaming-omni-assistants
@@ -156,16 +164,20 @@ sections:
         title_zh: "6.1 流式 / 双工 Omni 助手"
       - id: when-to-speak
         anchor: when-to-speak
-        title_en: "6.2 When-to-Speak Video LLMs"
-        title_zh: "6.2 When-to-Speak 视频大模型"
+        title_en: "6.2 Visual Response Timing & Proactive Commentary"
+        title_zh: "6.2 视觉回应时机与主动解说"
+      - id: streaming-video-qa
+        anchor: streaming-video-qa
+        title_en: "6.3 Query-Driven Streaming Video QA"
+        title_zh: "6.3 提问触发的流式视频问答"
 
   - id: embodied
     anchor: embodied
     emoji: "🤖"
     title_en: "7. Embodied Interaction"
     title_zh: "7. 具身交互"
-    intro_en: "Robots and embodied agents that talk and act under continuous sensory streams, including full-duplex speech+action and dual-system VLAs that accept mid-task language corrections."
-    intro_zh: "在连续感知流下边说边做的机器人与具身智能体，包括全双工语音+动作，以及可接受任务中语言纠正的双系统 VLA。"
+    intro_en: "Distinguish speech and motion, hierarchical control, and the ability to revise an action in progress. Two control rates alone do not imply live correction; a spoken command does not imply speech output."
+    intro_zh: "分别考察语音与动作协同、分层控制和执行中修改动作的能力。快慢两种控制频率不代表支持中途改口；能执行口头指令也不代表能开口对话。"
     children:
       - id: embodied-duplex
         anchor: embodied-duplex
@@ -173,8 +185,16 @@ sections:
         title_zh: "7.1 全双工具身模型"
       - id: embodied-dual-vla
         anchor: embodied-dual-vla
-        title_en: "7.2 Dual-System VLAs with Interjections"
-        title_zh: "7.2 支持插话的双系统 VLA"
+        title_en: "7.2 Hierarchical & Fast–Slow Robot Control"
+        title_zh: "7.2 分层与快慢机器人控制"
+      - id: embodied-interjections
+        anchor: embodied-interjections
+        title_en: "7.3 Mid-Task Interruption & Language Corrections"
+        title_zh: "7.3 执行中打断与语言纠正"
+      - id: embodied-instruction
+        anchor: embodied-instruction
+        title_en: "7.4 Voice-Conditioned Actions"
+        title_zh: "7.4 语音指令驱动的动作"
 
   - id: cross-cutting
     anchor: cross-cutting
@@ -199,7 +219,7 @@ sections:
       - id: simul-s2st
         anchor: simul-s2st
         title_en: "8.4 Simultaneous Speech Translation"
-        title_zh: "8.4 同声传译（双工 S2ST）"
+        title_zh: "8.4 同声传译（流式 S2ST）"
       - id: multiparty
         anchor: multiparty
         title_en: "8.5 Multi-Party Interaction"
@@ -214,8 +234,8 @@ sections:
     emoji: "🏢"
     title_en: "Industry Landscape"
     title_zh: "产业全景"
-    intro_en: "Closed APIs, product demos, and open-weight releases by vendor (as of 2026-10-19). Deprecations are noted where verified."
-    intro_zh: "按厂商整理的闭源 API、产品演示与开放权重发布（截至 2026-10-19）。已核实的停用信息会单独标注。"
+    intro_en: "Closed APIs, product demos, and open-weight releases by vendor (as of {{AUTO_AS_OF}}). A deprecation notice is not a shutdown; check the exact model ID and date."
+    intro_zh: "按厂商整理的闭源 API、产品演示与开放权重发布（截至 {{AUTO_AS_OF}}）。宣布弃用不等于已停服；请核对具体模型 ID 与日期。"
     children:
       - id: industry-openai
         anchor: industry-openai
@@ -297,8 +317,8 @@ sections:
     children:
       - id: data-real
         anchor: data-real
-        title_en: "Real Dialogue Corpora"
-        title_zh: "真实对话语料"
+        title_en: "Recorded Speech & Dialogue Corpora"
+        title_zh: "真实语音与对话语料"
       - id: data-synthetic
         anchor: data-synthetic
         title_en: "Synthetic Duplex & S2S Data"

@@ -8,6 +8,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -26,19 +27,33 @@ STATUS_ICON = {
 STATUS_LABEL = {
     "en": {
         "open_weights": "open weights",
-        "code_only": "code / runtime",
+        "code_only": "code / data / limited access",
         "closed": "closed API / product",
-        "paper_only": "paper only / unreleased",
+        "paper_only": "paper / demo only",
     },
     "zh": {
         "open_weights": "开放权重",
-        "code_only": "代码 / 运行时",
+        "code_only": "代码 / 数据 / 受限开放",
         "closed": "闭源 API / 产品",
-        "paper_only": "仅论文 / 未发布",
+        "paper_only": "仅论文 / 演示",
     },
 }
 
-REQUIRED = {"id", "name", "title", "date", "status", "sections"}
+REQUIRED = {"id", "name", "title", "date", "status", "sections", "links"}
+LINK_TYPES = ("arxiv", "web", "code", "hf", "blog", "docs", "data")
+README_LIMIT = 500 * 1024  # GitHub truncates repository READMEs beyond 500 KiB.
+
+# Share static shield images across entries; the destination of each link stays inline.
+BADGES = {
+    "web": ("Website-Link", "blue"),
+    "code": ("Code-GitHub", "green"),
+    "source": ("Code-Link", "green"),
+    "hf": ("HF-Model", "yellow"),
+    "dataset": ("HF-Dataset", "yellow"),
+    "blog": ("Blog-Link", "orange"),
+    "docs": ("Docs-Link", "lightgrey"),
+    "data": ("Data-Link", "9b59b6"),
+}
 
 # Fields rendered verbatim into the English README.
 EN_FIELDS = ("name", "title", "venue", "note_en")
@@ -50,36 +65,43 @@ def load_yaml(path: Path) -> Any:
         return yaml.safe_load(f) or {}
 
 
-def badge(label: str, color: str, url: str) -> str:
-    safe = str(url).replace(" ", "%20")
+def shield_url(label: str, color: str) -> str:
     text = label.replace("-", "--").replace("_", "__")
-    return f"[![{label}](https://img.shields.io/badge/{text}-{color}.svg)]({safe})"
+    return f"https://img.shields.io/badge/{text}-{color}.svg"
+
+
+def badge_references() -> str:
+    return "\n".join(
+        f"[im-{key}]: {shield_url(label, color)}"
+        for key, (label, color) in BADGES.items()
+    )
 
 
 def arxiv_badge(url: str) -> str:
     m = re.search(r"(\d{4}\.\d{4,5})(v\d+)?", url)
     aid = m.group(1) if m else "Paper"
-    return badge(f"arXiv-{aid}", "b31b1b", url)
+    label = f"arXiv-{aid}"
+    return f"[![{label}]({shield_url(label, 'b31b1b')})]({url})"
 
 
 def link_badges(links: dict | None) -> str:
     if not links:
         return ""
     parts = []
-    if links.get("arxiv"):
-        parts.append(arxiv_badge(links["arxiv"]))
-    if links.get("web"):
-        parts.append(badge("Website-Link", "blue", links["web"]))
-    if links.get("code"):
-        parts.append(badge("Code-GitHub", "green", links["code"]))
-    if links.get("hf"):
-        parts.append(badge("HF-Model", "yellow", links["hf"]))
-    if links.get("blog"):
-        parts.append(badge("Blog-Link", "orange", links["blog"]))
-    if links.get("docs"):
-        parts.append(badge("Docs-Link", "lightgrey", links["docs"]))
-    if links.get("data"):
-        parts.append(badge("Data-Link", "9b59b6", links["data"]))
+    for kind in LINK_TYPES:
+        url = links.get(kind)
+        if not url:
+            continue
+        if kind == "arxiv":
+            parts.append(arxiv_badge(url))
+            continue
+        key = kind
+        if kind == "code" and urlsplit(url).hostname != "github.com":
+            key = "source"
+        if kind == "hf" and urlsplit(url).path.startswith("/datasets/"):
+            key = "dataset"
+        label, _ = BADGES[key]
+        parts.append(f"[![{label}][im-{key}]]({url})")
     return " ".join(parts)
 
 
@@ -104,17 +126,48 @@ def sort_key(entry: dict) -> tuple:
 
 def validate_entry(e: dict, path: Path, section_ids: set[str]) -> list[str]:
     errs = []
+    where = f"{path.name}/{e.get('id', '?')}"
     missing = REQUIRED - set(e.keys())
     if missing:
-        errs.append(f"{path.name}/{e.get('id','?')}: missing {sorted(missing)}")
+        errs.append(f"{where}: missing {sorted(missing)}")
+    for key in ("id", "name", "title"):
+        if not isinstance(e.get(key), str) or not e[key].strip():
+            errs.append(f"{where}: expected nonempty {key}")
     if e.get("status") not in STATUS_ICON:
-        errs.append(f"{path.name}/{e.get('id','?')}: bad status {e.get('status')}")
-    for s in e.get("sections") or []:
+        errs.append(f"{where}: bad status {e.get('status')}")
+    sections = e.get("sections")
+    if not isinstance(sections, list) or not sections or not all(isinstance(s, str) for s in sections):
+        errs.append(f"{where}: expected a nonempty list of sections")
+        sections = []
+    if len(set(sections)) != len(sections):
+        errs.append(f"{where}: duplicate section")
+    for s in sections:
         if s not in section_ids:
-            errs.append(f"{path.name}/{e.get('id','?')}: unknown section '{s}'")
+            errs.append(f"{where}: unknown or non-rendered section '{s}'")
+    links = e.get("links")
+    if not isinstance(links, dict) or not links:
+        errs.append(f"{where}: provide at least one source link")
+        links = {}
+    for kind, url in links.items():
+        if kind not in LINK_TYPES or not isinstance(url, str) or not re.fullmatch(r"https?://[^/\s?#]+[^\s]*", url):
+            errs.append(f"{where}: invalid link {kind}={url!r}")
+        elif kind == "arxiv" and not re.fullmatch(r"https://arxiv\.org/abs/\d{4}\.\d{4,5}(v\d+)?", url):
+            errs.append(f"{where}: use an arXiv abstract URL")
+        elif kind == "hf" and not re.fullmatch(
+            r"https://huggingface\.co/(?:datasets/)?(?!datasets/|spaces/|collections/)[\w.-]+/[\w.-]+(?:/.*)?", url
+        ):
+            errs.append(f"{where}: hf must point to a model or dataset, not an organization")
+    if e.get("status") == "open_weights":
+        if sections and all(s.startswith(("bench-", "data-")) for s in sections):
+            errs.append(f"{where}: benchmarks and datasets are not model weights")
+        checkpoint = str(links.get("hf") or links.get("web") or "")
+        if not checkpoint or checkpoint.startswith("https://huggingface.co/datasets/"):
+            errs.append(f"{where}: link the checkpoint in hf or web, not just a paper or dataset")
+    if "dual-open" in sections and e.get("status") not in {"open_weights", "code_only"}:
+        errs.append(f"{where}: dual-open requires released weights or code")
     for field in EN_FIELDS:
         if CJK_RE.search(str(e.get(field) or "")):
-            errs.append(f"{path.name}/{e.get('id','?')}: Chinese text in English field '{field}'")
+            errs.append(f"{where}: Chinese text in English field '{field}'")
     return errs
 
 
@@ -153,7 +206,9 @@ def render_entry(e: dict, lang: str) -> str:
     status = STATUS_ICON.get(e.get("status"), "")
     badges = link_badges(e.get("links"))
     note = e.get(f"note_{lang}") or e.get("note_en") or ""
-    line = f"- {star}{prefix}**{e['name']}** - {e['title']}."
+    title = e["title"]
+    ending = "" if title.endswith((".", "?", "!")) else "."
+    line = f"- {star}{prefix}**{e['name']}** - {title}{ending}"
     if badges:
         line += f" {badges}"
     if status:
@@ -245,13 +300,13 @@ def stats_text(entries: list, lang: str, as_of: str) -> str:
             for k in STATUS_ICON
             if by_status[k]
         )
-        return f"<strong>{n} curated entries</strong> ({bits}). Verified sources as of {as_of}."
+        return f"<strong>{n} curated entries</strong> ({bits}). Latest source review: {as_of}."
     bits = "，".join(
         f"{STATUS_ICON[k]} {STATUS_LABEL['zh'][k]}：{by_status[k]}"
         for k in STATUS_ICON
         if by_status[k]
     )
-    return f"<strong>收录 {n} 条</strong>（{bits}）。公开资料核验截至 {as_of}。"
+    return f"<strong>收录 {n} 条</strong>（{bits}）。最近一次资料核验：{as_of}。"
 
 
 def load_all_entries(section_ids: set[str]) -> tuple[list[dict], list[str]]:
@@ -263,9 +318,12 @@ def load_all_entries(section_ids: set[str]) -> tuple[list[dict], list[str]]:
         items = data if isinstance(data, list) else data.get("entries", [])
         for e in items:
             if not isinstance(e, dict):
+                errors.append(f"{path.name}: expected a mapping for each entry")
                 continue
             errors.extend(validate_entry(e, path, section_ids))
             eid = e.get("id")
+            if not isinstance(eid, str):
+                continue
             if eid in seen:
                 errors.append(f"duplicate id '{eid}' in {path.name} and {seen[eid]}")
             else:
@@ -286,8 +344,10 @@ def build(lang: str, sections: list, entries: list, as_of: str) -> str:
     replacements = {
         "{{AUTO_TOC}}": render_toc(sections, lang),
         "{{AUTO_STATS}}": stats_text(entries, lang, as_of),
-        "{{AUTO_SECTIONS}}": render_all_sections(sections, by_section, lang),
+        "{{AUTO_SECTIONS}}": badge_references() + "\n\n" + render_all_sections(sections, by_section, lang),
         "{{AUTO_ENTRY_COUNT}}": str(len(entries)),
+        # Also expand dates in section introductions inserted above.
+        "{{AUTO_AS_OF}}": as_of,
     }
     out = template
     for k, v in replacements.items():
@@ -302,29 +362,30 @@ def main() -> int:
 
     meta = load_yaml(DATA / "sections.yaml")
     sections = meta["sections"]
-    as_of = (meta.get("meta") or {}).get("as_of") or "2026-10-19"
-    section_ids = collect_section_ids(sections)
-    entries, errors = load_all_entries(section_ids)
+    as_of = str(meta["meta"]["as_of"])
+    entries, errors = load_all_entries({s["id"] for s in leaf_sections(sections)})
 
     if errors:
         print("Validation errors:", file=sys.stderr)
         for err in errors:
             print(f"  - {err}", file=sys.stderr)
-        # unknown section is warning-level; everything else is a hard schema error
-        hard = [e for e in errors if "unknown section" not in e]
-        if hard:
-            return 1
+        return 1
 
+    outputs = {
+        "README.md": build("en", sections, entries, as_of),
+        "README_zh.md": build("zh", sections, entries, as_of),
+    }
+    for name, text in outputs.items():
+        if len(text.encode("utf-8")) > README_LIMIT:
+            print(f"{name} exceeds the 500 KiB GitHub display limit", file=sys.stderr)
+            return 1
     if args.check_only:
-        print(f"OK: {len(entries)} entries, {len(section_ids)} section ids")
-        if errors:
-            print(f"Warnings: {len(errors)}")
+        print(f"OK: {len(entries)} entries, {len(collect_section_ids(sections))} section ids")
         return 0
 
-    for lang, out_name in (("en", "README.md"), ("zh", "README_zh.md")):
-        text = build(lang, sections, entries, as_of)
+    for out_name, text in outputs.items():
         (ROOT / out_name).write_text(text, encoding="utf-8")
-        print(f"Wrote {out_name} ({len(text)} chars, {len(entries)} entries)")
+        print(f"Wrote {out_name} ({len(text.encode('utf-8'))} bytes, {len(entries)} entries)")
     return 0
 
 

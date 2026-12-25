@@ -9,11 +9,13 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2305.11000
-    code: https://github.com/0nutation/SpeechGPT
+    code: https://github.com/0nutation/SpeechGPT/tree/main/speechgpt
+    hf: https://huggingface.co/OpenMOSS-Team/SpeechGPT-7B-cm
+    web: https://huggingface.co/OpenMOSS-Team/SpeechGPT-7B-com
   sections:
   - early-speech-lm
-  note_en: Early discrete speech–language LLM with cross-modal conversational ability.
-  note_zh: 早期离散语音–语言 LLM，具备跨模态对话能力。
+  note_en: Spoken dialogue uses the 7B-cm speech–text checkpoint together with the 7B-com LoRA adapter.
+  note_zh: 口语对话需将 7B-cm 语音文本模型与 7B-com LoRA 适配器搭配使用。
   license: Depends on version and base-model licenses (e.g., Llama)
   modalities: A/T → A/T
 - id: audiopalm
@@ -22,32 +24,33 @@ entries:
   date: 2023-06
   venue: ''
   org: Google Research
-  status: closed
+  status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2306.12925
     web: https://google-research.github.io/seanet/audiopalm/examples/
   sections:
   - early-speech-lm
-  - duplex-tdm
-  note_en: PaLM-based model unifying speech understanding, generation, and translation.
-  note_zh: 基于 PaLM，统一语音理解、生成与翻译。
+  note_en: Extends PaLM with audio tokens for recognition and translation. The authors show utterance-level examples, not simultaneous listening and speaking.
+  note_zh: 在 PaLM 中加入音频 token，用于语音识别和翻译。作者展示的是整句示例，未展示边听边说。
 - id: spiritlm
   name: SpiritLM
   title: 'Spirit LM: Interleaved Spoken and Written Language Model'
   date: 2024-02
   venue: TACL'25
   org: Meta FAIR
-  status: open_weights
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2402.05755
     code: https://github.com/facebookresearch/spiritlm
+    docs: https://github.com/facebookresearch/spiritlm/blob/main/checkpoints/README.md
+    web: https://ai.meta.com/resources/models-and-libraries/spirit-lm-downloads/
   sections:
   - early-speech-lm
   - omni-generation
-  note_en: Interleaved speech–text tokens (Base/Expressive) on Llama-2.
-  note_zh: Llama-2 上交错语音与文本 token。
+  note_en: Interleaves speech and text tokens. Inference code is public, but Meta requires approval for the Base and Expressive checkpoints.
+  note_zh: 交错建模语音与文本 token。推理代码已公开，Base 和 Expressive 权重均需向 Meta 申请并获批。
 - id: anygpt
   name: AnyGPT
   title: 'AnyGPT: Unified Multimodal LLM with Discrete Sequence Modeling'
@@ -57,31 +60,34 @@ entries:
   status: open_weights
   star: false
   links:
+    arxiv: https://arxiv.org/abs/2402.12226
     code: https://github.com/OpenMOSS/AnyGPT
-    hf: https://huggingface.co/fnlp/AnyGPT-chat
+    hf: https://huggingface.co/OpenMOSS-Team/AnyGPT-chat
   sections:
   - early-speech-lm
   - omni-generation
-  note_en: Discrete any-to-any multimodal generation including speech.
-  note_zh: 离散 any-to-any 多模态生成，含语音。
+  note_en: Models speech, text, images and music as sequences of discrete tokens.
+  note_zh: 将语音、文本、图像和音乐表示为离散 token 序列进行建模。
 - id: next-gpt
   name: NExT-GPT
   title: 'NExT-GPT: Any-to-Any Multimodal LLM'
   date: 2023-09
   venue: ''
   org: NExT
-  status: open_weights
+  status: code_only
   star: false
   links:
+    arxiv: https://arxiv.org/abs/2309.05519
     code: https://github.com/NExT-GPT/NExT-GPT
+    docs: https://github.com/NExT-GPT/NExT-GPT/tree/main/NExT-GPT-Lagacy
+    hf: https://huggingface.co/ChocoWu/nextgpt_7b_tiva_v0
   sections:
   - early-speech-lm
-  - omni-generation
-  note_en: Modular any-to-any multimodal LLM connecting diffusion experts.
-  note_zh: 模块化 any-to-any 多模态 LLM，连接扩散专家。
+  note_en: Uses AudioLDM to generate audio. The v0 release contains code and delta weights; Vicuna, ImageBind and the diffusion decoders are separate.
+  note_zh: 通过 AudioLDM 生成音频。v0 公开了代码和增量权重，需另行准备 Vicuna、ImageBind 和扩散解码器。
 - id: dgslm
   name: dGSLM
-  title: Dual-tower Generative Spoken Language Model for Full-Duplex Dialogue
+  title: 'Generative Spoken Dialogue Language Modeling'
   date: 2022-03
   venue: ''
   org: Meta FAIR
@@ -90,29 +96,30 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2203.16502
     code: https://github.com/facebookresearch/fairseq/tree/main/examples/textless_nlp/dgslm
+    web: https://dl.fbaipublicfiles.com/textless_nlp/dgslm/checkpoints/speech_dlm/speech_dlm_base.pt
   sections:
   - early-speech-lm
   - duplex-multistream
-  - duplex-tdm
-  note_en: Foundational dual-stream spoken dialogue LM for overlapping speech.
-  note_zh: 奠基性双流口语对话 LM，支持重叠语音。
+  note_en: Two Transformer towers use cross-attention to generate both speakers’ unit streams in parallel, including overlapping speech and laughter.
+  note_zh: 两个 Transformer 塔通过交叉注意力并行生成双方的语音单元流，可生成重叠发言和笑声。
 - id: glm-4-voice
   name: GLM-4-Voice
-  title: 'GLM-4-Voice: Towards Versatile and Efficient End-to-End Speech Interaction'
+  title: 'GLM-4-Voice: Towards Intelligent and Human-Like End-to-End Spoken Chatbot'
   date: 2024-10
   venue: ''
   org: Zhipu AI
   status: open_weights
   star: false
   links:
-    code: https://github.com/THUDM/GLM-4-Voice
-    hf: https://huggingface.co/THUDM/glm-4-voice-9b
+    arxiv: https://arxiv.org/abs/2412.02612
+    code: https://github.com/zai-org/GLM-4-Voice
+    hf: https://huggingface.co/zai-org/glm-4-voice-9b
   sections:
   - e2e-speech-dialogue
   - industry-others
   - omni-generation
-  note_en: End-to-end spoken dialogue model with streaming speech generation.
-  note_zh: 端到端口语对话模型，支持流式语音生成。
+  note_en: The 9B chat model interleaves text and speech tokens in its reply. A separate streaming decoder turns the speech tokens into audio.
+  note_zh: 9B 对话模型交错生成回复的文本和语音 token，再由独立的流式解码器合成音频。
 - id: mini-omni
   name: Mini-Omni
   title: 'Mini-Omni: Language Models Can Hear, Talk While Thinking in Streaming'
@@ -121,11 +128,29 @@ entries:
   org: gpt-omni
   status: open_weights
   star: false
-  links: {}
+  links:
+    arxiv: https://arxiv.org/abs/2408.16725
+    code: https://github.com/gpt-omni/mini-omni
+    hf: https://huggingface.co/gpt-omni/mini-omni
   sections:
   - e2e-speech-dialogue
-  note_en: Tiny end-to-end speech LM with streaming talk-while-thinking.
-  note_zh: 超小端到端语音 LM，流式边想边说。
+  note_en: Generates text and audio together and streams the spoken reply. “Talk while thinking” refers to parallel output, not listening while speaking.
+  note_zh: 同步生成文本和音频，流式播报回复。“边想边说”指并行输出，并非边听边说。
+- id: tico
+  name: TiCo / TiCo-Bench
+  title: 'TiCo: Time-Controllable Spoken Dialogue Model'
+  date: 2026-03
+  org: MIT / National Taiwan University
+  status: open_weights
+  links:
+    arxiv: https://arxiv.org/abs/2603.22267
+    hf: https://huggingface.co/TiCo-sdm/TiCo-Qwen3-Omni-30B
+    data: https://huggingface.co/datasets/WeiChihChen/TiCo-Bench
+  sections:
+  - e2e-speech-dialogue
+  - bench-content
+  note_en: Unspoken time markers help match a requested reply duration. TiCo-Bench tests duration control, not turn-taking. The linked adapter targets Qwen3-Omni-30B; the original study used Qwen2.5-Omni-7B.
+  note_zh: 用不播报的时间标记控制回答长度，TiCo-Bench 评测时长指令遵循而非接话时机。所附适配器基于 Qwen3-Omni-30B，原论文实验基于 Qwen2.5-Omni-7B。
 - id: llama-omni
   name: LLaMA-Omni
   title: 'LLaMA-Omni: Seamless Speech Interaction with Large Language Models'
@@ -135,28 +160,31 @@ entries:
   status: open_weights
   star: false
   links:
+    arxiv: https://arxiv.org/abs/2409.06666
     code: https://github.com/ictnlp/LLaMA-Omni
     hf: https://huggingface.co/ICTNLP/Llama-3.1-8B-Omni
   sections:
   - e2e-speech-dialogue
   - omni-generation
-  note_en: Speech instruction model with low-latency streaming speech responses.
-  note_zh: 语音指令模型，低延迟流式语音应答。
+  note_en: Generates text and speech responses in parallel from a spoken instruction. The released weights are for noncommercial academic research.
+  note_zh: 根据语音指令并行生成文本和语音回复。公开权重仅供非商业学术研究使用。
 - id: llama-omni2
   name: LLaMA-Omni2
-  title: 'LLaMA-Omni2: Family of Streaming Speech Interaction Models'
+  title: 'LLaMA-Omni2: LLM-based Real-time Spoken Chatbot with Autoregressive Streaming Speech Synthesis'
   date: 2025-04
-  venue: ''
+  venue: ACL'25
   org: ICTNLP
   status: open_weights
   star: false
   links:
+    arxiv: https://arxiv.org/abs/2505.02625
     code: https://github.com/ictnlp/LLaMA-Omni2
+    hf: https://huggingface.co/ICTNLP/LLaMA-Omni2-7B-Bilingual
   sections:
   - e2e-speech-dialogue
   - omni-generation
-  note_en: 0.5B–32B streaming speech interaction model family.
-  note_zh: 0.5B–32B 流式语音交互模型族。
+  note_en: Pairs Qwen2.5-Instruct backbones (0.5B–32B) with an autoregressive streaming speech decoder. The weights are for noncommercial academic research.
+  note_zh: 将 Qwen2.5-Instruct（0.5B–32B）与自回归流式语音解码器结合。权重仅供非商业学术研究使用。
 - id: kimi-audio
   name: Kimi-Audio
   title: 'Kimi-Audio: Audio Foundation Models for Understanding and Generation'
@@ -175,19 +203,20 @@ entries:
   note_zh: 面向语音理解与生成的音频基础模型。
 - id: step-audio
   name: Step-Audio
-  title: 'Step-Audio / Step-Audio-Chat: End-to-End Speech Interaction'
+  title: 'Step-Audio: Unified Understanding and Generation in Intelligent Speech Interaction'
   date: 2025-02
   venue: ''
   org: StepFun
   status: open_weights
   star: false
   links:
+    arxiv: https://arxiv.org/abs/2502.11946
     code: https://github.com/stepfun-ai/Step-Audio
     hf: https://huggingface.co/stepfun-ai/Step-Audio-Chat
   sections:
   - e2e-speech-dialogue
-  note_en: Large end-to-end speech chat model preceding Step-Audio 2.
-  note_zh: Step-Audio 2 之前的大型端到端语音聊天模型。
+  note_en: The reported system drafts replies during pauses, commits at turn end and runs tool calls alongside speech synthesis. The linked Chat weights are the language model component.
+  note_zh: 报告中的系统在停顿时预生成回复，在话轮结束时确认回复，并行处理工具调用与语音合成。所链接的 Chat 权重对应其中的语言模型。
   license: Code and Chat weights Apache-2.0; verify other components separately
   modalities: A/T → A/T
 - id: step-audio-2-mini
@@ -201,65 +230,70 @@ entries:
   links:
     code: https://github.com/stepfun-ai/Step-Audio2
     hf: https://huggingface.co/stepfun-ai/Step-Audio-2-mini
+    docs: https://github.com/stepfun-ai/Step-Audio2/blob/main/examples.py
   sections:
   - e2e-speech-dialogue
-  note_en: Compact Step-Audio 2 variant for speech understanding and streaming TTS.
-  note_zh: 紧凑 Step-Audio 2 变体，语音理解与流式生成。
+  note_en: The mini example generates a search call from a spoken request, then takes a saved search result as input for a spoken reply.
+  note_zh: mini 示例根据语音请求生成搜索调用，再读入预先保存的搜索结果并生成语音回复。
   license: mini weights verified as Apache-2.0
   modalities: A/T → A/T, depending on variant
 - id: mimo-audio
   name: MiMo-Audio
-  title: 'MiMo-Audio: End-to-End Audio Language Models from Xiaomi'
-  date: 2025-07
+  title: 'MiMo-Audio: Audio Language Models are Few-Shot Learners'
+  date: 2025-09
   venue: ''
   org: Xiaomi
   status: open_weights
   star: false
   links:
+    arxiv: https://arxiv.org/abs/2512.23808
     code: https://github.com/XiaomiMiMo/MiMo-Audio
     hf: https://huggingface.co/XiaomiMiMo/MiMo-Audio-7B-Instruct
+    web: https://huggingface.co/XiaomiMiMo/MiMo-Audio-7B-Base
   sections:
   - e2e-speech-dialogue
   - omni-generation
-  note_en: End-to-end audio LM with in-context audio understanding/generation.
-  note_zh: 端到端音频 LM，支持上下文音频理解/生成。
+  note_en: The Base model learns audio tasks from examples in context. Instruct targets spoken dialogue, audio understanding and instruction-guided synthesis.
+  note_zh: Base 模型通过上下文示例学习音频任务；Instruct 面向口语对话、音频理解和指令引导的语音合成。
 - id: fun-audio-chat
   name: Fun-Audio-Chat
-  title: 'Fun-Audio-Chat: End-to-End Speech Chat from FunAudioLLM'
-  date: 2025-06
+  title: 'Fun-Audio-Chat Technical Report'
+  date: 2025-12
   venue: ''
   org: QwenAudio / FunAudioLLM
   status: open_weights
   star: false
   links:
+    arxiv: https://arxiv.org/abs/2512.20156
     code: https://github.com/QwenAudio/Fun-Audio-Chat
     hf: https://huggingface.co/FunAudioLLM/Fun-Audio-Chat-8B
   sections:
   - e2e-speech-dialogue
   - omni-generation
-  note_en: End-to-end speech chat model in the FunAudioLLM / DrVoice line.
-  note_zh: FunAudioLLM / DrVoice 谱系端到端语音聊天模型。
+  note_en: Combines a 5 Hz backbone with a 25 Hz speech head. Given tool definitions, it can generate function calls from spoken requests.
+  note_zh: 结合 5 Hz 主干和 25 Hz 语音输出头。给定工具定义后，可根据语音请求生成函数调用。
 - id: baichuan-audio
   name: Baichuan-Audio
-  title: 'Baichuan-Audio: End-to-End Audio Dialogue Models'
+  title: 'Baichuan-Audio: A Unified Framework for End-to-End Speech Interaction'
   date: 2025-02
   venue: ''
   org: Baichuan
   status: open_weights
   star: false
   links:
-    code: https://github.com/baichuan-inc
+    arxiv: https://arxiv.org/abs/2502.17239
+    code: https://github.com/baichuan-inc/Baichuan-Audio
     hf: https://huggingface.co/baichuan-inc/Baichuan-Audio-Instruct
   sections:
   - e2e-speech-dialogue
   - industry-others
   - omni-generation
-  note_en: End-to-end audio dialogue models from Baichuan.
-  note_zh: 百川端到端音频对话模型。
+  note_en: Interleaves aligned text and audio tokens, with a separate audio prediction head and a flow-matching decoder.
+  note_zh: 交错生成对齐的文本与音频 token，采用独立的音频预测头和流匹配解码器。
 - id: covo-audio-chat
   name: Covo-Audio-Chat
   title: 'Covo-Audio-Chat: Tencent End-to-End Speech Chat'
-  date: 2025-05
+  date: 2026-03
   venue: ''
   org: Tencent
   status: open_weights
@@ -270,71 +304,81 @@ entries:
   sections:
   - e2e-speech-dialogue
   - omni-generation
-  note_en: Turn-based/streaming end-to-end speech chat model from Tencent.
-  note_zh: 腾讯轮次式/流式端到端语音聊天模型。
+  note_en: The released Chat checkpoint answers speech turns. Tencent describes native full duplex for a separate variant, Covo-Audio-Chat-FD.
+  note_zh: 已发布的 Chat 权重用于轮次式语音应答。腾讯所述的原生全双工能力属于另一版本 Covo-Audio-Chat-FD。
 - id: vocalnet
   name: VocalNet
-  title: 'VocalNet: Speech LLM with Multi-Token Prediction for Faster Inference'
+  title: 'VocalNet: Speech LLM with Multi-Token Prediction for Faster and High-Quality Generation'
   date: 2025-04
-  venue: ''
-  org: ''
+  venue: EMNLP'25
+  org: SJTU / Ant Group
   status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2504.04060
+    code: https://github.com/SJTU-OmniAgent/VocalNet
+    hf: https://huggingface.co/VocalNet/VocalNet-8B
   sections:
   - e2e-speech-dialogue
   - low-latency
-  note_en: Speech LLM using multi-token prediction to cut speech latency.
-  note_zh: 语音 LLM 用多 token 预测降低语音延迟。
+  note_en: The speech decoder predicts multiple speech tokens per inference step to accelerate response generation.
+  note_zh: 语音解码器在每个推理步骤预测多个语音 token，加快回复生成。
 - id: osum-echat
   name: OSUM-EChat
-  title: 'OSUM-EChat: Enhancing End-to-End Empathetic Spoken Chatbot'
+  title: 'OSUM-EChat: Enhancing End-to-End Empathetic Spoken Chatbot via Understanding-Driven Spoken Dialogue'
   date: 2025-08
   venue: ''
-  org: ''
+  org: ASLP Lab, Northwestern Polytechnical University
   status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2508.09600
+    code: https://github.com/ASLP-lab/OSUM/tree/main/OSUM-EChat
+    hf: https://huggingface.co/ASLP-lab/OSUM-EChat
   sections:
   - e2e-speech-dialogue
   - expressive
-  note_en: Empathetic end-to-end spoken chatbot with paralinguistic control.
-  note_zh: 共情端到端口语聊天机器人，含副语言控制。
+  note_en: Uses paralinguistic cues to shape empathetic replies. Released variants represent these cues with natural language or tags.
+  note_zh: 根据副语言线索生成共情回复，已发布的版本分别用自然语言或标签表示这些线索。
 - id: opens2s
   name: OpenS2S
-  title: 'OpenS2S: Fully Open-Source End-to-End Empathetic Speech-to-Speech'
+  title: 'OpenS2S: Advancing Fully Open-Source End-to-End Empathetic Large Speech Language Model'
   date: 2025-07
   venue: ''
-  org: ''
+  org: CASIA-LM
   status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2507.05177
+    code: https://github.com/CASIA-LM/OpenS2S
+    hf: https://huggingface.co/CASIA-LM/OpenS2S
+    data: https://huggingface.co/datasets/CASIA-LM/OpenS2S_Datasets
   sections:
   - e2e-speech-dialogue
   - expressive
-  note_en: Fully open empathetic speech-to-speech dialogue stack.
-  note_zh: 完全开放的共情语音到语音对话栈。
+  note_en: A streaming decoder predicts speech tokens from the language model’s hidden states. Waveform synthesis uses the separately distributed GLM-4-Voice decoder.
+  note_zh: 流式解码器根据语言模型的隐状态预测语音 token，再用单独发布的 GLM-4-Voice 解码器合成波形。
 - id: lucy
   name: LUCY
-  title: 'LUCY: Linguistic Understanding and Control Yielding Early Stage Empathy'
+  title: 'LUCY: Linguistic Understanding and Control Yielding Early Stage of Her'
   date: 2025-01
   venue: ''
-  org: ''
-  status: paper_only
+  org: Tencent / VITA-MLLM
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2501.16327
+    code: https://github.com/VITA-MLLM/LUCY
+    hf: https://huggingface.co/VITA-MLLM/LUCY-Audio-Encoder-110kh
+    data: https://huggingface.co/datasets/VITA-MLLM/Emotion_NaturalConv_FunctionCall
   sections:
   - e2e-speech-dialogue
   - expressive
-  note_en: Early-stage empathetic spoken dialogue with linguistic control.
-  note_zh: 早期共情口语对话，强调语言控制。
+  note_en: The paper evaluates emotion control and function calling. The authors link code, training data and an aligned audio encoder, not a full dialogue checkpoint.
+  note_zh: 论文评测情感控制和函数调用。作者提供代码、训练数据和已对齐的音频编码器，未确认完整对话权重已发布。
 - id: vita-audio
   name: VITA-Audio
-  title: 'VITA-Audio: Fast Interleaved Cross-Modal Token Generation for Efficient S2S'
+  title: 'VITA-Audio: Fast Interleaved Cross-Modal Token Generation for Efficient Large Speech-Language Model'
   date: 2025-05
   venue: ''
   org: VITA
@@ -343,6 +387,7 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2505.03739
     code: https://github.com/VITA-MLLM/VITA-Audio
+    hf: https://huggingface.co/VITA-MLLM/VITA-Audio-Boost
   sections:
   - e2e-speech-dialogue
   - low-latency
@@ -369,7 +414,7 @@ entries:
 - id: ming-lite-omni
   name: Ming-Lite-Omni
   title: 'Ming-Lite-Omni / v1.5: Sparse Omni Generation'
-  date: 2025-03
+  date: 2025-05
   venue: ''
   org: inclusionAI / Ant
   status: open_weights
@@ -385,22 +430,23 @@ entries:
   modalities: A/V/I/T → T/image/speech, depending on variant
 - id: longcat-next
   name: LongCat-Next
-  title: 'LongCat-Next: Native Discrete Omni Generation'
-  date: 2026-02
+  title: 'LongCat-Next: Lexicalizing Modalities as Discrete Tokens'
+  date: 2026-03
   venue: ''
   org: Meituan
   status: open_weights
   star: false
   links:
+    arxiv: https://arxiv.org/abs/2603.27538
     code: https://github.com/meituan-longcat/LongCat-Next
     hf: https://huggingface.co/meituan-longcat/LongCat-Next
   sections:
   - omni-generation
-  note_en: Native discrete omni generation follow-up to LongCat-Flash-Omni.
-  note_zh: LongCat-Flash-Omni 之后的原生离散 Omni 生成。
+  note_en: Models text, visual and audio tokens with a shared autoregressive objective.
+  note_zh: 将文本、视觉和音频 token 纳入同一自回归建模目标。
 - id: emova
   name: EMOVA
-  title: 'EMOVA: Empowering Language Models to See, Hear and Speak with Empathy'
+  title: 'EMOVA: Empowering Language Models to See, Hear and Speak with Vivid Emotions'
   date: 2024-09
   venue: ''
   org: EMOVA
@@ -409,26 +455,29 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2409.18042
     code: https://github.com/emova-ollm/EMOVA
+    hf: https://huggingface.co/Emova-ollm/emova-qwen-2-5-7b-hf
+    web: https://huggingface.co/Emova-ollm/emova_speech_tokenizer_hf
   sections:
   - omni-generation
   - expressive
-  note_en: Expressive omni models that see, hear, and speak with emotion control.
-  note_zh: 表达性 Omni，能看听说并控制情感。
+  note_en: Uses a separate speech tokenizer and style controls for speaker, pitch and emotion in Chinese and English replies.
+  note_zh: 使用独立的语音分词器，支持在中英文语音回复中控制说话人、音高和情感。
 - id: uni-moe-2-omni
   name: Uni-MoE-2.0-Omni
-  title: 'Uni-MoE 2.0 Omni: Mixture-of-Experts Omnimodal Generation'
-  date: 2025-06
+  title: 'Uni-MoE-2.0-Omni: Scaling Language-Centric Omnimodal Large Model with Advanced MoE, Training and Data'
+  date: 2025-11
   venue: ''
   org: HITsz-TMG
   status: open_weights
   star: false
   links:
+    arxiv: https://arxiv.org/abs/2511.12609
     code: https://github.com/HITsz-TMG/Uni-MoE/tree/master/Uni-MoE-2
     hf: https://huggingface.co/HIT-TMG/Uni-MoE-2.0-Omni
   sections:
   - omni-generation
-  note_en: MoE omnimodal generation model family from HITsz-TMG.
-  note_zh: HITsz-TMG 的 MoE Omni 生成模型族。
+  note_en: The Omni checkpoint adds audio and image generation to a multimodal mixture-of-experts model.
+  note_zh: Omni 版本在多模态混合专家模型的基础上加入音频和图像生成能力。
 - id: mio
   name: MIO
   title: 'MIO: A Foundation Model on Multimodal Tokens'
@@ -438,6 +487,7 @@ entries:
   status: open_weights
   star: false
   links:
+    arxiv: https://arxiv.org/abs/2409.17692
     code: https://github.com/MIO-Team/MIO
     hf: https://huggingface.co/m-a-p/MIO-7B-Instruct
   sections:
@@ -446,7 +496,7 @@ entries:
   note_zh: 交错多模态 token 基础模型，含语音。
 - id: turngpt
   name: TurnGPT
-  title: 'TurnGPT: a Transformer-based Language Model for Predicting Turn-Taking'
+  title: 'TurnGPT: a Transformer-based Language Model for Predicting Turn-taking in Spoken Dialog'
   date: 2020-10
   venue: ''
   org: ''
@@ -454,13 +504,14 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2010.10874
+    code: https://github.com/ErikEkstedt/TurnGPT
   sections:
   - turn-taking-methods
-  note_en: Classic transformer LM for projecting upcoming turn-taking events.
-  note_zh: 经典 Transformer LM，预测即将发生的轮次事件。
+  note_en: Predicts turn shifts from dialogue text. The repository provides fine-tuning code but does not link a trained TurnGPT checkpoint.
+  note_zh: 根据对话文本预测话轮切换。仓库提供微调代码，未给出训练好的 TurnGPT 权重链接。
 - id: vap
   name: VAP
-  title: 'Voice Activity Projection: Self-supervised Learning of Turn-taking'
+  title: 'Voice Activity Projection: Self-supervised Learning of Turn-taking Events'
   date: 2022-05
   venue: ''
   org: ''
@@ -469,29 +520,34 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2205.09812
     code: https://github.com/ErikEkstedt/VAP
+    web: https://github.com/ErikEkstedt/VAP/tree/main/example/checkpoints
   sections:
   - turn-taking-methods
   - bb-vad
-  note_en: Self-supervised future voice-activity projection for turn-taking.
-  note_zh: 自监督未来语音活动投影，用于轮次预测。
+  note_en: Predicts future voice activity for turn-taking. The authors’ stereo implementation includes trained weights and takes one audio channel per speaker.
+  note_zh: 预测未来语音活动以判断话轮交接。作者的双通道实现附带训练好的权重，每位说话人对应一路音频。
 - id: vap-realtime
   name: VAP-Realtime
-  title: Real-time Continuous Turn-taking Prediction Using Voice Activity Projection
+  title: 'Real-time and Continuous Turn-taking Prediction Using Voice Activity Projection'
   date: 2024-01
-  venue: ''
+  venue: IWSDS'24
   org: ''
-  status: code_only
+  status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2401.04868
+    code: https://github.com/inokoj/VAP-Realtime
+    web: https://github.com/inokoj/VAP-Realtime/tree/main/asset/vap
+    docs: https://github.com/MaAI-Kyoto/MaAI
+    hf: https://huggingface.co/maai-kyoto/vap_en
   sections:
   - turn-taking-methods
-  note_en: Realtime continuous VAP for live turn-taking decisions.
-  note_zh: 实时连续 VAP，用于现场轮次决策。
+  note_en: Continuously predicts who will speak next from two audio channels. The original repository includes checkpoints; the linked English weights are from its successor, MaAI.
+  note_zh: 从双路音频连续预测接下来谁会发言。原仓库附带权重，所链接的英文权重来自后续项目 MaAI。
 - id: smart-turn-v3
   name: Smart Turn v3
   title: 'Pipecat Smart Turn v3: Semantic End-of-Turn Detection'
-  date: 2025-06
+  date: 2025-09
   venue: ''
   org: Pipecat
   status: open_weights
@@ -499,30 +555,34 @@ entries:
   links:
     code: https://github.com/pipecat-ai/smart-turn
     hf: https://huggingface.co/pipecat-ai/smart-turn-v3
+    blog: https://www.daily.co/blog/announcing-smart-turn-v3-with-cpu-inference-in-just-12ms/
   sections:
   - turn-taking-methods
   - bb-vad
-  note_en: Tiny Whisper-based semantic VAD (~12ms) for pipeline duplex control.
-  note_zh: 微型 Whisper 语义 VAD（约 12ms），用于流水线双工控制。
+  note_en: A Whisper Tiny encoder estimates turn completion from up to eight seconds of audio. A separate VAD detects pauses.
+  note_zh: 使用 Whisper Tiny 编码器根据最长 8 秒的音频判断话轮是否结束，另用 VAD 检测停顿。
 - id: livekit-turn-detector
   name: LiveKit Turn Detector
   title: 'LiveKit Turn Detector: Semantic Turn-Taking Model'
-  date: 2024-09
+  date: 2024-12
   venue: ''
   org: LiveKit
   status: open_weights
   star: false
   links:
-    docs: https://docs.livekit.io/agents/
-    code: https://github.com/livekit/agents
+    docs: https://docs.livekit.io/agents/logic/turns/turn-detector/
+    blog: https://livekit.com/blog/using-a-transformer-to-improve-end-of-turn-detection
+    code: https://github.com/livekit/agents/tree/main/livekit-plugins/livekit-plugins-turn-detector
+    hf: https://huggingface.co/livekit/turn-detector
   sections:
   - turn-taking-methods
   - bb-vad
-  note_en: Semantic turn detector plugin for LiveKit voice agents.
-  note_zh: LiveKit 语音智能体的语义轮次检测插件。
+  - blogs
+  note_en: The open checkpoint predicts turn completion from transcripts. LiveKit deprecated this plugin in favor of a separate audio-based detector.
+  note_zh: 公开权重根据转写文本判断话轮是否结束。LiveKit 已弃用该插件，改用另一款直接处理音频的检测器。
 - id: easyturn
   name: EasyTurn
-  title: 'EasyTurn: Acoustic + Semantic Four-State Turn Control'
+  title: 'Easy Turn: Integrating Acoustic and Linguistic Modalities for Robust Turn-Taking in Full-Duplex Spoken Dialogue Systems'
   date: 2025-09
   venue: ''
   org: ASLP Lab
@@ -531,14 +591,15 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2509.23938
     code: https://github.com/ASLP-lab/Easy-Turn
+    hf: https://huggingface.co/ASLP-lab/Easy-Turn
   sections:
   - turn-taking-methods
   - bb-vad
-  note_en: Four-state acoustic–semantic controller for speak/listen decisions.
-  note_zh: 声学–语义四状态控制器，决策说/听。
+  note_en: Combines acoustic and linguistic cues to distinguish complete and incomplete turns, backchannels and requests to wait.
+  note_zh: 结合声学和语言线索，区分话轮完整、话轮未完、附和与请求等待四种状态。
 - id: x2-turn
   name: X2-Turn
-  title: 'X2-Turn: Fine-Grained Turn Control Model'
+  title: 'X2-Turn: Frame-Synchronous Dual-Head Modeling for Joint Streaming ASR and Turn State Prediction'
   date: 2026-08
   venue: ''
   org: X-Square Robot
@@ -551,11 +612,11 @@ entries:
   sections:
   - turn-taking-methods
   - bb-vad
-  note_en: Fine-grained turn-taking control model for interactive agents.
-  note_zh: 面向交互智能体的细粒度轮次控制模型。
+  note_en: Streams Chinese and English transcripts and predicts silence, ongoing speech, turn completion or a backchannel every 80 ms.
+  note_zh: 流式转写中英文语音，每 80 毫秒判断静默、仍在发言、话轮结束或附和。
 - id: soulx-duplug
   name: SoulX-Duplug
-  title: 'SoulX-Duplug: Semantic VAD / Duplex Control Plugin'
+  title: 'SoulX-Duplug: Plug-and-Play Streaming State Prediction Module for Realtime Full-Duplex Speech Conversation'
   date: 2026-03
   venue: ''
   org: Soul AI Lab
@@ -564,15 +625,16 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2603.14877
     code: https://github.com/Soul-AILab/SoulX-Duplug
+    hf: https://huggingface.co/Soul-AILab/SoulX-Duplug-0.6B
   sections:
   - turn-taking-methods
   - bb-vad
-  note_en: Semantic VAD duplex control plugin for cascaded voice systems.
-  note_zh: 面向级联语音系统的语义 VAD 双工控制插件。
+  note_en: Transcribes incoming speech chunks and signals when the system can take the turn. The plugin does not generate the spoken reply.
+  note_zh: 逐块转写输入语音，提示系统何时可以接话。插件本身不生成语音回复。
 - id: turnsense
   name: TurnSense
-  title: 'TurnSense / TurnSense 1.1: Turn and Interruption Control'
-  date: 2025-08
+  title: 'TurnSense and TurnSense 1.1: Three-Class Semantic Turn Detection for Chinese and English Speech Interaction'
+  date: 2026-04
   venue: ''
   org: Bairong / Xdynamics
   status: open_weights
@@ -583,8 +645,8 @@ entries:
   sections:
   - turn-taking-methods
   - bb-vad
-  note_en: Turn/interruption control models for production voice agents.
-  note_zh: 面向生产语音智能体的轮次/打断控制模型。
+  note_en: Classifies input as complete, incomplete or invalid. Version 1.1 improves English turn detection; the host application decides whether to interrupt.
+  note_zh: 将输入分为完整、未完或无效三类。1.1 版增强英文轮次判断，是否打断由应用决定。
   license: Apache-2.0 (project)
   modalities: Chinese/English A → interaction state
 - id: ten-turn-detection
@@ -593,17 +655,18 @@ entries:
   date: 2025-04
   venue: ''
   org: TEN
-  status: code_only
+  status: open_weights
   star: false
   links:
-    code: https://github.com/TEN-framework
+    code: https://github.com/TEN-framework/ten-turn-detection
+    hf: https://huggingface.co/TEN-framework/TEN_Turn_Detection
   sections:
   - turn-taking-methods
-  note_en: Turn detection component in the TEN realtime agent framework.
-  note_zh: TEN 实时智能体框架中的轮次检测组件。
+  note_en: Classifies Chinese or English text as finished, unfinished or an explicit request to wait. Speech input requires transcription first.
+  note_zh: 将中英文文本分为已说完、未说完或明确要求等待三类。语音输入需先转写。
 - id: semantic-vad
   name: Semantic VAD
-  title: 'Semantic VAD: Low-Latency Voice Activity Detection for Speech Agents'
+  title: 'Semantic VAD: Low-Latency Voice Activity Detection for Speech Interaction'
   date: 2023-05
   venue: Interspeech'23
   org: ''
@@ -631,18 +694,19 @@ entries:
   note_zh: 流式双工模型中可控 backchannel 的专用头。
 - id: dualturn
   name: DualTurn
-  title: 'DualTurn: Learning Turn-Taking from Dual-Channel Generative Pretraining'
+  title: 'DualTurn: Learning Turn-Taking from Dual-Channel Generative Speech Pretraining'
   date: 2026-03
   venue: ''
-  org: ''
-  status: paper_only
+  org: Anyreach AI
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2603.08216
+    hf: https://huggingface.co/anyreach-ai/dualturn-qwen2.5-mimi-0.5B
   sections:
   - turn-taking-methods
-  note_en: Dual-channel generative pretraining outperforming classic VAP setups.
-  note_zh: 双通道生成式预训练，优于经典 VAP 设置。
+  note_en: Predicts turn boundaries, pauses and backchannels from two audio channels. The author provides inference code and an intermediate checkpoint, with final weights listed as pending.
+  note_zh: 根据双路音频预测话轮边界、停顿与附和。作者提供推理代码和中间权重，模型卡将最终权重列为待发布。
 - id: moshi-align
   name: Moshi-Align
   title: Aligning Spoken Dialogue Models from User Interactions
@@ -663,17 +727,19 @@ entries:
   date: 2026-06
   venue: ''
   org: ''
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2606.11167
+    hf: https://huggingface.co/kyutai/moshika-rl-seamless
+    web: https://huggingface.co/kyutai/personaplex-rl-seamless
   sections:
   - duplex-alignment
-  note_en: GRPO with axis-specific interactivity rewards for duplex SLMs.
-  note_zh: 按交互轴分解奖励的 GRPO，对齐双工语音模型。
+  note_en: Separate rewards for pauses, turn-taking, backchannels and interruptions. Both Moshika and PersonaPlex RL checkpoints require acceptance of access terms.
+  note_zh: 分别奖励停顿处理、轮次交接、附和与打断行为。Moshika 与 PersonaPlex 的 RL 权重均需接受访问条件。
 - id: aspirin
   name: ASPIRin
-  title: 'ASPIRin: Action Space Projection for Interactivity-Optimized Duplex Models'
+  title: 'ASPIRin: Action Space Projection for Interactivity-Optimized Reinforcement Learning in Full-Duplex Speech Language Models'
   date: 2026-04
   venue: ''
   org: ''
@@ -697,12 +763,11 @@ entries:
     docs: https://openreview.net/forum?id=QbLbXz8Idp
   sections:
   - duplex-alignment
-  - think-while
-  note_en: Online RL to improve duplex conversational behaviours (no public arXiv).
-  note_zh: 在线强化学习改善双工对话行为（无公开 arXiv）。
+  note_en: Uses automatic evaluation of generated speech as an online reinforcement learning signal for turn-taking, interruptions and backchannels.
+  note_zh: 自动评估生成语音，为在线强化学习提供反馈，优化话轮交接、打断处理与附和行为。
 - id: dualaxisrm
   name: DualAxisRM
-  title: Dual-Axis Generative Reward Model for Semantic and Turn-taking Quality
+  title: 'Dual-Axis Generative Reward Model Toward Semantic and Turn-taking Robustness in Interactive Spoken Dialogue Models'
   date: 2026-04
   venue: ''
   org: ''
@@ -716,7 +781,7 @@ entries:
   note_zh: 生成式奖励模型，联合打分语义与轮次质量。
 - id: wavreward
   name: WavReward
-  title: 'WavReward: Spoken Dialogue Models with Generalist Reward Evaluation'
+  title: 'WavReward: Spoken Dialogue Models With Generalist Reward Evaluators'
   date: 2025-05
   venue: ''
   org: ''
@@ -724,13 +789,14 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2505.09558
+    web: https://github.com/jishengpeng/WavReward
   sections:
   - duplex-alignment
-  note_en: Generalist reward evaluation for training spoken dialogue models.
-  note_zh: 通用奖励评估，用于训练口语对话模型。
+  note_en: Evaluates spoken responses from audio. The authors’ repository announces a future release but does not provide the evaluator.
+  note_zh: 从音频评估口语回复。作者仓库仅预告后续发布，尚未提供评估模型。
 - id: wavalign
   name: WavAlign
-  title: 'WavAlign: Enhancing Intelligence and Expressiveness in Spoken Dialogue'
+  title: 'WavAlign: Enhancing Intelligence and Expressiveness in Spoken Dialogue Models via Adaptive Hybrid Post-Training'
   date: 2026-04
   venue: ''
   org: ''
@@ -744,7 +810,7 @@ entries:
   note_zh: 对齐方法提升口语对话模型智能与表达力。
 - id: hibiki
   name: Hibiki
-  title: 'Hibiki: High-Fidelity Simultaneous Speech-To-Speech Translation'
+  title: 'High-Fidelity Simultaneous Speech-To-Speech Translation'
   date: 2025-02
   venue: ''
   org: Kyutai
@@ -753,16 +819,17 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2502.03382
     code: https://github.com/kyutai-labs/hibiki
-    blog: https://kyutai.org/
+    hf: https://huggingface.co/kyutai/hibiki-2b-pytorch-bf16
+    blog: https://kyutai.org/blog/2025-02-10-hibiki/
   sections:
   - simul-s2st
   - blogs
   - industry-others
-  note_en: High-fidelity simultaneous S2ST built on Moshi-style duplex stacks.
-  note_zh: 高保真同声传译，基于 Moshi 式双工栈。
+  note_en: Processes French speech while generating English speech and matching text in parallel streams.
+  note_zh: 在接收法语语音的同时，通过并行的输出流生成英语语音和对应文本。
 - id: hibiki-zero
   name: Hibiki-Zero
-  title: 'Hibiki-Zero: Simultaneous S2ST Without Aligned Data'
+  title: 'Simultaneous Speech-to-Speech Translation Without Aligned Data'
   date: 2026-02
   venue: ''
   org: Kyutai
@@ -770,13 +837,16 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2602.11072
+    code: https://github.com/kyutai-labs/hibiki-zero
+    hf: https://huggingface.co/kyutai/hibiki-zero-3b-pytorch-bf16
+    blog: https://kyutai.org/blog/2026-02-12-hibiki-zero/
   sections:
   - simul-s2st
-  note_en: Simultaneous speech translation without aligned parallel speech data.
-  note_zh: 无需对齐平行语音数据的同声传译。
+  note_en: Translates French, Spanish, Portuguese or German speech into English in real time without requiring word-level alignment during training.
+  note_zh: 将法语、西班牙语、葡萄牙语或德语语音实时译为英语，训练时无需词级对齐。
 - id: seed-liveinterpret-2
   name: Seed LiveInterpret 2.0
-  title: 'Seed LiveInterpret 2.0: End-to-end Simultaneous Speech-to-speech Translation'
+  title: 'Seed LiveInterpret 2.0: End-to-end Simultaneous Speech-to-speech Translation with Your Voice'
   date: 2025-07
   venue: ''
   org: ByteDance Seed
@@ -784,28 +854,32 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2507.17527
+    web: https://seed.bytedance.com/en/seed_liveinterpret
+    blog: https://seed.bytedance.com/en/blog/seed-liveinterpret-2-0-released-an-end-to-end-simultaneous-interpretation-model-featuring-ultra-high-accuracy-close-to-human-interpreters-low-latency-of-3-seconds-and-real-time-voice-cloning
   sections:
   - simul-s2st
   - industry-bytedance
-  note_en: End-to-end simultaneous S2ST product/model from ByteDance Seed.
-  note_zh: 字节 Seed 端到端同声传译产品/模型。
+  note_en: ByteDance released Chinese–English simultaneous interpretation on Volcano Engine. It continues receiving speech while voicing the translation.
+  note_zh: 字节跳动在火山引擎推出中英双向同声传译服务，可在播报译文时继续接收语音。
 - id: streamspeech
   name: StreamSpeech
   title: 'StreamSpeech: Simultaneous Speech-to-Speech Translation with Multi-task Learning'
   date: 2024-06
-  venue: ''
-  org: ''
-  status: code_only
+  venue: ACL'24
+  org: ICTNLP
+  status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2406.03049
+    code: https://github.com/ictnlp/StreamSpeech
+    hf: https://huggingface.co/ICTNLP/StreamSpeech_Models
   sections:
   - simul-s2st
-  note_en: Multi-task simultaneous S2ST with streaming policy learning.
-  note_zh: 多任务同声传译，含流式策略学习。
+  note_en: Combines streaming recognition with speech-to-text and speech-to-speech translation. Offline and simultaneous checkpoints cover French, German and Spanish into English.
+  note_zh: 结合流式识别、语音到文本翻译和语音到语音翻译。离线与同传权重均覆盖法语、德语和西班牙语到英语。
 - id: simuls2s-llm
   name: SimulS2S-LLM
-  title: 'SimulS2S-LLM: Unlocking Simultaneous Inference of Speech LLMs for S2ST'
+  title: 'SimulS2S-LLM: Unlocking Simultaneous Inference of Speech LLMs for Speech-to-Speech Translation'
   date: 2025-04
   venue: ''
   org: ''
@@ -827,13 +901,16 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2312.05187
+    code: https://github.com/facebookresearch/seamless_communication/tree/main/src/seamless_communication/cli/streaming
+    docs: https://github.com/facebookresearch/seamless_communication/tree/main/docs/streaming
+    hf: https://huggingface.co/facebook/seamless-streaming
   sections:
   - simul-s2st
-  note_en: Multilingual expressive streaming speech translation foundation.
-  note_zh: 多语表达性流式语音翻译基础模型。
+  note_en: The public streaming checkpoints translate speech into text in 96 languages or speech in 36. The separate expressive mode requires a gated vocoder.
+  note_zh: 公开的流式同传权重支持 96 种语言的文本输出或 36 种语言的语音输出。另一个表达性同传模式需要申请声码器权重。
 - id: clasi
   name: CLASI
-  title: Towards Achieving Human Parity on End-to-end Simultaneous Speech Translation
+  title: 'Towards Achieving Human Parity on End-to-end Simultaneous Speech Translation via LLM Agent'
   date: 2024-07
   venue: ''
   org: ''
@@ -847,7 +924,7 @@ entries:
   note_zh: 端到端同声传译，目标逼近人类水平。
 - id: streamuni
   name: StreamUni
-  title: 'StreamUni: Achieving Streaming Speech Translation with a Unified Model'
+  title: 'StreamUni: Achieving Streaming Speech Translation with a Unified Large Speech-Language Model'
   date: 2025-07
   venue: ''
   org: ''
@@ -861,7 +938,7 @@ entries:
   note_zh: 统一模型覆盖多方向流式语音翻译。
 - id: infinisst
   name: InfiniSST
-  title: 'InfiniSST: Simultaneous Translation of Unbounded Speech'
+  title: 'InfiniSST: Simultaneous Translation of Unbounded Speech with Large Language Model'
   date: 2025-03
   venue: ''
   org: ''
@@ -875,7 +952,7 @@ entries:
   note_zh: 面向无界/长语音流的同声翻译。
 - id: fast-cap
   name: FAST-CAP
-  title: 'All In Good Time: Causality-Aware Framework for LLM-Based Simultaneous Translation'
+  title: 'All In Good Time: Causality-Aware Framework for LLM-Based Simultaneous Speech-to-Speech Translation'
   date: 2026-09
   venue: ''
   org: ''
@@ -889,7 +966,7 @@ entries:
   note_zh: 因果感知 LLM 框架，用于同声语音翻译。
 - id: multitalk
   name: MultiTalk
-  title: 'MultiTalk: Scaling Full-Duplex Speech Models to Long Multi-Party Dialogue'
+  title: 'MultiTalk: Scaling Full-Duplex Speech Models to Long, Multi-Party, Bilingual Conversation'
   date: 2026-09
   venue: ''
   org: ''
@@ -904,7 +981,7 @@ entries:
   note_zh: 将全双工语音模型扩展到长多方对话。
 - id: triadic-vap
   name: Triadic VAP
-  title: Triadic Multi-party Voice Activity Projection for Turn-taking
+  title: 'Triadic Multi-party Voice Activity Projection for Turn-taking in Spoken Dialogue Systems'
   date: 2025-07
   venue: ''
   org: ''
@@ -940,10 +1017,13 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2509.08753
+    code: https://github.com/kyutai-labs/delayed-streams-modeling
+    hf: https://huggingface.co/kyutai/stt-1b-en_fr
+    web: https://huggingface.co/kyutai/tts-1.6b-en_fr
   sections:
   - low-latency
-  note_en: Delayed streams modeling for low-latency streaming sequence transduction.
-  note_zh: 延迟流建模，服务低延迟流式序列转换。
+  note_en: Delays the output stream relative to the input. Kyutai releases separate streaming speech recognition and synthesis checkpoints, not a dialogue model.
+  note_zh: 让输出流相对输入流延迟。Kyutai 分别发布了流式语音识别和合成权重，并非对话模型。
 - id: qwen25-omni
   name: Qwen2.5-Omni
   title: Qwen2.5-Omni Technical Report
@@ -955,14 +1035,14 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2503.20215
     code: https://github.com/QwenLM/Qwen2.5-Omni
-    blog: https://qwenlm.github.io/
+    blog: https://qwenlm.github.io/blog/qwen2.5-omni/
     hf: https://huggingface.co/Qwen/Qwen2.5-Omni-7B
   sections:
   - streaming-omni-assistants
   - omni-generation
   - blogs
-  note_en: Omni model with Thinker–Talker streaming speech generation.
-  note_zh: Omni 模型，Thinker–Talker 流式语音生成。
+  note_en: The Talker streams speech tokens from the Thinker’s text and hidden states. These are two parts of one model, not separate dialogue agents.
+  note_zh: Talker 根据 Thinker 的文本和隐状态流式生成语音 token。两者是同一模型的组成部分，并非两个独立的对话智能体。
 - id: qwen3-omni
   name: Qwen3-Omni
   title: Qwen3-Omni Technical Report
@@ -974,14 +1054,15 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2509.17765
     code: https://github.com/QwenLM/Qwen3-Omni
-    hf: https://huggingface.co/Qwen
+    hf: https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct
+    docs: https://github.com/QwenLM/Qwen3-Omni/blob/main/cookbooks/audio_function_call.ipynb
   sections:
   - streaming-omni-assistants
   - omni-generation
   - blogs
   - industry-alibaba
-  note_en: Strong open omni model with streaming speech and multimodal interaction.
-  note_zh: 强开放 Omni 模型，支持流式语音与多模态交互。
+  note_en: The Instruct model streams text and speech. The audio function-calling example produces structured calls for an application to execute.
+  note_zh: Instruct 模型流式生成文本和语音。语音函数调用示例输出结构化调用请求，由应用执行。
 - id: qwen35-omni
   name: Qwen3.5-Omni
   title: Qwen3.5-Omni Technical Report
@@ -992,29 +1073,29 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2604.15804
-    docs: https://www.alibabacloud.com/help/en/model-studio/
+    docs: https://www.alibabacloud.com/help/en/model-studio/qwen3-5-omni-plus-realtime
   sections:
   - streaming-omni-assistants
   - omni-generation
   - blogs
-  note_en: Next Qwen omni generation with stronger realtime A/V interaction.
-  note_zh: 新一代 Qwen Omni，更强实时音视频交互。
+  note_en: Alibaba documents function calling, web search and semantic interruption for the hosted Plus Realtime API. These features do not establish a full-duplex model architecture.
+  note_zh: 阿里云文档列出 Plus Realtime 托管 API 的函数调用、联网搜索和语义打断能力；这些功能不足以证明模型采用全双工架构。
 - id: interactiveomni
   name: InteractiveOmni
-  title: 'InteractiveOmni: Multi-Turn Multimodal Speech Interaction Models'
-  date: 2025-06
+  title: 'InteractiveOmni: A Unified Omni-modal Model for Audio-Visual Multi-turn Dialogue'
+  date: 2025-10
   venue: ''
   org: SenseNova
   status: open_weights
   star: false
   links:
+    arxiv: https://arxiv.org/abs/2510.13747
     code: https://github.com/OpenSenseNova/InteractiveOmni
     hf: https://huggingface.co/sensenova/InteractiveOmni-8B
   sections:
-  - streaming-omni-assistants
   - omni-generation
-  note_en: Open omni models aimed at multi-turn multimodal speech interaction.
-  note_zh: 面向多轮多模态语音交互的开放 Omni 模型。
+  note_en: The released chat interface takes multimodal turns and returns text with optional speech. Multi-turn context does not imply concurrent listening and speaking.
+  note_zh: 公开的对话接口按轮接收多模态输入，返回文本并可选生成语音。多轮上下文不等于边听边说。
 - id: longcat-flash-omni
   name: LongCat-Flash-Omni
   title: LongCat-Flash-Omni Technical Report
@@ -1030,12 +1111,12 @@ entries:
   sections:
   - streaming-omni-assistants
   - omni-generation
-  note_en: Large MoE omni model with realtime speech generation capabilities.
-  note_zh: 大规模 MoE Omni，具备实时语音生成能力。
+  note_en: Interleaves audio and video features in chunks and streams the generated speech.
+  note_zh: 按块交错处理音视频特征，并流式生成语音。
 - id: ming-flash-omni
   name: Ming-flash-omni
   title: 'Ming-Flash-Omni: Large MoE Omni Generation Models'
-  date: 2025-08
+  date: 2025-10
   venue: ''
   org: inclusionAI / Ant
   status: open_weights
@@ -1046,13 +1127,13 @@ entries:
   sections:
   - streaming-omni-assistants
   - omni-generation
-  note_en: Sparse MoE omni models for multimodal generation and interaction.
-  note_zh: 稀疏 MoE Omni，面向多模态生成与交互。
+  note_en: The October 2025 preview preceded the linked February 2026 release. Version 2.0 uses a shared generation channel for speech, sounds and music.
+  note_zh: 2025 年 10 月发布预览版；所链接的 2.0 权重于 2026 年 2 月发布，使用同一通道生成语音、音效和音乐。
   license: 2.0 weights MIT
   modalities: A/V/I/T → T/I/A
 - id: stream-omni
   name: Stream-Omni
-  title: 'Stream-Omni: Simultaneous Multimodal Interactions with Large Language Models'
+  title: 'Stream-Omni: Simultaneous Multimodal Interactions with Large Language-Vision-Speech Model'
   date: 2025-06
   venue: ''
   org: ICTNLP
@@ -1066,8 +1147,8 @@ entries:
   - streaming-omni-assistants
   - low-latency
   - omni-generation
-  note_en: Text intermediate layer plus streaming speech interaction decoding.
-  note_zh: 文本中间层 + 流式语音交互解码。
+  note_en: Shows the input transcript and response text during speech interaction. These intermediate outputs are distinct from listening while speaking.
+  note_zh: 在语音交互中显示输入转写和回复文本。展示这些中间结果与边听边说是不同的能力。
 - id: steerableplex
   name: SteerablePlex
   title: 'SteerablePlex: Can We Steer Full-Duplex Models?'
@@ -1080,7 +1161,7 @@ entries:
     arxiv: https://arxiv.org/abs/2610.12201
   sections:
   - duplex-alignment
-  - dual-open
+  - agentic-harness
   - bench-method
   note_en: Actor-director harness with online instruction injection and GDPO; introduces SimIF-Bench for simulator instruction following.
   note_zh: Actor-Director Harness 支持在线指令注入与 GDPO；提出 SimIF-Bench 评测模拟器指令遵循。
@@ -1119,18 +1200,19 @@ entries:
   title: 'VoxTurn: Answering Several Turn-Taking Questions in One Pass with One Model'
   date: 2026-10
   venue: ''
-  org: ''
-  status: open_weights
+  org: University of Melbourne
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2610.21150
+    docs: https://huggingface.co/AustinXiao/voxturn/blob/main/voxturn.py
     hf: https://huggingface.co/AustinXiao/voxturn
     web: https://swagshaw.github.io/voxturn/
   sections:
   - turn-taking-methods
   - bb-vad
-  note_en: Open 0.8B speech LLM that answers multiple turn-taking questions in one forward pass; strong eot-bench multilingual results.
-  note_zh: 开放 0.8B 语音 LLM，一次前向回答多个轮次问题；在 eot-bench 多语言上表现突出。
+  note_en: Scores turn completion and interruption intent in one pass. The release includes inference code, LoRA weights, a projector and a scoring head; it downloads the open Qwen3-ASR backbone separately.
+  note_zh: 一次前向计算判断话轮是否结束及打断意图。公开内容包括推理代码、LoRA 权重、投影层和打分头，需另行下载开放的 Qwen3-ASR 主干。
 - id: jarvis-multiparty
   name: Jarvis (Multi-Party)
   title: 'Jarvis: A Proactive Speech Agent for Multi-Party Conversations'
@@ -1192,3 +1274,151 @@ entries:
   - bench-paraling
   note_en: Dynamic Para-Semantic Experts decompose semantic and paralinguistic pathways; introduces bilingual MEPA benchmark.
   note_zh: 动态副语义专家分解语义与副语言通路；提出双语 MEPA 基准。
+- id: window-likelihood
+  name: Window Likelihood
+  title: "Integrate the Reward, Don't Sample It: Window Likelihood for Interruptions and Backchannels in Full-Duplex Speech Models"
+  date: 2026-10
+  status: paper_only
+  links:
+    arxiv: https://arxiv.org/abs/2610.35581
+  sections:
+  - duplex-alignment
+  - turn-taking-methods
+  note_en: Computes the probability of stopping within a short window instead of sampling stop decisions. Evaluates missed interruptions and false stops on backchannels separately.
+  note_zh: 直接计算短时间窗内停止说话的概率，而非采样停止决策；分别评估漏掉真实打断和听到附和时误停。
+- id: omni-jev
+  name: Omni-JEV
+  title: 'Omni-JEV: Text and Dual-Stream Speech Decisions'
+  date: 2026-11
+  status: paper_only
+  links:
+    arxiv: https://arxiv.org/abs/2611.13777
+  sections:
+  - turn-taking-methods
+  - duplex-alignment
+  note_en: At a segment boundary, user and assistant audio plus playback context determine whether to listen, start, continue, stop or recover. Evaluated as a decision policy, not a speech generator.
+  note_zh: 在片段边界结合用户与助手双路语音及回复状态，判断听、开始、继续、停止或恢复。评测对象是决策策略，不是语音生成器。
+- id: bridge-duplex
+  name: BRIDGE
+  title: 'Known in Latent, Lost in Decoding: The Representation--Execution Gap in Full-Duplex Speech'
+  date: 2026-12
+  status: paper_only
+  links:
+    arxiv: https://arxiv.org/abs/2612.07578
+  sections:
+  - turn-taking-methods
+  note_en: Two gates read changes in frozen hidden states. One decides whether to yield during playback; the other suppresses bystanders or initiates a reply while listening.
+  note_zh: 两个门控读取冻结模型隐状态的变化：说话时判断是否让话，聆听时区分旁人干扰与应当接话的信号。
+- id: fish-atd
+  name: Fish Audio ATD
+  title: Fish Audio Automatic Turn Detection Technical Report
+  date: 2026-12
+  org: Fish Audio
+  status: open_weights
+  links:
+    arxiv: https://arxiv.org/abs/2612.21921
+    code: https://github.com/fishaudio/fish-realtime
+    hf: https://huggingface.co/fishaudio/realtime1-mini-atd
+  sections:
+  - turn-taking-methods
+  - bb-vad
+  note_en: Reads 320 ms of caller audio plus a playback flag. An early endpoint can trigger a draft that is discarded if the caller resumes; backchannels are distinct from interruptions.
+  note_zh: 每次读取 320 ms 用户音频和播放标记。早期句末信号可触发预生成，用户续说则丢弃草稿；另区分附和与打断。
+- id: inworld-sava
+  name: SAVA
+  title: 'Semantic Acoustic Voice Activity: Streaming Speech and End-of-Turn Detection'
+  date: 2026-11
+  org: Inworld
+  status: open_weights
+  links:
+    blog: https://inworld.ai/blog/introducing-sava
+    code: https://github.com/inworld-ai/sava
+    hf: https://huggingface.co/inworld/sava
+  sections:
+  - bb-vad
+  - turn-taking-methods
+  note_en: One streaming network estimates two separate probabilities, speech activity and turn completion, so a pause need not trigger a reply.
+  note_zh: 同一流式网络分别估计是否有语音、当前话轮是否结束两个概率，短暂停顿不必触发回复。
+- id: qwen-audio-jev-tiny
+  name: Qwen-Audio-3.1-Jev-Tiny
+  title: 'Qwen-Audio-Jev: A Unified Interface for Audio Decisions'
+  date: 2026-12
+  org: Alibaba / Qwen Audio
+  status: open_weights
+  links:
+    arxiv: https://arxiv.org/abs/2610.21614
+    blog: https://qwenaudio.github.io/blog/qwen-audio-jev/
+    code: https://github.com/QwenAudio/Qwen-Audio-Jev
+    hf: https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny
+  sections:
+  - bb-vad
+  note_en: 'October report, Dec 3 weight announcement. Tiny supports streaming voice activity detection and rolling signal-to-noise estimates; it does not generate dialogue or speech.'
+  note_zh: '10 月论文，12 月 3 日公布开放权重。Tiny 版支持流式语音活动检测与滚动信噪比估计，不生成对话或语音。'
+- id: audio-interaction
+  name: Audio-Interaction
+  title: Audio Interaction Model
+  date: 2026-06
+  status: open_weights
+  links:
+    arxiv: https://arxiv.org/abs/2606.05121
+    web: https://xzf-thu.github.io/Audio-Interaction/
+    code: https://github.com/xzf-thu/Audio-Interaction
+    hf: https://huggingface.co/zhifeixie/AudioInteraction
+    data: https://huggingface.co/datasets/zhifeixie/StreamAudio-2M
+  sections:
+  - turn-taking-methods
+  - bb-audio-understanding
+  note_en: The streaming backbone used in EIP chooses silence or a text response from successive audio chunks. Standalone output is text, not synthesized speech.
+  note_zh: EIP 所用的流式交互主干根据连续音频块选择静默或开始文本回复。单独使用时输出文本，不合成语音。
+- id: duplex-text-2
+  name: Duplex-Text-2
+  title: Streaming Text Dialogue with Inline Reasoning and Asynchronous Tools
+  date: 2026-12
+  org: Trelis
+  status: open_weights
+  links:
+    hf: https://huggingface.co/Trelis/Duplex-text-2
+  sections:
+  - think-while
+  - agentic-native
+  - multiparty
+  note_en: An 80 ms text clock interleaves speaker-tagged input, silent reasoning chunks and asynchronous tool results. Spoken deployment still requires streaming ASR and TTS.
+  note_zh: 在 80 ms 文本时间轴上交错处理带说话人标签的输入、静默推理块与异步工具结果。语音部署仍需流式 ASR 和 TTS。
+- id: speculative-listening
+  name: Speculative Listening
+  title: 'Decode Before You Hear: Speculative Listening for Chunk-Interleaved Full-Duplex Speech Language Models'
+  date: 2026-11
+  status: paper_only
+  links:
+    arxiv: https://arxiv.org/abs/2611.06982
+  sections:
+  - low-latency
+  - duplex-tdm
+  note_en: Drafts the next chunk under an assumed silent input during idle compute, then verifies against incoming audio. TickTock-Bench separates speech and tool-call decoding delays.
+  note_zh: 利用空闲算力假设下一块输入为静音，提前起草输出，待真实音频到达再验证。配套 TickTock-Bench 区分语音和工具调用的解码延迟。
+- id: reframe-duplex
+  name: ReFrame
+  title: 'ReFrame: Silence-Aware Compute Reclamation for Full-Duplex Speech Models'
+  date: 2026-11
+  status: paper_only
+  links:
+    arxiv: https://arxiv.org/abs/2611.01835
+  sections:
+  - low-latency
+  - dual-cascade
+  note_en: Speculates across mutual silence and stable listening frames. The runtime spends recovered GPU time on resumable retrieval and language-model workers and injects timely results.
+  note_zh: 在双方静默和稳定聆听时做帧级投机计算，将省下的 GPU 时间分给可暂停和恢复的检索与语言模型任务，及时注入结果。
+- id: long-session-duplex
+  name: Two-Resolution Context
+  title: Diagnosing and Mitigating Long-Session Degradation in Full-Duplex Speech Models
+  date: 2026-10
+  status: code_only
+  links:
+    arxiv: https://arxiv.org/abs/2610.34991
+    web: https://kimjunho333.github.io/dmlsd-fdsm/
+    code: https://github.com/KIMJUNHO333/dmlsd-fdsm-code
+  sections:
+  - agentic-memory
+  - bench-method
+  note_en: Retains recent speech in full and compresses older context. A closed-loop simulator tracks responsiveness, spoken content and voice consistency across long sessions.
+  note_zh: 完整保留近期语音并压缩较早的上下文，利用闭环模拟器追踪长会话中的响应性、口语内容和音色一致性。

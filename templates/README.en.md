@@ -1,35 +1,49 @@
 # Awesome Interactive Model
 
+<p align="center">
+  <img src="assets/banner.png" alt="Awesome Interactive Model" width="100%"/>
+</p>
+
+<div align="center">
+
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
-[![中文](https://img.shields.io/badge/README-%E4%B8%AD%E6%96%87-blue.svg)](README_zh.md)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-1B7DB2.svg)](CONTRIBUTING.md)
+[![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-49566B.svg)](LICENSE)
 
-<p align="center">
-  <img src="assets/banner.png" alt="Awesome Interactive Model" width="90%"/>
-</p>
+How do **voice and Omni models** take turns, coordinate thinking and speaking, and act on requests?<br>
+**{{AUTO_ENTRY_COUNT}} curated entries** · Sources last reviewed {{AUTO_AS_OF}}
 
-<p align="center">
-A curated map of <b>voice / Omni interactive models</b> organized by <b>how interaction is realized</b>—timing, think/speak scheduling, and effect scope—not by a cascade→E2E→dual-system “evolution ladder”.
-</p>
+**[简体中文](README_zh.md)** · [Contents](#contents) · [Survey](docs/survey.md) · [Full duplex](#full-duplex) · [Agents](#agentic) · [Benchmarks](#benchmarks) · [Datasets](#datasets)
 
-<p align="center">{{AUTO_STATS}}</p>
-
----
+</div>
 
 ## 📰 News & Updates
 
-- **2026-10-19** 🎉 **Our work, Jarvis**, gives coordination a brain of its own through a dedicated harness that keeps realtime dialogue and background reasoning in sync for full-duplex Audio/Omni agents. [Paper](https://arxiv.org/abs/2610.23804v1) · [Code](https://github.com/JensenYX/Jarvis) · [Demo](https://amphionteam.github.io/Jarvis-Demo/)
-- **2026-10-15/16** — OpenAI **GPT-Live-1.1** rolls out with new voices; API adds native **Decisions** delegation and **prompt-to-voice**.
+- **2026-12-23** — [MiniCPM-o 5.5](https://platform.modelbest.cn/console/docs/api/o5_5) adds native tool calls to duplex audio/video. The release covers API access and the [CPM-o Desktop](https://github.com/OpenBMB/CPM-o-Desktop) harness, not public 5.5 weights.
+- **2026-12-19–22** — [LiveAct](https://arxiv.org/abs/2612.32383) delegates speech tasks, [Movens-Live](https://arxiv.org/abs/2612.33213) coordinates speech and motion, and [MiniSkydive](https://arxiv.org/abs/2612.35593) supports mid-action corrections. See [voice-driven computer use](#agentic-computer-use).
+- **2026-12-18** — [GPT-Live-1.2](https://developers.openai.com/api/docs/models/gpt-live-1.2) accepts live video. [StepAudio 3 Realtime](https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release) goes GA; its preview ID is scheduled to retire Dec 31.
+- **2026-12-16/17** — Google releases [Gemini Live 1 and Live Duplex 1](https://ai.google.dev/gemini-api/docs/live-api) with different turn policies. [Inkling Interaction](https://thinkingmachines.ai/news/inkling-interaction/) forks parallel tool and agent calls from the live stream.
+- **2026-12-14** — [OpenAI Skydive](https://openai.com/index/meet-skydive/) launches on macOS, followed by Windows on Dec 18. This real-time computer-use agent (CUA) can start acting while you speak, follow corrections mid-task and give feedback through on-screen text and annotations.
+- **2026-12-08/09** — [AmphionLive](https://arxiv.org/abs/2612.13684) releases a duplex front-end, [EmiliaDuplex](https://huggingface.co/datasets/AmphionLive/EmiliaDuplex) and a harness. [Sophon-Realtime v2](https://arxiv.org/abs/2612.12517) studies when to commit to an answer; [X-Live](https://arxiv.org/abs/2612.14829) separates speaking from task control.
+- **2026-11** — [Qwen-Audio-3.1-Live](https://qwenaudio.github.io/blog/qwen-audio-3-1-live/) adds asynchronous delegation. [GPT-Live-1.1](https://developers.openai.com/api/docs/changelog) reaches the API; Hume [retires hosted EVI and Octave](https://dev.hume.ai/home/support/retired-voice-apis).
+- **2026-10-19** 🎉 **Our work, Jarvis**, gives coordination a brain of its own through a dedicated harness that keeps realtime dialogue and background reasoning in sync for full-duplex Audio/Omni agents. [Paper](https://arxiv.org/abs/2610.23804) · [Code](https://github.com/AmphionTeam/Jarvis) · [Demo](https://amphionteam.github.io/Jarvis-Demo/)
+
+<details>
+<summary>Earlier updates</summary>
+
+- **2026-10-15/16** — **GPT-Live-1.1** begins its product rollout. The GPT-Live-1 API adds **Decisions** delegation and **prompt-to-voice**.
 - **2026-10-14** — xAI **Grok Voice 3.0** (`grok-voice-latest` now routes here; 2.0 deprecated).
 - **2026-10** — Research wave: RUBATO, D2, DiffuPlex / Diffuplex, SteerablePlex, DuplexAgent-RSI, DuplexAct, VoxTurn, Tyger, ELLSA 2, PERSIST, and more.
-- **2026-10-06** — Sesame agentic voice assistants with updated CSM; Hume announces EVI/TTS API sunset (access ends 2026-11-13).
+- **2026-10-06** — Sesame agentic voice assistants with updated CSM.
 - **2026-10-05** — Amazon **Nova 2.5 Sonic** GA (speech-to-speech realtime).
-- **2026-09-10** — OpenAI **GPT-Live** API GA; **gpt-realtime** / **gpt-realtime-mini** announced for deprecation.
-- **2026-09** — SeedRealtime, Grok Voice Think Fast, Hibiki-Zero, MiniCPM-o 4.5, PersonaPlex, and many duplex / dual-system papers.
+- **2026-09-10** — OpenAI **GPT-Live-1** API GA.
+- **2026-09** — Realtime-Venus, Gander and Qwen-Audio-Agent explore background task execution during speech.
+
+</details>
 
 ---
 
+<a id="contents"></a>
 ## 📑 Contents
 
 {{AUTO_TOC}}
@@ -44,7 +58,7 @@ This repository is a bilingual, continuously updated **atlas of Interactive Mode
 
 | Axis | Question |
 |------|----------|
-| **Content** | *What* to say / act |
+| **Content** | *What* to say or do |
 | **Timing** | *When* to speak, listen, backchannel, or interrupt |
 | **Task state** | *How* the underlying task progresses (tools, memory, embodiment) |
 
@@ -53,7 +67,7 @@ We distinguish this list from related awesome repos by:
 1. Explicit coverage of **brain–cerebellum dual systems** and **agentic harness** runtimes.
 2. An **openness status** on every entry (🔓 / 🧩 / 🔒 / 📄).
 3. **Benchmarks grouped by interaction layer** (timing, state, agents, proactivity, …).
-4. An **Industry Landscape** with dates and verified deprecations (as of 2026-10-19).
+4. An **Industry Landscape** with dates and verified deprecations (as of {{AUTO_AS_OF}}).
 
 Related lists and references: [Awesome-Full-Duplex-SDM](https://github.com/Ruiqi-Yan/Awesome-Full-Duplex-SDM), [WavChat](https://github.com/jishengpeng/WavChat), [Speech-Trident](https://github.com/ga642381/speech-trident), [Awesome-Audio-LLM](https://github.com/AudioLLMs/Awesome-Audio-LLM), [Awesome-Streaming-Video-Understanding](https://github.com/sotayang/Awesome-Streaming-Video-Understanding).
 
@@ -69,10 +83,12 @@ Related lists and references: [Awesome-Full-Duplex-SDM](https://github.com/Ruiqi
 | **Realtime** | Low perceived latency; product term—check whether duplex is native. |
 | **Barge-in** | User can interrupt the system mid-utterance; system should stop or adapt. |
 | **Native full-duplex** | One model (or tightly coupled multi-stream net) jointly models listen+speak timelines. |
-| **System full-duplex** | Engineered pipeline (VAD / turn detector / ASR–LLM–TTS) that *behaves* duplex. |
+| **System full-duplex** | A controller processes new input during playback and can decide to keep speaking, yield or adapt. A cascade alone is not enough. |
+| **Documented full duplex** | A source confirms simultaneous listening and speaking but does not disclose how synchronization works. |
 | **Omni** | Multimodal (typically audio+vision±text) with shared interaction timeline. |
-| **Proactive** | Model decides *whether/when* to speak without an explicit user query. |
+| **Proactive** | The model decides whether and when to intervene without a new prompt. A standing instruction may already exist. |
 | **Harness** | Runtime around the front-end model: tools, context, permissions, task state, result injection. |
+| **Voice-driven computer use** | Speech can steer actions on screen. Feedback may be text or annotations; spoken output is not implied. |
 | **Thinker–Talker** | Intra-model split: semantic backbone vs speech decoder. **≠** dual-system. |
 | **Brain–Cerebellum / Dual-system** | Concurrent fast front-end + slow back-end with result feedback into the live turn. |
 
@@ -88,9 +104,9 @@ Related lists and references: [Awesome-Full-Duplex-SDM](https://github.com/Ruiqi
               ▲ result inject / control
               └── [Brain / slow Reasoner / Agent / Tools]
 
-(C) Engineered cascade (system duplex)
+(C) Engineered cascade with concurrent turn control
   Mic ──► VAD/Turn ──► ASR ──► LLM ──► TTS ──► Speaker
-           (external controller decides floor)
+           (controller keeps listening during playback)
 ```
 
 ### Design axes (how we classify)
@@ -113,6 +129,7 @@ flowchart TB
   s2 --> s2a["Engineered sync"]
   s2 --> s2b["Learned: multi-stream"]
   s2 --> s2c["Learned: TDM / chunk / state tokens"]
+  s2 --> s2d["Documented behaviour, sync undisclosed"]
 ```
 
 ---
@@ -121,26 +138,36 @@ flowchart TB
 
 | Interaction layer | What is measured | Example benchmarks | Input setting |
 |-------------------|------------------|--------------------|---------------|
-| Timing & floor | Barge-in, backchannel, turn latency | Full-Duplex-Bench, Talking Turns, FD-Bench | Real / TTS / streaming |
-| State update | Mid-turn correction, recovery | EchoChain, IHBench | Duplex dialogue |
-| Multi-party | Addressee, overlap | Duplex-MPE, MP-Bench | Multi-speaker |
-| Spoken content | Instruction following, knowledge | VoiceBench, URO-Bench | Often S2T / half-duplex |
+| Timing & floor | Barge-in, backchannel, turn latency | Full-Duplex-Bench, TurnBench v2 | Streaming trials / recorded speaker tracks |
+| State update | Mid-turn corrections, memory, unfinished reports | EchoChain, DuplexLedger, Joi-Bench-Task | Duplex dialogue / simulated interventions |
+| Multi-party | Addressee, overlap, authority | Duplex-MPE, μ-Bench | Multiple speakers / reactive simulated users |
+| Spoken content | Instruction following, knowledge | VoiceBench | Spoken prompts; content scoring |
+| Spoken dialogue | Understanding, reasoning and oral conversation | URO-Bench | Speech-to-speech, including multi-turn trials |
 | Paralinguistics | Emotion, persona, empathy | SD-Eval, VoxDialogue | Speech |
-| Voice agents | Tools, tasks, RAG | τ-Voice, VoiceAgentBench | Agent loops |
-| Proactivity | When-to-speak without query | ProVoice-Bench, ProactiveVideoQA | Streaming A/V |
-| Omni / video | Continuous video + speech | OmniBench, StreamingBench, OVO-Bench | Video streams |
+| Voice agents | Tool arguments, task completion, selective cancellation | τ-Voice, AsyncVoiceBench | Simulated caller / recorded turns with delayed tools |
+| Computer use | Stop or redirect actions; check the resulting app state | DuplexCUA-Bench | Recorded and synthesized speech over live applications |
+| Voice proactivity | Is an intervention warranted? | ProVoice-Bench | Audio and digital context |
+| Visual proactivity | Intervene on time or stay silent | Omni-Life, LiveProBench | Streaming video, including no-response trials |
+| Omni / video | React to events while listening or speaking | AV-DuplexBench, DuplexWorld-Omni | Fixed replay / responsive simulated worlds |
 
-Always report the **input setting**: real human audio · TTS · half-duplex speech-to-text · true full-duplex streaming.
+Report **audio provenance**, **output modality** and **interaction protocol** separately. A closed-loop simulation can be full duplex without using human speech.
 
 ### Dual-system quick contrast
 
-| System | Front-end (cerebellum) | Back-end (brain) | What flows back | Runtime openness |
+| System | Front-end (cerebellum) | Back-end (brain) | What flows back | Public availability |
 |--------|------------------------|------------------|-----------------|------------------|
-| GPT-Live + Responses | Live speech front-end | Responses / tools / supervisor | Text / tool results into live turn | 🔒 API contracts |
-| Gemini Live Extended Thinking | Live A/V session | Extended thinking / tools | Summaries into session | 🔒 |
-| Realtime-Venus / Gander | Open duplex talker | Async reasoner / agent | Inject / cancel / task ledger | 🔓 / 🧩 |
-| MoshiRAG / KAME / SALMONN-duo | Duplex speech LM | RAG / dual loop | Retrieved or reasoned context | 📄–🔓 varies |
+| GPT-Live-1.2 | Voice + optional WebRTC video | Responses or client agent | Backend updates and results | 🔒 API |
+| Gemini Live Duplex 1 | Continuous voice + 1 FPS video | Bundled reasoning model | Tool results during dialogue | 🔒 API |
+| Inkling Interaction | 200 ms micro-turns | Direct tools or multiple backend sessions | Parallel branches merge into the live stream | 🔒 Preview |
+| Qwen-Audio-3.1-Live | Interleaved audio / assistant state | Responses or client agent | Server-managed delivery or client updates keyed by `delegation_id` | 🔒 API |
+| AmphionLive / Sage-Interaction | Duplex speech / audiovisual front-end | Pluggable agent / task model | Progress or results re-enter the conversation | 🔓 Front-ends; backend separate |
+| Jarvis | Pluggable Audio / Omni front-end | Worker plus coordination policy | Task version and playback checks before delivery | 🧩 Harness |
+| Realtime-Venus / Gander | Duplex speech or audiovisual model | Asynchronous agent | Task events and results | 🔓 Front-ends; 🧩 runtimes |
+| MoshiRAG / KAME | Moshi-based speech LM | Retriever / oracle | Reference text for the ongoing reply | 🔓 Front-ends |
+| SALMONN-duo | Duplex speech LM | Asynchronous reasoner | Reasoning and tool results | 📄 Research report |
 | Thinker–Talker (contrast) | N/A — *intra-model* semantic vs acoustic split | — | Not dual-system | — |
+
+**Delegation is directional.** [GPT-Live-1.2](https://developers.openai.com/api/docs/guides/live-delegation) can send up to the last 15 seconds of the latest caller turn **to** an audio-capable Responses model. Set `include_input_audio` at session creation (off by default). For [Qwen Live](https://help.aliyun.com/zh/model-studio/qwen-audio-live), distinguish the service ID `qwen-audio-3.1-live` from the duplex front-end `qwen-audio-4.0-realtime-preview`.
 
 ### Harness capability sketch
 
@@ -149,23 +176,25 @@ Always report the **input setting**: real human audio · TTS · half-duplex spee
 | Tools while speaking | Model emits tool tokens / side channel | Runtime pauses / multiplexes | Framework adapters |
 | Task state & permissions | Often implicit | Explicit ledger / ACL | App-defined |
 | Result injection | Model-conditioned | Message types into front-end | Callbacks / events |
-| Open inspectability | Weights + paper | Code runtime | SDK docs |
+| Evidence to check | Model card or API contract | Runtime source or event protocol | SDK documentation |
 
 ---
 
 ## 🏷️ Legend
 
+{{AUTO_STATS}}
+
 | Icon | Status |
 |------|--------|
-| 🔓 | Open weights |
-| 🧩 | Code / runtime only (or limited weights) |
+| 🔓 | Ungated weights for the named model or component, including standalone adapters. Check base-model and license requirements. |
+| 🧩 | Code, runtime, data or other released resources; also used for gated or incomplete checkpoints |
 | 🔒 | Closed API / product |
-| 📄 | Paper only / weights not yet released |
+| 📄 | Paper or demo only; no verified public release |
 | ⭐️ | Especially influential or representative |
 
 Badges: ![arXiv](https://img.shields.io/badge/arXiv-b31b1b.svg) ![Website](https://img.shields.io/badge/Website-blue.svg) ![Code](https://img.shields.io/badge/Code-green.svg) ![HF](https://img.shields.io/badge/HF-yellow.svg) ![Blog](https://img.shields.io/badge/Blog-orange.svg) ![Docs](https://img.shields.io/badge/Docs-lightgrey.svg)
 
-Entries are sorted **newest first** within each section. The same entry may appear in multiple sections.
+Entries are sorted **newest first** within each section. Dates refer to the paper or release described, not necessarily the current API or checkpoint. Counts include papers, datasets and software, with each ID counted once across sections.
 
 ---
 
@@ -183,7 +212,7 @@ If you find this list useful, please cite:
   author       = {Shengbo Cai},
   year         = {2026},
   howpublished = {\url{https://github.com/Syclus123/Awesome-Interactive-Model}},
-  note         = {Accessed: 2026-10-19}
+  note         = {Accessed: {{AUTO_AS_OF}}}
 }
 ```
 

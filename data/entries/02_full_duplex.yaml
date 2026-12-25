@@ -11,8 +11,8 @@ entries:
     arxiv: https://arxiv.org/abs/2410.00037
     code: https://github.com/kyutai-labs/moshi
     hf: https://huggingface.co/kyutai/moshiko-pytorch-bf16
-    web: https://moshi.chat/
-    blog: https://kyutai.org/2024/09/17/moshi.html
+    web: https://moshi-chat.kyutai.org/
+    blog: https://kyutai.org/blog/2024-09-18-moshi-release/
   sections:
   - duplex-multistream
   - blogs
@@ -23,14 +23,15 @@ entries:
   modalities: User A/T → assistant A/T
 - id: personaplex
   name: PersonaPlex
-  title: 'PersonaPlex: Controllable Persona and Style for Full-Duplex Speech Dialogue'
+  title: 'PersonaPlex: Voice and Role Control for Full Duplex Conversational Speech Models'
   date: 2026-02
   venue: ''
   org: NVIDIA
-  status: open_weights
+  status: code_only
   star: true
   links:
     arxiv: https://arxiv.org/abs/2602.06053
+    web: https://research.nvidia.com/labs/adlr/personaplex/
     code: https://github.com/NVIDIA/personaplex
     hf: https://huggingface.co/nvidia/personaplex-7b-v1
   sections:
@@ -38,11 +39,11 @@ entries:
   - expressive
   - blogs
   - industry-others
-  note_en: Moshi-style dual-channel model with controllable persona and conversational style.
-  note_zh: Moshi 式双通道模型，可控人设与对话风格。
+  note_en: Moshi-style dual-channel dialogue with text role prompts and audio voice prompts. Code is public; Hugging Face requires sign-in and acceptance of the NVIDIA Open Model License for weights.
+  note_zh: Moshi 式双通道对话，文本提示控制角色，音频提示指定音色。代码公开，获取 Hugging Face 权重需登录并接受 NVIDIA Open Model License。
 - id: voicechat-11b
-  name: VoiceChat
-  title: 'NemotronLabs VoiceChat: An Open Full-Duplex Spoken Dialogue Model'
+  name: NemotronLabs VoiceChat 11B
+  title: 'NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities'
   date: 2026-09
   venue: ''
   org: NVIDIA
@@ -51,18 +52,18 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2609.21967
     hf: https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B
-    docs: https://build.nvidia.com/nvidia/nemotron-voicechat/modelcard
+    code: https://github.com/NVIDIA-NeMo/Speech/tree/nemotron-labs-voicechat
   sections:
   - duplex-multistream
   - agentic-native
   - industry-others
-  note_en: 11B dual-channel duplex SLM with a separate tool-calling output channel.
-  note_zh: 11B 双通道双工语音模型，另设工具调用输出通道。
+  note_en: A streaming encoder feeds parallel assistant-text and function-call heads. An auxiliary RNN-T transcribes the user, and streaming TTS renders the reply.
+  note_zh: 流式编码器连接并行的助手文本头与函数调用头；辅助 RNN-T 转写用户语音，流式 TTS 合成回复。
   license: Weights OpenMDW-1.1
   modalities: A/T → A/T + tool channel
 - id: lychee-fd
   name: Lychee-FD
-  title: 'Lychee-FD: Full-Duplex Spoken Dialogue with Dual-Stream Modeling'
+  title: 'Hierarchical Acoustic-Semantic Modeling: Modality Separation and Semantic Coherence for Full-Duplex SLMs'
   date: 2026-07
   venue: ACL'26
   org: HITsz-TMG
@@ -74,11 +75,11 @@ entries:
     hf: https://huggingface.co/HIT-TMG/Lychee-FD
   sections:
   - duplex-multistream
-  note_en: Open dual-stream full-duplex spoken dialogue model from HITsz-TMG.
-  note_zh: HITsz-TMG 开放双流全双工口语对话模型。
+  note_en: Separates acoustic and semantic parameters in deeper layers to reduce interference between speech modeling and language reasoning.
+  note_zh: 在深层网络中分离声学与语义参数，减少语音建模与语言推理之间的干扰。
 - id: bayling-duplex
   name: BayLing-Duplex
-  title: 'BayLing-Duplex: Native Full-Duplex Spoken Dialogue without External Controllers'
+  title: 'BayLing-Duplex: Native Full-Duplex Speech Dialogue with a Single Autoregressive LLM'
   date: 2026-06
   venue: ''
   org: BayLing
@@ -89,12 +90,12 @@ entries:
     code: https://github.com/BayLing-Models/BayLing-Duplex
     hf: https://huggingface.co/BayLing-Models/BayLing-Duplex
   sections:
-  - duplex-multistream
-  note_en: Native full-duplex SLM without independent VAD or turn controller.
-  note_zh: 原生全双工语音模型，无独立 VAD/轮次控制器。
+  - duplex-tdm
+  note_en: Interleaves blocks of user speech, reply text and assistant speech in one autoregressive sequence. Four dialogue-state tokens replace a separate turn controller.
+  note_zh: 在同一自回归序列中按块交错用户语音、回复文本与助手语音，以四种对话状态 token 代替独立轮次控制器。
 - id: voila
   name: Voila
-  title: 'Voila: Voice-Language Foundation Models for Real-Time Autonomous Interaction'
+  title: 'Voila: Voice-Language Foundation Models for Real-Time Autonomous Interaction and Voice Role-Play'
   date: 2025-05
   venue: ''
   org: Maitrix
@@ -103,13 +104,14 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2505.02707
     code: https://github.com/maitrix-org/Voila
+    hf: https://huggingface.co/maitrix-org/Voila-autonomous-preview
   sections:
   - duplex-multistream
-  note_en: Hierarchical multi-scale Transformer for autonomous listen/speak at ~195ms.
-  note_zh: 分层多尺度 Transformer，自主听说延迟约 195ms。
+  note_en: The Autonomous preview fuses parallel stream embeddings for simultaneous listening and speaking. Do not infer the same behaviour for Base or Chat.
+  note_zh: Autonomous 预览版融合并行流的嵌入表示，实现同时听说。不能据此推断 Base 或 Chat 也有同样的交互能力。
 - id: f-actor
   name: F-Actor
-  title: 'F-Actor: Controllable Conversational Behaviour in Full-Duplex Spoken Dialogue'
+  title: 'F-Actor: Controllable Conversational Behaviour in Full-Duplex Models'
   date: 2026-01
   venue: ACL Findings'26
   org: ''
@@ -117,10 +119,15 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2601.11329
+    code: https://github.com/MaikeZuefle/f-actor
+    hf: https://huggingface.co/maikezu/f-actor
+    docs: https://arxiv.org/abs/2609.29418
+    web: https://huggingface.co/JSALT2026-Conv-AI-Simulator/f-actor-mimi-behavior-sd
   sections:
   - duplex-multistream
-  note_en: Instruction-following duplex model controlling voice and conversational behaviours.
-  note_zh: 指令可控全双工模型，调节语音与对话行为。
+  - expressive
+  note_en: Instructions control who starts and how often to backchannel or interrupt. The original NanoCodec model is offline; the follow-up replaces it with causal Mimi for streaming.
+  note_zh: 指令控制谁先开口、附和与打断的频率。原版使用 NanoCodec，只支持离线推理；后续工作换用因果 Mimi 才支持流式推理。
 - id: hertz-dev
   name: Hertz-dev
   title: 'Hertz-dev: An Open Full-Duplex Audio Foundation Model'
@@ -130,16 +137,16 @@ entries:
   status: open_weights
   star: false
   links:
-    web: https://github.com/Standard-Intelligence/hertz-dev
+    blog: https://si.inc/posts/hertz-dev/
     code: https://github.com/Standard-Intelligence/hertz-dev
-    hf: https://huggingface.co/Standard-Intelligence/hertz-dev
+    hf: https://huggingface.co/si-pbc/hertz-dev
   sections:
   - duplex-multistream
-  note_en: Open duplex audio foundation model for continuous bidirectional speech.
-  note_zh: 开放双工音频基础模型，支持连续双向语音。
+  note_en: Audio-only autoregressive base model for bidirectional speech, not an instruction-tuned voice assistant.
+  note_zh: 用于双向语音的纯音频自回归基座，并非经过指令微调的语音助手。
 - id: ntpp
   name: NTPP
-  title: 'Next Token Pair Prediction: Dual-Channel Spoken Dialogue Generation'
+  title: 'NTPP: Generative Speech Language Modeling for Dual-Channel Spoken Dialogue via Next-Token-Pair Prediction'
   date: 2025-06
   venue: ICML'25
   org: NTPP / Qichao Wang et al.
@@ -155,14 +162,16 @@ entries:
   note_zh: 下一对 token 目标联合预测双通道语音 token。
 - id: j-moshi
   name: J-Moshi
-  title: 'J-Moshi: Japanese Adaptation of Moshi for Full-Duplex Dialogue'
-  date: 2025-03
+  title: Towards a Japanese Full-duplex Spoken Dialogue System
+  date: 2025-06
   venue: ''
   org: Nagoya / nu-dialogue
   status: open_weights
   star: false
   links:
-    code: https://github.com/nu-dialogue/j-moshi
+    arxiv: https://arxiv.org/abs/2506.02979
+    code: https://github.com/nu-dialogue/moshi-finetune
+    web: https://nu-dialogue.github.io/j-moshi/
     hf: https://huggingface.co/nu-dialogue/j-moshi
   sections:
   - duplex-multistream
@@ -170,24 +179,26 @@ entries:
   note_zh: 日语 Moshi 系双流全双工口语对话模型。
 - id: llm-jp-moshi
   name: LLM-jp-Moshi
-  title: 'LLM-jp-Moshi: Japanese Full-Duplex Spoken Dialogue via Moshi Adaptation'
-  date: 2025-06
-  venue: ''
+  title: Effects of Dialogue Corpora Properties on Fine-Tuning a Moshi-Based Spoken Dialogue Model
+  date: 2026-02
+  venue: IWSDS'26
   org: LLM-jp
   status: open_weights
   star: false
   links:
-    code: https://github.com/llm-jp
+    web: https://llm-jp.github.io/llm-jp-moshi/
+    docs: https://aclanthology.org/2026.iwsds-1.10/
+    blog: https://www.nii.ac.jp/news/release/2026/0225.html
     hf: https://huggingface.co/llm-jp/llm-jp-moshi-v1
   sections:
   - duplex-multistream
-  note_en: LLM-jp community Moshi adaptation for Japanese duplex dialogue.
-  note_zh: LLM-jp 社区基于 Moshi 的日语双工对话适配。
+  note_en: Japanese Moshi adaptation released by LLM-jp in February 2026. The study compares how different training corpora affect pauses, gaps and overlaps.
+  note_zh: LLM-jp 于 2026 年 2 月发布的日语 Moshi 适配版，配套研究比较不同训练语料对停顿、话轮间隔和重叠发言的影响。
 - id: salm-duplex
   name: SALM-Duplex
-  title: 'SALM-Duplex: Direct Full-Duplex Modeling with Asymmetric Channels'
+  title: 'SALM-Duplex: Efficient and Direct Duplex Modeling for Speech-to-Speech Language Model'
   date: 2025-05
-  venue: ''
+  venue: Interspeech'25
   org: NVIDIA
   status: code_only
   star: false
@@ -202,7 +213,7 @@ entries:
   note_zh: 非对称用户/助手通道的直接双工语音语言模型。
 - id: duplexmamba
   name: DuplexMamba
-  title: 'DuplexMamba: State-Space Modeling for Full-Duplex Spoken Dialogue'
+  title: 'DuplexMamba: Enhancing Real-time Speech Conversations with Duplex and Streaming Capabilities'
   date: 2025-02
   venue: ''
   org: DuplexMamba Team
@@ -219,7 +230,7 @@ entries:
   note_zh: 状态空间双工口语对话，高效双流处理。
 - id: steerduplex
   name: SteerDuplex
-  title: 'SteerDuplex: Controllable Moshi-style Full-Duplex Spoken Dialogue'
+  title: 'SteerDuplex: Steerable Duplex Speech Dialogue Models'
   date: 2026-09
   venue: ''
   org: SteerDuplex Team
@@ -227,10 +238,10 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2609.12623
-    code: https://github.com/Utkarsh4430/SteerDuplex
+    web: https://github.com/Utkarsh4430/SteerDuplex
   sections:
   - duplex-multistream
-  - duplex-tdm
+  - expressive
   note_en: Controllable Moshi-family duplex model with steered conversational behaviours.
   note_zh: 可控 Moshi 系双工模型，可引导对话行为。
 - id: av-dialog
@@ -256,11 +267,12 @@ entries:
   status: paper_only
   star: false
   links:
-    docs: https://openreview.net/pdf?id=Ttndg2Jl5F
+    web: https://neurips.cc/virtual/2024/workshop/84706
+    docs: https://openreview.net/forum?id=Ttndg2Jl5F
   sections:
   - duplex-multistream
-  note_en: Early dual-channel spoken dialogue LM trained with next-token-pair prediction; its later formal version is NTPP (listed separately).
-  note_zh: 早期双通道口语对话语言模型，采用 next-token-pair 预测训练；其后续正式版本 NTPP 另列一条。
+  note_en: Pretrains on single-channel audio, then predicts pairs of aligned tokens from two speaker channels during dialogue fine-tuning.
+  note_zh: 先在单通道音频上预训练，再在对话微调时对两个说话人通道的时间对齐 token 做成对预测。
   license: Full release status unconfirmed
   modalities: A → A/T
 - id: intrinsicvoice
@@ -273,12 +285,11 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2410.08035
-    web: https://instrinsicvoice.github.io/
   sections:
-  - duplex-multistream
-  - duplex-tdm
-  note_en: Injects real-time voice interaction ability into LLM decoding timelines.
-  note_zh: 将实时语音交互能力注入 LLM 解码时间轴。
+  - e2e-speech-dialogue
+  - low-latency
+  note_en: GroupFormer predicts grouped speech units to reduce decoding time. Latency is measured after the user utterance ends, not during overlapping speech.
+  note_zh: GroupFormer 分组预测语音单元以缩短解码时间。延迟从用户说完后起算，并非同时听说的评测。
 - id: seeduplex
   name: Seeduplex
   title: 'Doubao Seeduplex: Native Full-Duplex Speech Interaction Model'
@@ -288,10 +299,9 @@ entries:
   status: closed
   star: true
   links:
-    web: https://www.volcengine.com/
     blog: https://research.doubao.com/en/seeduplex
   sections:
-  - duplex-multistream
+  - duplex-documented
   - industry-bytedance
   - blogs
   note_en: ByteDance native full-duplex speech model for continuous bidirectional talk.
@@ -300,7 +310,7 @@ entries:
   modalities: A → A/T
 - id: rts2s-dg
   name: RTS2S-DG
-  title: Real-Time Textless Dialogue Generation with Dual-Stream Speech Models
+  title: 'Real-Time Textless Dialogue Generation'
   date: 2025-01
   venue: ''
   org: ''
@@ -317,7 +327,7 @@ entries:
   modalities: A → A
 - id: joyai-talker
   name: JoyAI-Talker
-  title: 'JoyAI-Talker: Full-Duplex Speech Interactive Large Model for Empathetic Agents'
+  title: 'JoyAI-Talker: Full-Duplex Speech Interactive Large Model Built for Empathetic Voice Agents'
   date: 2026-08
   venue: ''
   org: JD JoyAI
@@ -326,13 +336,12 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2608.01119
     web: https://research.joyai.com/joyai-talker
-    code: https://github.com/jd-opensource/JoyAI-VL-Interaction
   sections:
-  - duplex-multistream
   - industry-others
   - duplex-tdm
-  note_en: Modular Thinker–Talker full-duplex speech model for empathetic agents.
-  note_zh: 模块化 Thinker–Talker 全双工语音模型，面向共情智能体。
+  - expressive
+  note_en: Joy-Duplex uses interaction-state tokens for turn control. The Thinker and Talker handle semantics and expressive speech; this is not the JoyAI-VL-Interaction checkpoint.
+  note_zh: Joy-Duplex 用交互状态 token 控制轮次，Thinker 和 Talker 分别处理语义与表达性语音。该模型与 JoyAI-VL-Interaction 权重不同。
 - id: minicpm-o-45
   name: MiniCPM-o 4.5
   title: 'MiniCPM-o 4.5: Towards Real-Time Full-Duplex Omni-Modal Interaction'
@@ -386,7 +395,7 @@ entries:
   note_zh: 将语音对话展平为单序列，实现双工 GPT 建模。
 - id: salmonn-omni
   name: SALMONN-omni
-  title: 'SALMONN-omni: A Standalone Speech LLM without Codec for Full-Duplex Dialogue'
+  title: 'SALMONN-omni: A Standalone Speech LLM without Codec Injection for Full-duplex Conversation'
   date: 2025-05
   venue: NeurIPS'25
   org: ByteDance / Tsinghua / Cambridge
@@ -394,11 +403,10 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2505.17060
-    code: https://github.com/bytedance/SALMONN
   sections:
   - duplex-tdm
-  note_en: Codec-free speech LLM research for native full-duplex dialogue.
-  note_zh: 无 codec 语音 LLM，面向原生全双工对话研究。
+  note_en: Uses a streaming speech encoder without adding audio codec tokens to the language model's vocabulary.
+  note_zh: 使用流式语音编码器，无需将音频 codec token 加入语言模型词表。
 - id: syncllm
   name: SyncLLM
   title: 'Beyond Turn-Based Interfaces: Synchronous LLMs as Full-Duplex Dialogue Agents'
@@ -416,19 +424,19 @@ entries:
   note_zh: 同步时间轴 token 联合协调听说。
 - id: lslm
   name: LSLM
-  title: 'LSLM: Listening-while-Speaking Language Model'
+  title: Language Model Can Listen While Speaking
   date: 2024-08
-  venue: ''
-  org: LSLM Team
+  venue: AAAI'25
+  org: SJTU X-LANCE / ByteDance
   status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2408.02622
-    web: https://ziyang.tech/LSLM/
+    web: https://doi.org/10.1609/aaai.v39i23.34665
   sections:
-  - duplex-tdm
-  note_en: Interleaves listen/speak states so the model hears while generating speech.
-  note_zh: 交错听/说状态，生成语音时仍可聆听。
+  - duplex-multistream
+  note_en: A streaming listening encoder and an autoregressive speech channel feed the decoder simultaneously. An IRQ token can terminate speech early on interruption.
+  note_zh: 流式聆听编码器与自回归发声通道同时向解码器提供输入，检测到打断时可用 IRQ token 提前停止发声。
   license: No verified license for complete downloadable weights
   modalities: A → A
 - id: minmo
@@ -448,11 +456,11 @@ entries:
   note_zh: 多模态语音 LLM，探索全双工语音交互机制。
 - id: duplexsla
   name: DuplexSLA
-  title: 'DuplexSLA: Chunk-Level Joint Full-Duplex Speech-Language Agents'
+  title: 'DuplexSLA: A Full-Duplex Spoken Language Model with Synchronized Speech, Language, and Action'
   date: 2026-05
   venue: ''
   org: DuplexSLA Team
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2605.20755
@@ -460,22 +468,23 @@ entries:
   sections:
   - duplex-tdm
   - agentic-native
-  note_en: 160ms chunk-level joint duplex with native tool/action channels.
-  note_zh: 160ms 块级联合双工，含原生工具/动作通道。
+  note_en: Jointly models user audio, assistant speech and structured actions in 160 ms chunks. The public resource includes DuplexSLA-Bench; full model weights were not verified.
+  note_zh: 以 160 ms 为单位联合建模用户音频、助手语音和结构化动作。公开资源含 DuplexSLA-Bench，未核实完整模型权重。
 - id: covo-audio-chat-fd
   name: Covo-Audio-Chat-FD
-  title: Covo-Audio-Chat Full-Duplex Variant
-  date: 2025-06
+  title: Covo-Audio Technical Report
+  date: 2026-02
   venue: ''
   org: Tencent
   status: paper_only
   star: false
   links:
-    code: https://github.com/Tencent/Covo-Audio
+    arxiv: https://arxiv.org/abs/2602.09823
+    web: https://huggingface.co/tencent/Covo-Audio-Chat
   sections:
   - duplex-tdm
-  note_en: Paper variant of Covo-Audio-Chat extended to full-duplex interaction.
-  note_zh: Covo-Audio-Chat 论文中的全双工变体。
+  note_en: The report describes a full-duplex FD variant. The linked model card is for the separate turn-based Chat checkpoint, not the FD weights.
+  note_zh: 技术报告描述了全双工 FD 变体。所附模型卡对应另行发布的轮次式 Chat 权重，并非 FD 权重。
 - id: adaptduplex
   name: AdaptDuplex
   title: 'AdaptDuplex: From Static to Adaptive Full-Duplex Spoken Dialogue'
@@ -492,7 +501,7 @@ entries:
   note_zh: Qwen3-Omni 上行为token与自适应窗口(SFT+GRPO)。
 - id: turnguide
   name: TurnGuide
-  title: 'TurnGuide: Enhancing Meaningful Full Duplex Spoken Interaction via Turn-level Guidance'
+  title: 'TurnGuide: Enhancing Meaningful Full Duplex Spoken Interactions via Dynamic Turn-Level Text-Speech Interleaving'
   date: 2025-08
   venue: ''
   org: ''
@@ -506,7 +515,7 @@ entries:
   note_zh: 基于 GLM-4-Voice，400ms 分块交错与轮次文本引导。
 - id: flm-audio
   name: FLM-Audio
-  title: 'FLM-Audio: Full-Duplex Speech with Intrinsic Monologue'
+  title: 'FLM-Audio: Natural Monologues Improves Native Full-Duplex Chatbots via Dual Training'
   date: 2025-09
   venue: ''
   org: Cofe AI
@@ -524,7 +533,7 @@ entries:
   modalities: A/T → A/T
 - id: mini-omni2
   name: Mini-Omni2
-  title: 'Mini-Omni2: Towards Open-source GPT-4o Mini with Vision, Speech and Duplex'
+  title: 'Mini-Omni2: Towards Open-source GPT-4o with Vision, Speech and Duplex Capabilities'
   date: 2024-10
   venue: ''
   org: gpt-omni
@@ -533,16 +542,17 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2410.11190
     code: https://github.com/gpt-omni/mini-omni2
+    hf: https://huggingface.co/gpt-omni/mini-omni2
   sections:
-  - duplex-tdm
+  - turn-taking-methods
   - omni-generation
-  note_en: Small end-to-end omni model with interruption-aware duplex mechanisms.
-  note_zh: 小型端到端 Omni，含打断感知双工机制。
+  note_en: Demonstrates interruption by a spoken stop command. This is narrower than general turn-taking under overlapping speech.
+  note_zh: 演示通过特定口头停止指令打断播报，不等同于在自然重叠语音中自主判断轮次。
   license: Repo license and Qwen base-model license apply separately
   modalities: 'Gen 1: A/T; Gen 2: A/I/T → A/T'
 - id: neural-fsm
   name: Neural-FSM
-  title: Full-Duplex Speech Dialogue via Neural Finite-State Machines
+  title: 'A Full-duplex Speech Dialogue Scheme Based On Large Language Models'
   date: 2024-05
   venue: NeurIPS'24
   org: ''
@@ -558,7 +568,7 @@ entries:
   modalities: A/T + state → A/T
 - id: flexduo
   name: FlexDuo
-  title: 'FlexDuo: A Pluggable System for Flexible Full-Duplex Speech Interaction'
+  title: 'FlexDuo: A Pluggable System for Enabling Full-Duplex Capabilities in Speech Dialogue Systems'
   date: 2025-02
   venue: ''
   org: FlexDuo Team
@@ -572,7 +582,7 @@ entries:
   note_zh: 可插拔双工控制器，与底层对话模型解耦。
 - id: duplexcascade
   name: DuplexCascade
-  title: 'DuplexCascade: VAD-free System Duplex with Micro-Turn Control'
+  title: 'DuplexCascade: Full-Duplex Speech-to-Speech Dialogue with VAD-Free Cascaded ASR-LLM-TTS Pipeline and Micro-Turn Optimization'
   date: 2026-03
   venue: ''
   org: SB Intuitions
@@ -588,7 +598,7 @@ entries:
   note_zh: 无 VAD 级联双工系统，采用微轮次控制策略。
 - id: fireredchat
   name: FireRedChat
-  title: 'FireRedChat: A Pluggable, Full-Duplex Voice Interaction System'
+  title: 'FireRedChat: A Pluggable, Full-Duplex Voice Interaction System with Cascaded and Semi-Cascaded Implementations'
   date: 2025-09
   venue: ''
   org: FireRedTeam
@@ -608,7 +618,7 @@ entries:
   note_zh: 级联/半级联双工，含轮次控制、工具与 LiveKit 部署。
 - id: xtalk
   name: XTalk
-  title: 'XTalk: A System-Level Full-Duplex Voice Interaction Framework'
+  title: 'X-Talk: On the Underestimated Potential of Modular Speech-to-Speech Dialogue System'
   date: 2025-12
   venue: ''
   org: XTalk Team
@@ -625,7 +635,7 @@ entries:
   note_zh: 系统级全双工语音交互，工程化同步层。
 - id: cleans2s
   name: CleanS2S
-  title: 'CleanS2S: An Open Pipeline for Active Real-Time Speech-to-Speech Agents'
+  title: 'CleanS2S: Single-file Framework for Proactive Speech-to-Speech Interaction'
   date: 2025-06
   venue: ''
   org: OpenDILab
@@ -642,7 +652,7 @@ entries:
   note_zh: 开放主动/实时语音对话流水线，含双工控制模块。
 - id: freeze-omni
   name: Freeze-Omni
-  title: 'Freeze-Omni: A Smart and Low Computational Cost Speech-to-Speech Dialogue Model'
+  title: 'Freeze-Omni: A Smart and Low Latency Speech-to-speech Dialogue Model with Frozen LLM'
   date: 2024-11
   venue: ''
   org: VITA Team
@@ -651,14 +661,15 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2411.00774
     code: https://github.com/VITA-MLLM/Freeze-Omni
+    hf: https://huggingface.co/VITA-MLLM/Freeze-Omni
   sections:
   - duplex-engineered
-  - omni-generation
-  note_en: Frozen text backbone plus speech modules and an external duplex controller.
-  note_zh: 冻结文本骨干 + 语音模块与外部双工控制器。
+  - duplex-tdm
+  note_en: Combines external speech-onset detection with a learned three-state chunk classifier. The released speech modules require a separate Qwen2-7B-Instruct backbone.
+  note_zh: 结合外部语音起点检测与学得的三状态分块分类器。公开语音模块需另配 Qwen2-7B-Instruct 主干。
 - id: vita
   name: VITA
-  title: 'VITA: Towards Open-Source Interactive Omni Assistant'
+  title: 'VITA: Towards Open-Source Interactive Omni Multimodal LLM'
   date: 2024-08
   venue: ''
   org: Tencent / VITA
@@ -667,10 +678,11 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2408.05211
     code: https://github.com/VITA-MLLM/VITA
+    hf: https://huggingface.co/VITA-MLLM/VITA
   sections:
   - duplex-engineered
-  note_en: Dual-model interactive omni assistant with controller-mediated duplex.
-  note_zh: 双模型交互 Omni 助手，控制器介导双工。
+  note_en: Two instances alternate between monitoring and generating. The original VITA outputs text and uses external TTS for spoken replies.
+  note_zh: 两个实例交替承担监听与生成。初代 VITA 输出文本，通过外部 TTS 合成口语回复。
 - id: vita-1-5
   name: VITA-1.5
   title: 'VITA-1.5: Towards GPT-4o Level Real-Time Vision and Speech Interaction'
@@ -707,7 +719,7 @@ entries:
   note_zh: 0.5B 对话管理器预测说/听 token，区分有意打断。
 - id: lps-tc
   name: LPS-TC
-  title: Enabling Proactive Spoken Turns via a Generalized Style-Aware Turn Controller
+  title: 'Enabling Proactive Spoken Turns via a Generalized Style-Aware Full-Duplex Framework'
   date: 2026-08
   venue: ''
   org: ''
@@ -739,7 +751,7 @@ entries:
   modalities: Streaming speech model training and serving components
 - id: speculative-etd
   name: SpeculativeETD
-  title: Speculative End-Turn Detector for Efficient Speech Chatbot Assistants
+  title: 'Speculative End-Turn Detector for Efficient Speech Chatbot Assistant'
   date: 2025-03
   venue: ''
   org: ''
@@ -748,12 +760,13 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2503.23439
   sections:
-  - duplex-engineered
+  - turn-taking-methods
+  - bb-vad
   note_en: Collaborative on-device/server end-turn detection for duplex pipelines.
   note_zh: 端侧/云端协同结束轮检测，服务双工流水线。
 - id: nac-endpointer
   name: NAC Endpointer
-  title: Streaming Endpointer for Spoken Dialogue using Neural Audio Codecs
+  title: 'Streaming Endpointer for Spoken Dialogue using Neural Audio Codecs and Label-Delayed Training'
   date: 2025-06
   venue: ''
   org: ''
@@ -762,24 +775,27 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2506.07081
   sections:
-  - duplex-engineered
-  note_en: Neural audio codec streaming endpointer cutting cutoff errors ~40%.
-  note_zh: 神经编解码流式端点，减少截断错误。
+  - turn-taking-methods
+  - bb-vad
+  note_en: A streaming endpointer trained with delayed labels on neural audio codec features.
+  note_zh: 以神经音频编码特征和延迟标签训练流式端点检测器。
 - id: llama-mimi
   name: Llama-Mimi
-  title: 'Llama-Mimi: Speech LMs with Interleaved Semantic and Acoustic Tokens'
+  title: 'Llama-Mimi: Exploring the Limits of Flattened Speech Language Modeling'
   date: 2025-09
   venue: ''
-  org: LLM-jp
+  org: Kyoto University / NII / Nagoya University
   status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2509.14882
     code: https://github.com/llm-jp/llama-mimi
+    web: https://speed1313.github.io/llama-mimi/
+    hf: https://huggingface.co/llm-jp/Llama-Mimi-8B
   sections:
-  - duplex-tdm
-  note_en: Single Llama decoder over flattened Mimi tokens for duplex-style speech.
-  note_zh: Llama 解码扁平 Mimi token 的双工语音。
+  - early-speech-lm
+  note_en: Flattens the levels of a Mimi quantizer into one sequence for speech continuation. These are not separate user and assistant channels.
+  note_zh: 将 Mimi 多级量化编码展平为单序列，用于语音续写。量化层级不是用户与助手的两路对话通道。
 - id: duplex-conversation-kdd
   name: Duplex Conversation
   title: 'Duplex Conversation: Towards Human-like Interaction in Spoken Dialogue Systems'
@@ -794,34 +810,36 @@ entries:
   - duplex-engineered
   note_en: Early industry duplex SDS with barge-in and backchannel engineering.
   note_zh: 早期工业双工对话系统，工程化打断与附和。
-- id: dual-resolution-duplex
-  name: Dual-Resolution Duplex
-  title: Parallel Speech-Text Dual-Resolution Modeling for Duplex Streams
+- id: drvoice
+  name: DrVoice
+  title: 'DrVoice: Parallel Speech-Text Voice Conversation Model via Dual-Resolution Speech Representations'
   date: 2025-06
   venue: ''
-  org: FunAudioLLM
+  org: Tongyi Fun Team / Alibaba
   status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2506.09349
   sections:
-  - duplex-tdm
-  note_en: Dual-resolution speech–text alignment enabling parallel duplex streams.
-  note_zh: 双分辨率语音文本对齐，支撑并行双工流。
+  - e2e-speech-dialogue
+  note_en: Generates speech and text in parallel using two resolutions of speech representation. The authors identify full-duplex input during generation as future work.
+  note_zh: 用双分辨率语音表示并行生成语音和文本。作者将生成时持续接收用户语音的全双工交互列为未来工作。
 - id: open-full-duplex-data
-  name: Open FD Data
-  title: Open-Source Full-Duplex Conversational Datasets for Native Duplex Training
+  name: MagicHub Dual-Track Conversations
+  title: Open-Source Full-Duplex Conversational Datasets for Natural and Interactive Speech Synthesis
   date: 2025-09
   venue: ''
   org: ''
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2509.04093
+    web: https://magichub.com/datasets/multi-stream-spontaneous-conversation-training-datasets_chinese/
+    data: https://magichub.com/datasets/multi-stream-spontaneous-conversation-training-datasets_english/
   sections:
-  - duplex-multistream
-  note_en: Open stereo duplex corpora used to train multi-stream duplex SLMs.
-  note_zh: 开放立体声双工语料，用于训练多流双工SLM。
+  - data-real
+  note_en: Two corpora with 15 hours of spontaneous Chinese and English conversation in total. Each speaker was recorded on a separate track.
+  note_zh: 两套语料共 15 小时中英文自然对话，每位说话人独立录音并保留分轨。
 - id: interrupt-handling-robots
   name: Interrupt Handling
   title: Interruption Handling for Conversational Robots
@@ -838,7 +856,7 @@ entries:
   note_zh: 面向工程化双工机器人对话的LLM打断分类器。
 - id: nemotron-duplex-s2s
   name: DuplexS2S
-  title: NeMo DuplexS2S Recipe for Cascaded Full-Duplex Speech Agents
+  title: NeMo SpeechLM2 DuplexS2S Model
   date: 2025-05
   venue: ''
   org: NVIDIA
@@ -846,10 +864,11 @@ entries:
   star: false
   links:
     code: https://github.com/NVIDIA/NeMo
+    docs: https://docs.nvidia.com/nemo/speech/nightly/speechlm2/models.html
   sections:
-  - duplex-engineered
-  note_en: NeMo SpeechLM2 recipe for duplex speech-to-speech agent pipelines.
-  note_zh: NeMo SpeechLM2 双工语音到语音智能体配方。
+  - duplex-multistream
+  note_en: Direct speech-to-speech model with separate text and audio token heads on a shared backbone. Distinct from the DuplexSTT plus EAR-TTS cascade.
+  note_zh: 直接语音到语音模型，共享主干并分别预测文本和音频 token。区别于 DuplexSTT 与 EAR-TTS 的级联。
 - id: ear-tts-duplex
   name: EAR-TTS
   title: EAR TTS Streaming Synthesis for Duplex Pipelines
@@ -860,8 +879,9 @@ entries:
   star: false
   links:
     code: https://github.com/NVIDIA/NeMo
+    docs: https://docs.nvidia.com/nemo/speech/nightly/speechlm2/models.html
   sections:
-  - duplex-engineered
+  - bb-tts
   note_en: Streaming TTS component used inside NeMo duplex speech pipelines.
   note_zh: NeMo 双工语音流水线中的流式 TTS 组件。
 - id: d2-duplex
@@ -913,3 +933,150 @@ entries:
   - turn-taking-methods
   note_en: Nemotron streaming ASR plus a 14M causal GRU that classifies endpoint, barge-in, and backchannel every 80 ms; tyger-s2s is the accompanying local voice-agent stack.
   note_zh: Nemotron 流式 ASR 加 14M 因果 GRU，每 80 ms 判定句末/打断/附和；tyger-s2s 为配套本地语音智能体栈。
+- id: awaken-full-duplex
+  name: Awaken Full Duplex
+  title: 'An LLM Is All You Need: Data-Efficient Adaptation to Full-Duplex, Word-Level Spoken Dialogue'
+  date: 2026-11
+  org: Avera Labs
+  status: open_weights
+  links:
+    arxiv: https://arxiv.org/abs/2611.14774
+    web: https://avera-labs.github.io/AwakenFullDuplex-Qwen3Omni/
+    code: https://github.com/avera-labs/AwakenFullDuplex-Qwen3Omni
+    hf: https://huggingface.co/openmartdev/AwakenFullDuplex-Qwen3Omni
+  sections:
+  - duplex-tdm
+  note_en: Adapts a frozen Qwen3-Omni backbone with word-level timing decisions every 80 ms. A separate Talker renders the timed words.
+  note_zh: 冻结 Qwen3-Omni 主干，每 80 ms 做一次词级时机决策，由独立 Talker 将带时序的词合成为语音。
+- id: haru-duplex
+  name: Haru-4B / Haru-122B-A10B Preview
+  title: Haru Multilingual Full-Duplex Continuous Spoken Dialogue Models
+  date: 2026-12
+  org: Higurashi AI
+  status: open_weights
+  links:
+    web: https://huggingface.co/higurashi-ai/Haru-4B
+    code: https://github.com/higurashi-ai/Haru
+    hf: https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview
+  sections:
+  - duplex-multistream
+  note_en: The November 4B base and December MoE preview fuse caller audio, model audio and text at 7.5 Hz. A MeanFlow head predicts continuous audio latents rather than codec tokens.
+  note_zh: 11 月的 4B 基座与 12 月的 MoE 预览版均以 7.5 Hz 融合用户语音、模型语音与文本；MeanFlow 头预测连续音频隐变量，而非离散 codec token。
+- id: manushya-7b
+  name: Manushya-7B / SAIL
+  title: 'Manushya-7B: Full-Duplex Spoken Dialogue in Hindi'
+  date: 2026-12
+  org: IIT Gandhinagar
+  status: open_weights
+  links:
+    arxiv: https://arxiv.org/abs/2612.40799
+    hf: https://huggingface.co/LingoIITGN/Manushya-7B
+    data: https://huggingface.co/datasets/LingoIITGN/SAIL
+  sections:
+  - duplex-multistream
+  - data-real
+  note_en: Moshi-style Hindi speech model. SAIL releases 1,000 of the 16,503 training hours, with speaker tracks separated from web conversations rather than recorded on separate microphones.
+  note_zh: Moshi 式印地语对话模型。SAIL 公开了 16,503 小时训练语料中的 1,000 小时；来自真实网络对话的说话人分离，并非独立麦克风分轨录制。
+- id: skydive-duo
+  name: Skydive Duo
+  title: "Skydive Duo: Bridge, Don't Swallow -- Differentiable Latent Bridging for Drift-Free Multimodality and Full-Duplex Speech"
+  date: 2026-12
+  status: open_weights
+  links:
+    arxiv: https://arxiv.org/abs/2612.27098
+    web: https://skywalker-yqz.github.io/SkydiveDuo/
+    code: https://github.com/Skywalker-yqz/SkydiveDuo
+    hf: https://huggingface.co/Skywalker0410/SkydiveDuo
+  sections:
+  - duplex-multistream
+  note_en: Four synchronized streams keep separate histories while sharing a frozen LLM and a speech tower via layer-wise latent bridges. The release excludes the withdrawn 15B variant.
+  note_zh: 四路同步流分别维护历史，通过逐层隐表示桥接共享冻结 LLM 和语音塔。公开权重不含已撤回的 15B 版本。
+- id: duplex-qwen3-4b
+  name: Duplex-Qwen3-4B
+  title: 'Duplex-Qwen3-4B: A Full-Duplex Language Model That Listens While It Speaks'
+  date: 2026-12
+  status: open_weights
+  links:
+    arxiv: https://arxiv.org/abs/2612.28729
+    hf: https://huggingface.co/aradhye/duplex-qwen3-4b
+    data: https://huggingface.co/datasets/aradhye/duplex-conversations
+  sections:
+  - duplex-multistream
+  - turn-taking-methods
+  note_en: Two timed text streams, one token or silence per 80 ms frame. The release contains the Qwen3 adapters and timing heads, not a speech encoder or synthesizer; evaluation uses synthetic dialogue and self-play.
+  note_zh: 两路定时文本流，每 80 ms 输出一个 token 或静默。发布的是 Qwen3 适配器和时机预测头，不含语音编码器或合成器；评测使用合成对话和自对话。
+- id: rwkv-duplex
+  name: RWKV-Duplex
+  title: RWKV-7 Duplex Chinese Voice Assistant with Five-State Turn Control
+  date: 2026-12
+  org: RWKV Agent Lab
+  status: open_weights
+  links:
+    code: https://github.com/w1c2j3/RWKV-Duplex
+    hf: https://huggingface.co/RWKV-Agent-Lab/RWKV-Duplex-OpenSource
+  sections:
+  - duplex-engineered
+  - turn-taking-methods
+  note_en: Separate control and content paths consume continuous SenseVoice features without an ASR transcript. A five-state controller coordinates the 1.5B RWKV model and streaming Qwen3-TTS.
+  note_zh: 控制与内容两条路径直接读取 SenseVoice 连续特征，无需 ASR 转写。五状态控制器协调 1.5B RWKV 和流式 Qwen3-TTS。
+- id: fish-realtime1-mini
+  name: Fish Audio Realtime1-Mini
+  title: Realtime1-Mini Audio Reasoning and Tool Calling with Streaming Turn Detection
+  date: 2026-12
+  org: Fish Audio
+  status: open_weights
+  links:
+    blog: https://fish.audio/blog/fish-audio-realtime1-mini/
+    code: https://github.com/fishaudio/fish-realtime
+    hf: https://huggingface.co/fishaudio/realtime1-mini-thinker
+  sections:
+  - duplex-engineered
+  - agentic-native
+  - industry-others
+  note_en: The open Thinker reads audio directly and emits text or tool calls. Self-hosting pairs it with ATD and streaming TTS; the hosted speech system uses the separate Live 3 model.
+  note_zh: 开放的 Thinker 直接读取音频，输出文本或工具调用。自部署需配合 ATD 和流式 TTS，托管语音系统则使用独立的 Live 3 模型。
+- id: minicpm-o-55
+  name: MiniCPM-o 5.5
+  title: MiniCPM-o 5.5 Full-Duplex Omni Agent with OmniAgent-Flow
+  date: 2026-12
+  org: OpenBMB / ModelBest
+  status: closed
+  star: true
+  links:
+    web: https://github.com/OpenBMB/MiniCPM-o
+    docs: https://platform.modelbest.cn/console/docs/api/o5_5
+  sections:
+  - duplex-tdm
+  - agentic-native
+  - streaming-omni-assistants
+  - industry-others
+  note_en: 'OmniAgent-Flow interleaves speech, reasoning and tool calls across time slices. Set `fc_duplex: true` for tools and external events. The Dec 23 release is an API; CPM-o Desktop is a separate open runtime.'
+  note_zh: 'OmniAgent-Flow 用时分复用交错调度语音、推理与工具调用。需显式开启 `fc_duplex: true` 才支持工具和外部事件。12 月 23 日发布的是 API，另有开放运行时 CPM-o Desktop。'
+- id: d2-omni
+  name: D2-Omni
+  title: Can Your Large Language Model Play Rock Paper Scissors with You?
+  date: 2026-12
+  org: MIT
+  status: open_weights
+  links:
+    arxiv: https://arxiv.org/abs/2612.31981
+    web: https://penguinfish1688.github.io/D2-Omni/
+    hf: https://huggingface.co/penguinfish1688/D2-Omni-mix-v2-step3000
+  sections:
+  - duplex-tdm
+  - streaming-omni-assistants
+  note_en: Adds 1 FPS vision to D2 while keeping 80 ms speech updates. The linked experimental checkpoint is not identified as the exact evaluation build.
+  note_zh: 在 D2 的 80 ms 语音更新周期上接入每秒一帧的视觉流。链接为实验权重，尚未确认与论文评测版本完全一致。
+- id: bandera
+  name: Bandera
+  title: 'Bandera: A Cascaded Multimodal Full-Duplex System with Audio-Visual Turn-Taking'
+  date: 2026-12
+  status: paper_only
+  links:
+    arxiv: https://arxiv.org/abs/2612.37717
+  sections:
+  - duplex-engineered
+  - streaming-omni-assistants
+  - turn-taking-methods
+  note_en: A VLM specifies which events to watch. A separate audiovisual turn model continuously chooses speak, wait or interrupt, with external ASR and TTS.
+  note_zh: VLM 指定要监看的事件，独立视听轮次模型持续决定开口、等待或打断，语音识别和合成由外部模块完成。

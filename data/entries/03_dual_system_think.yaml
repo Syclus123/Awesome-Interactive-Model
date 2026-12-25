@@ -17,28 +17,30 @@ entries:
   note_zh: 经典快 Talker + 慢 Reasoner 双系统对话智能体架构。
 - id: dpt-agent
   name: DPT-Agent
-  title: Leveraging Dual Process Theory in Language Agent Framework for Real-time Human-AI Collaboration
+  title: Leveraging Dual Process Theory in Language Agent Framework for Real-time Simultaneous Human-AI Collaboration
   date: 2025-02
   venue: ACL'25
   org: ''
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2502.11882
+    web: https://aclanthology.org/2025.acl-long.206/
+    code: https://github.com/sjtu-marl/DPT-Agent
   sections:
   - dual-concepts
-  note_en: Dual-process theory agent with System-1/System-2 paths for real-time collaboration.
-  note_zh: 双过程理论智能体，System-1/2 路径支持实时协作。
+  note_en: Combines fast action policies with asynchronous reflection for collaborative tasks. A design reference, not a speech model.
+  note_zh: 用快速动作策略与异步反思支持协作任务。这里作为双系统设计参考，并非语音模型。
 - id: sofai
   name: SOFAI
-  title: 'SOFAI: A Dual-Process Cognitive Architecture for AI Systems'
+  title: 'Thinking Fast and Slow in AI: the Role of Metacognition'
   date: 2021-10
   venue: ''
   org: IBM Research
   status: paper_only
   star: false
   links:
-    web: https://research.ibm.com/
+    web: https://research.ibm.com/publications/thinking-fast-and-slow-in-ai-the-role-of-metacognition
     arxiv: https://arxiv.org/abs/2110.01834
   sections:
   - dual-concepts
@@ -53,8 +55,9 @@ entries:
   status: code_only
   star: false
   links:
-    arxiv: https://arxiv.org/abs/2610.23804v1
-    code: https://github.com/JensenYX/Jarvis
+    arxiv: https://arxiv.org/abs/2610.23804
+    code: https://github.com/AmphionTeam/Jarvis
+    web: https://amphionteam.github.io/Jarvis-Demo/
   sections:
   - dual-open
   - agentic-harness
@@ -62,7 +65,7 @@ entries:
   note_zh: Jarvis-Audio/Omni 大小脑协同 Harness；JEV 选择绑定任务版本的类型化操作，代码校验执行与结果投递。
 - id: realtime-venus
   name: Realtime-Venus
-  title: 'Realtime-Venus: Full-Duplex Interaction with Asynchronous Task Delegation'
+  title: 'Realtime-Venus: A full-duplex interaction system with asynchronous delegation'
   date: 2026-09
   venue: ''
   org: inclusionAI
@@ -70,19 +73,20 @@ entries:
   star: true
   links:
     arxiv: https://arxiv.org/abs/2609.13814
+    web: https://realtime-venus.github.io/
     hf: https://huggingface.co/inclusionAI/Realtime-Venus
     code: https://github.com/inclusionAI/Realtime-Venus
   sections:
   - dual-open
-  - duplex-multistream
+  - duplex-tdm
   - streaming-omni-assistants
-  note_en: MiniCPM-o-based duplex front-end with dual-loop async tool/brain delegation.
-  note_zh: 基于 MiniCPM-o 的双工前台，双循环异步工具/大脑委派。
+  note_en: Separate 9B Audio and Omni front-ends use one-second chunks on a shared timeline for input, speech and delegation events. A second loop executes tasks asynchronously.
+  note_zh: Audio 与 Omni 是两个独立的 9B 前台，按一秒分块，在同一时间轴处理输入、语音和委派事件；另一控制环异步执行任务。
   license: Apache-2.0; third-party components licensed separately
   modalities: 'Audio: A/T; Omni: A/V/T → A/T'
 - id: gander
   name: Gander
-  title: 'Gander / Omni-Interaction-Agent: Native Duplex with Asynchronous Brain'
+  title: Multimodal Duplex Interaction Agent
   date: 2026-09
   venue: ''
   org: Gander
@@ -90,18 +94,20 @@ entries:
   star: true
   links:
     arxiv: https://arxiv.org/abs/2609.08977
+    web: https://omni-interaction-gander.github.io/Omni-Interaction-Agent/
     code: https://github.com/Omni-Interaction-Gander/Omni-Interaction-Agent
     hf: https://huggingface.co/Gander-Omni/Gander
   sections:
   - dual-open
+  - duplex-tdm
   - streaming-omni-assistants
-  note_en: Native duplex front-end plus asynchronous Brain agent orchestration runtime.
-  note_zh: 原生双工前台 + 异步 Brain 智能体编排运行时。
+  note_en: The MiniCPM-o 4.5 front-end interleaves audiovisual input, control tokens and replies in one-second units while the Brain handles longer tasks.
+  note_zh: 基于 MiniCPM-o 4.5 的前台按秒交错处理视听输入、控制 token 与回复，后台大脑并行处理长任务。
   license: Model and code Apache-2.0; third-party dependencies licensed separately
   modalities: A/V/T → A/T + task control
 - id: duplexomni
   name: DuplexOmni
-  title: 'DuplexOmni: Real-Time Listening, Seeing, Thinking, and Speaking'
+  title: 'DuplexOmni: Real-Time Listening, Seeing, Thinking, and Speaking for Full-Duplex Interaction'
   date: 2026-06
   venue: ''
   org: DuplexOmni
@@ -115,59 +121,63 @@ entries:
   - dual-open
   - duplex-tdm
   - streaming-omni-assistants
-  note_en: Duplex omni interaction with a pluggable System-2 reasoner backend.
-  note_zh: 双工 Omni 交互，可插拔 System-2 推理后端。
+  note_en: A streaming audiovisual interaction layer generates speech while a pluggable thinking layer handles complex reasoning and tools asynchronously.
+  note_zh: 流式视听交互层生成语音，可插拔的思考层异步执行复杂推理和工具调用。
 - id: salmonn-duo
   name: SALMONN-duo
   title: 'SALMONN-duo: Adaptive Dual-System Coordination for Full-Duplex Voice Agents'
   date: 2026-09
   venue: ''
-  org: ByteDance
+  org: Tsinghua University / ByteDance
   status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2609.34247
   sections:
-  - dual-open
-  note_en: Adaptive coordination between duplex front-end and slow reasoner agent.
-  note_zh: 双工前台与慢推理智能体的自适应协同。
+  - dual-concepts
+  - duplex-tdm
+  note_en: The speech front-end interleaves 80 ms blocks, delegates selectively and integrates asynchronous results. No public implementation or checkpoint was verified.
+  note_zh: 语音前台以 80 ms 分块交错处理输入输出，按需委派任务并接收异步结果。未核实公开实现或权重。
 - id: kame
   name: KAME
-  title: 'KAME: Moshi Front-End with Asynchronous Oracle Reasoning'
-  date: 2025-10
-  venue: ''
+  title: 'KAME: Tandem Architecture for Enhancing Knowledge in Real-Time Speech-to-Speech Conversational AI'
+  date: 2025-09
+  venue: ICASSP'26
   org: Sakana AI
   status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2510.02327
+    web: https://pub.sakana.ai/kame/
     code: https://github.com/SakanaAI/kame
     hf: https://huggingface.co/SakanaAI/kame
   sections:
   - dual-open
   - duplex-multistream
-  note_en: Moshi duplex front-end paired with an asynchronous oracle reasoner.
-  note_zh: Moshi 双工前台配对异步 oracle 推理器。
+  note_en: The released Moshi front-end starts answering while an external oracle prepares guidance. The reference system uses separate ASR and oracle services.
+  note_zh: 开放的 Moshi 前台先开始回答，外部专家模型并行生成指导文本。参考系统需另配 ASR 和专家服务。
 - id: moshirag
   name: MoshiRAG
-  title: 'MoshiRAG: Full-Duplex Front-End with Retrieval Backend'
-  date: 2025-06
-  venue: ''
+  title: 'MoshiRAG: Asynchronous Knowledge Retrieval for Full-Duplex Speech Language Models'
+  date: 2026-04
+  venue: ICML'26
   org: Kyutai
-  status: code_only
+  status: open_weights
   star: false
   links:
-    web: https://github.com/kyutai-labs
+    arxiv: https://arxiv.org/abs/2604.12928
+    blog: https://kyutai.org/blog/2026-04-30-moshi-rag/
     code: https://github.com/kyutai-labs/moshi-rag
     hf: https://huggingface.co/kyutai/moshika-rag-pytorch-bf16
   sections:
   - dual-open
   - duplex-multistream
-  note_en: Moshi duplex talker with asynchronous retrieval/reasoner backend.
-  note_zh: Moshi 双工 Talker + 异步检索/推理后端。
+  - agentic-native
+  note_en: A retrieval token triggers asynchronous lookup while the model speaks. A reference encoder feeds the result into the ongoing reply. The public checkpoint is the front-end only.
+  note_zh: 检索 token 在说话时触发异步查询，参考文本编码器将结果注入当前回复。公开权重仅覆盖前台，检索后端另配。
 - id: mind-paced-speaking
-  name: Mind-Paced Speaking
-  title: 'Mind-Paced Speaking: A Dual-Brain Approach to Real-Time Reasoning in Spoken LMs'
+  name: Mind-Paced Speaking / Step-Audio R1.1
+  title: 'Mind-Paced Speaking: A Dual-Brain Approach to Real-Time Reasoning in Spoken Language Models'
   date: 2025-10
   venue: ''
   org: StepFun
@@ -175,14 +185,19 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2510.09592
-    hf: https://huggingface.co/stepfun-ai
+    code: https://github.com/stepfun-ai/Step-Audio-R1
+    hf: https://huggingface.co/stepfun-ai/Step-Audio-R1.1
   sections:
-  - dual-open
-  note_en: Dual-brain pacing so slow reasoning guides real-time spoken responses (Step-Audio R1.1).
-  note_zh: 双脑节奏：慢推理引导实时口语应答（Step-Audio R1.1）。
+  - dual-concepts
+  - think-while
+  - bb-audio-understanding
+  note_en: Formulation and articulation share LLM weights. The Step-Audio R1.1 checkpoint released in January 2026 takes audio or text and outputs text; speech playback needs separate TTS.
+  note_zh: 推理与措辞两个角色共享 LLM 权重。2026 年 1 月发布的 Step-Audio R1.1 接收音频或文本、输出文本，语音播报另需 TTS。
+  license: Apache-2.0 (R1.1 checkpoint)
+  modalities: A/T → T
 - id: nvidia-frontend-backend-tools
   name: NVIDIA FB Tools
-  title: Frontend–Backend Cascaded Voice Agents with Asynchronous Tools
+  title: 'A frontend-backend architecture for tool calls in full-duplex speech models'
   date: 2026-09
   venue: ''
   org: NVIDIA
@@ -190,73 +205,83 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2609.19334
+    web: https://huggingface.co/spaces/frontend-backend-duplex/demo
   sections:
-  - dual-open
-  note_en: Cascaded speech front-end and text backend with async tool orchestration.
-  note_zh: 级联语音前台与文本后台，异步工具编排。
+  - dual-cascade
+  note_en: The duplex front-end delegates via a token and forwards a transcript. It suppresses further speech while the tool runs and repeats the returned text. The public demo is recorded.
+  note_zh: 双工前台通过专用 token 委派并转交转写文本。工具执行时暂停后续发声，再复述返回的文本。公开的是录制演示。
 - id: joyai-vl-interaction
   name: JoyAI-VL-Interaction
-  title: 'JoyAI-VL-Interaction: Proactive Interaction with Background Delegation'
+  title: 'JoyAI-VL-Interaction: Real-Time Vision-Language Interaction Intelligence'
   date: 2026-06
   venue: ''
   org: JD
   status: open_weights
   star: false
   links:
+    arxiv: https://arxiv.org/abs/2606.14777
     code: https://github.com/jd-opensource/JoyAI-VL-Interaction
     hf: https://huggingface.co/jdopensource/JoyAI-VL-Interaction
+    data: https://huggingface.co/datasets/jdopensource/JoyAI-VL-Interaction
   sections:
   - dual-open
   - when-to-speak
   - streaming-omni-assistants
-  note_en: Proactive VL interaction model with background task delegation harness.
-  note_zh: 主动视觉交互模型，支持后台任务委派。
+  note_en: The vision-language model decides each second whether to stay silent, respond or delegate. Voice interaction uses ASR and TTS around the model.
+  note_zh: 视觉语言模型逐秒判断静默、回应或委派。语音交互由外围 ASR 与 TTS 提供。
 - id: relays2s
   name: RelayS2S
   title: 'RelayS2S: A Dual-Path Speculative Generation for Real-Time Dialogue'
   date: 2026-03
-  venue: ''
+  venue: EMNLP Findings'26
   org: ''
-  status: code_only
+  status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2603.23346
     code: https://github.com/mailong25/relays2s
+    hf: https://huggingface.co/mailong225/relays2s
+    web: https://aclanthology.org/2026.findings-emnlp.1201/
   sections:
   - dual-cascade
-  note_en: Fast draft path plus slow refine path for speculative real-time dialogue.
-  note_zh: 快草稿路径 + 慢精炼路径，投机式实时对话。
+  note_en: A verifier gates the fast speech model's draft prefix. The slower ASR–LLM path continues from the committed words rather than revising audio already heard.
+  note_zh: 验证器判断是否采用快速语音模型起草的开头，较慢的 ASR–LLM 路径据此续写，不改写用户已听到的内容。
 - id: convfill
   name: ConvFill
-  title: 'Thinking While Speaking: Inference-Time Knowledge Transfer for Conversational Voice Agents'
+  title: 'Thinking While Speaking: Inference-Time Knowledge Transfer for Responsive and Intelligent Conversational Voice Agents'
   date: 2025-11
-  venue: ''
-  org: ''
-  status: paper_only
+  venue: EMNLP Findings'26
+  org: University of Washington
+  status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2511.07397
+    web: https://convfill.cs.washington.edu/
+    code: https://github.com/vysri/conversational-infill
+    hf: https://huggingface.co/vysri/Qwen-0.6B-ConvFill
+    data: https://huggingface.co/datasets/zenglhardt/convfill-dataset
   sections:
   - dual-cascade
-  note_en: Fills speaking time with backend reasoning transferred into the live reply.
-  note_zh: 利用说话时段做后台推理并注入实时回复。
+  note_en: The released Talker incorporates knowledge chunks from an external Reasoner as it speaks.
+  note_zh: 开放的 Talker 在说话时逐块吸收外部 Reasoner 传来的知识。
 - id: lts-voiceagent
   name: LTS-VoiceAgent
-  title: 'LTS-VoiceAgent: Listen-Think-Speak Streaming Voice Interaction'
+  title: 'LTS-VoiceAgent: A Listen-Think-Speak Framework for Efficient Streaming Voice Interaction via Semantic Triggering and Incremental Reasoning'
   date: 2026-01
-  venue: ''
+  venue: EMNLP'26
   org: ''
   status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2601.19952
+    web: https://aclanthology.org/2026.emnlp-main.1712/
   sections:
   - dual-cascade
-  note_en: Semantic triggering and incremental reasoning across listen–think–speak stages.
-  note_zh: 语义触发与增量推理贯穿听–想–说阶段。
+  note_en: The Thinker updates state during listening. The Speaker speculates before turn end but waits for confirmation before playback.
+  note_zh: Thinker 在聆听中更新状态，Speaker 可在轮末前预生成，但需确认用户说完后才播放。
 - id: ddtsr
   name: DDTSR
-  title: Discourse-Aware Dual-Track Streaming Response for Low-Latency Spoken Dialogue
+  title: 'Discourse-Aware Dual-Track Streaming Response for Low-Latency Spoken Dialogue Systems'
   date: 2026-02
   venue: ''
   org: ''
@@ -270,18 +295,20 @@ entries:
   note_zh: 小模型先发衔接语，慢轨完成推理。
 - id: voiceagentrag
   name: VoiceAgentRAG
-  title: 'VoiceAgentRAG: Dual-Agent Architectures for RAG Latency in Real-Time Voice'
+  title: 'VoiceAgentRAG: Solving the RAG Latency Bottleneck in Real-Time Voice Agents Using Dual-Agent Architectures'
   date: 2026-03
   venue: ''
   org: Salesforce
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2603.02206
+    code: https://github.com/SalesforceAIResearch/VoiceAgentRAG
   sections:
   - dual-cascade
-  note_en: Talker continues while a RAG agent retrieves and injects grounded answers.
-  note_zh: Talker 继续说话，RAG 智能体检索并注入答案。
+  - agentic-memory
+  note_en: The Slow Thinker predicts follow-up topics and prefetches documents into a semantic cache. The Fast Talker checks that cache on the next request; a miss triggers retrieval.
+  note_zh: 慢速 Thinker 预测后续话题，提前将文档存入语义缓存。快速 Talker 在下一次请求时优先读缓存，未命中才检索。
 - id: asyncvoice-agent
   name: AsyncVoice Agent
   title: 'AsyncVoice Agent: Real-Time Explanation for LLM Planning and Reasoning'
@@ -298,7 +325,7 @@ entries:
   note_zh: 在慢规划/推理后端上叠加流式解释语音轨。
 - id: predgen
   name: PredGen
-  title: 'PredGen: Input-Time Speculation for Real-Time Speech Interaction'
+  title: 'PredGen: Accelerated Inference of Large Language Models through Input-Time Speculation for Real-Time Speech Interaction'
   date: 2025-06
   venue: ''
   org: ''
@@ -306,25 +333,30 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2506.15556
+    code: https://github.com/jacklishufan/PredGen
   sections:
   - dual-cascade
   - low-latency
-  note_en: Speculates LLM computation during user speech to hide end-to-end latency.
-  note_zh: 用户说话期间投机计算，隐藏端到端延迟。
+  note_en: Speculates during incremental input to reduce decoding latency. The study simulates streaming input rather than evaluating a complete duplex speech system.
+  note_zh: 在增量输入期间做投机计算以降低解码延迟。研究模拟流式输入，不是完整双工语音系统的评测。
 - id: endpoint-anticipation
   name: Endpoint Anticipation
   title: Endpoint Anticipation for Low-Latency Spoken Dialogue
   date: 2026-06
-  venue: ''
+  venue: Interspeech'26
   org: ''
-  status: paper_only
+  status: open_weights
   star: false
   links:
     arxiv: https://arxiv.org/abs/2606.13450
+    code: https://github.com/bloodraven66/EndpointAnticipation
+    hf: https://huggingface.co/viks66/endpoint-anticipation
   sections:
   - dual-cascade
-  note_en: Predicts end-of-turn early to start backend generation before silence.
-  note_zh: 提前预测轮次结束，静音前启动后台生成。
+  - turn-taking-methods
+  - low-latency
+  note_en: Predicts a likely turn end so the backend can draft early. Playback waits for a confirmed endpoint.
+  note_zh: 提前预测可能的轮末，让后台尽早生成草稿，等确认终点后再播放。
 - id: livemind
   name: LiveMind
   title: 'LiveMind: Low-latency Large Language Models with Simultaneous Inference'
@@ -341,7 +373,7 @@ entries:
   note_en: Simultaneous inference during streaming input for low-latency responses.
   note_zh: 流式输入期间同时推理，降低响应延迟。
 - id: gpt-live
-  name: GPT-Live
+  name: GPT-Live-1
   title: 'GPT-Live 1: Native Full-Duplex Voice with Backend Delegation'
   date: 2026-07
   venue: ''
@@ -350,30 +382,18 @@ entries:
   star: true
   links:
     docs: https://developers.openai.com/api/docs/models/gpt-live-1
-    blog: https://openai.com/
+    blog: https://developers.openai.com/api/docs/changelog
+    web: https://developers.openai.com/api/docs/deprecations
   sections:
+  - duplex-documented
   - dual-closed
   - blogs
   - industry-openai
-  note_en: Native duplex voice front-end with Responses/client delegation to agents; audio/text only, no image/video. Oct 2026 API adds native Decisions delegation and prompt-to-voice with nine new voices.
-  note_zh: 原生双工语音前台，经 Responses/客户端委派至智能体；仅音频/文本，不含图像/视频。2026-10 API 增加原生 Decisions 委派与九种新音色的 prompt-to-voice。
-- id: gemini-live-extended-thinking
-  name: Gemini Live ET
-  title: Gemini Live with Extended Thinking and Async Tools
-  date: 2026-03
-  venue: ''
-  org: Google DeepMind
-  status: closed
-  star: false
-  links:
-    docs: https://ai.google.dev/gemini-api/docs/live
-  sections:
-  - dual-closed
-  note_en: Live bidirectional audio with extended thinking and non-blocking tools.
-  note_zh: Live 双向音频，支持扩展思考与非阻塞工具。
+  note_en: 'Audio/text front-end with Responses or client delegation. API GA 2026-09-10; `gpt-live-1` was deprecated on 2026-12-01 with shutdown scheduled for 2027-06-01.'
+  note_zh: '音频 / 文本前台，支持 Responses 或客户端委派。API 于 2026-09-10 正式可用；`gpt-live-1` 于 2026-12-01 宣布弃用，计划 2027-06-01 停服。'
 - id: qwen-audio-3-1
-  name: Qwen-Audio 3.1
-  title: 'Qwen-Audio 3.1 Realtime Plus: Duplex Speech with Dual-System Services'
+  name: Qwen-Audio-3.1-Realtime
+  title: 'Qwen-Audio-3.1-Realtime: Towards Reliable Agentic Voice Interaction'
   date: 2026-09
   venue: ''
   org: Alibaba QwenAudio
@@ -382,46 +402,51 @@ entries:
   links:
     arxiv: https://arxiv.org/abs/2609.25176
     web: https://qwenaudio.github.io/qwen-audio-3.1-realtime/
-    docs: https://www.alibabacloud.com/help/en/model-studio/qwen-audio-realtime-model-access
+    blog: https://qwenaudio.github.io/blog/qwen-audio-3-1-realtime/
+    docs: https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-realtime-flash
   sections:
-  - dual-closed
+  - duplex-engineered
+  - agentic-native
   - industry-alibaba
-  note_en: Closed realtime duplex speech API with backend reasoning/tool services; not a small version of open Qwen3-Omni-30B.
-  note_zh: 闭源实时双工语音 API，配后台推理/工具服务；不是开源 Qwen3-Omni-30B 的小版本。
+  note_en: Plus and Flash (added 2026-10-27) separate turn control from reply generation. The report's persistent-task harness uses a 3.0 front-end; see 3.1 Live for integrated delegation.
+  note_zh: Plus 与 2026-10-27 新增的 Flash 将轮次控制与回复生成分开。报告中的持续任务 Harness 原型使用 3.0 前台；内置委派见 3.1 Live。
 - id: grok-voice-think-fast
-  name: Grok Voice Think Fast
-  title: Grok Voice Agent with Fast Thinking Modes
-  date: 2026-06
+  name: Grok Voice 2.0 (Think Fast)
+  title: Grok Voice Reasoning While Speaking
+  date: 2026-07
   venue: ''
   org: xAI
   status: closed
   star: false
   links:
-    web: https://x.ai/
+    blog: https://spacexsi.com/news/grok-voice-think-fast-2
+    docs: https://docs.grok.com/developers/release-notes
   sections:
-  - dual-closed
+  - think-while
   - industry-others
-  note_en: Realtime voice agent with configurable fast/slow thinking pathways.
-  note_zh: 实时语音智能体，可配置快/慢思考路径。
+  note_en: The July 29 announcement describes reasoning during speech and early tool calls, without specifying a separate background reasoner. Version 2.0 was deprecated Oct 14.
+  note_zh: 7 月 29 日公告描述了边说边推理和提前调用工具的行为，未披露独立后台推理器。2.0 于 10 月 14 日宣布弃用。
 - id: tml-interaction-small
-  name: Interaction-Small
-  title: Thinking Machines Lab Interaction-Small Preview
-  date: 2026-08
+  name: TML-Interaction-Small
+  title: 'Interaction Models: A Scalable Approach to Human-AI Collaboration'
+  date: '2026-05-11'
   venue: ''
   org: Thinking Machines Lab
   status: closed
   star: false
   links:
     blog: https://thinkingmachines.ai/blog/interaction-models/
-    web: https://thinkingmachines.ai/news/introducing-inkling/
   sections:
+  - duplex-tdm
   - dual-closed
   - industry-others
-  note_en: Research preview for continuous interaction with background agents.
-  note_zh: 连续交互与后台智能体的研究预览。
+  - positions
+  - blogs
+  note_en: The May 11 research preview describes time-aligned micro-turns and a background reasoning model. Distinct from December's Inkling Interaction.
+  note_zh: 5 月 11 日的研究预览介绍了时间对齐的微轮次和后台推理模型。区别于 12 月的 Inkling Interaction。
 - id: step-audio-3-realtime
-  name: Step-Audio 3 RT
-  title: 'Step-Audio 3 Realtime: Official Full-Duplex Speech Product'
+  name: StepAudio 3 Realtime
+  title: StepAudio 3 Realtime Technical Report
   date: 2026-09
   venue: ''
   org: StepFun
@@ -429,15 +454,17 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2609.14005
-    web: https://www.stepfun.com/
+    web: https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release
     blog: https://static.stepfun.com/blog/stepaudio3/realtime/
     docs: https://platform.stepfun.ai/docs/en/guides/models/stepaudio-3-realtime
   sections:
   - dual-closed
   - duplex-multistream
+  - think-while
+  - agentic-native
   - industry-others
-  note_en: Official full-duplex realtime speech product with dual-system service hooks; tech report StepAudio 3 Realtime (arXiv 2609.14005).
-  note_zh: 官方全双工实时语音产品，含双系统服务接口；技术报告 StepAudio 3 Realtime（arXiv 2609.14005）。
+  note_en: 'Two audio streams, private reasoning during speech and asynchronous task execution. `stepaudio-3-realtime` went GA on 2026-12-18; the `-preview` ID is scheduled to stop on 2026-12-31 (UTC+8).'
+  note_zh: '双路语音、边说边推理与异步任务执行。`stepaudio-3-realtime` 于 2026-12-18 正式上线，`-preview` 旧 ID 计划于 2026-12-31（UTC+8）停用。'
 - id: nova-2-sonic
   name: Nova 2 Sonic
   title: 'Amazon Nova 2 Sonic: Bidirectional Speech with Async Tools'
@@ -447,17 +474,18 @@ entries:
   status: closed
   star: false
   links:
-    docs: https://docs.aws.amazon.com/nova/
+    docs: https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-async-tools.html
+    web: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html
   sections:
-  - dual-closed
+  - agentic-native
   - industry-others
-  note_en: Bidirectional speech streaming with asynchronous Bedrock tool calling.
-  note_zh: 双向语音流，支持 Bedrock 异步工具调用。
+  note_en: User corrections do not automatically cancel pending tool calls. Results still reach the model, which decides whether they remain relevant. Bedrock lists this version as active.
+  note_zh: 用户改口不会自动取消未完成的工具调用。结果仍送回模型，由模型判断是否继续采用。Bedrock 仍将该版本列为可用。
   license: Commercial terms of service
   modalities: A/T → A/T
 - id: stitch
   name: STITCH
-  title: 'STITCH: Simultaneous Thinking and Talking with Chunked Reasoning for Spoken LMs'
+  title: 'STITCH: Simultaneous Thinking and Talking with Chunked Reasoning for Spoken Language Models'
   date: 2025-07
   venue: ICLR'26
   org: ''
@@ -468,8 +496,8 @@ entries:
     web: https://d223302.github.io/STITCH/
   sections:
   - think-while
-  note_en: Alternates reasoning and speech chunks to raise accuracy without extra latency.
-  note_zh: 交错推理与语音块，提升准确率且不增延迟。
+  note_en: Interleaves reasoning and spoken chunks so playback can overlap with computation for the next part of the answer.
+  note_zh: 交错生成推理与口语片段，利用播放时间计算下一部分回答。
 - id: shanks
   name: SHANKS
   title: 'SHANKS: Simultaneous Hearing and Thinking for Spoken Language Models'
@@ -483,8 +511,8 @@ entries:
     web: https://d223302.github.io/SHANKS/
   sections:
   - think-while
-  note_en: Thinks while listening to enable timely interruptions and mid-utterance answers.
-  note_zh: 边听边想，支持及时打断与句中应答。
+  note_en: Uses listening time to reason about when to interrupt or initiate a tool call before the user finishes.
+  note_zh: 利用聆听时间推理，判断是否应在用户说完前打断或提前调用工具。
 - id: ct-sdlm
   name: CT-SDLM
   title: Chronological Thinking in Full-Duplex Spoken Dialogue Language Models
@@ -495,6 +523,7 @@ entries:
   star: false
   links:
     arxiv: https://arxiv.org/abs/2510.05150
+    web: https://aclanthology.org/2026.sigdial-1.33/
   sections:
   - think-while
   note_en: Explicit chronological thinking tokens during full-duplex listening.
@@ -503,29 +532,30 @@ entries:
   modalities: A → A/T
 - id: flair-think
   name: FLAIR
-  title: 'FLAIR: Implicit Think-while-Listening in Full-Duplex Speech Models'
+  title: 'The Silent Thought: Modeling Internal Cognition in Full-Duplex Spoken Dialogue Models via Latent Reasoning'
   date: 2026-03
-  venue: ''
+  venue: ICML'26
   org: Donghang Wu et al.
   status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2603.17837
+    web: https://icml.cc/virtual/2026/poster/62081
   sections:
   - think-while
-  note_en: Implicit think-while-listening inside a single full-duplex speech timeline.
-  note_zh: 在单一全双工语音时间轴内隐式边听边想。
+  note_en: Recursively feeds latent representations back into the model during listening instead of decoding an explicit text reasoning trace.
+  note_zh: 在聆听时递归回馈隐表示，不必解码显式文本推理过程。
 - id: mini-omni-reasoner
   name: Mini-Omni-Reasoner
   title: 'Mini-Omni-Reasoner: Token-Level Thinking-in-Speaking in Large Speech Models'
   date: 2025-08
   venue: ''
   org: ''
-  status: code_only
+  status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2508.15827
-    code: https://github.com/xzf-thu/Mini-Omni-Reasoner
+    web: https://github.com/xzf-thu/Mini-Omni-Reasoner
   sections:
   - think-while
   note_en: Interleaves silent thinking tokens with spoken tokens during generation.
@@ -553,16 +583,16 @@ entries:
   status: paper_only
   star: false
   links:
-    web: https://aclanthology.org/
+    web: https://aclanthology.org/2026.findings-acl.199/
   sections:
   - think-while
-  note_en: Thinking-while-talking to balance interleaved reasoning atoms and latency.
-  note_zh: 边说边想，平衡交错推理原子与流式延迟。
+  note_en: Alternates reasoning and speech blocks within one model. A streaming mask schedules computation during playback.
+  note_zh: 在同一模型内交替生成推理与语音块，通过流式掩码将计算安排在播报期间。
 - id: think-aloud-slm
   name: Think-Aloud SLM
   title: Spoken Language Models that Think Aloud
   date: 2026-09
-  venue: ''
+  venue: SLT'26
   org: ''
   status: paper_only
   star: false
@@ -570,62 +600,39 @@ entries:
     arxiv: https://arxiv.org/abs/2609.26488
   sections:
   - think-while
-  note_en: Asynchronous dual-stream design that verbalizes intermediate reasoning.
-  note_zh: 异步双流设计，外显中间推理过程。
+  note_en: A lightweight parallel stream turns selected reasoning milestones into brief spoken progress updates, not a verbatim reasoning transcript.
+  note_zh: 轻量并行分支将选定的推理节点转成简短的语音进度提示，并非逐字播报推理过程。
 - id: wait-think-answer
   name: Wait-Think-Answer
   title: Learning When to Think While Listening in Large Audio-Language Models
   date: 2026-05
   venue: ''
   org: ''
-  status: paper_only
+  status: code_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2605.27190
+    code: https://github.com/realAllenSong/Learning-When-to-Think-While-Listening
+    data: https://huggingface.co/datasets/Oulasong/SRQA_Audio
   sections:
   - think-while
   note_en: Learnable controller decides when to think during listening (Qwen2.5-Omni).
   note_zh: 可学习控制器决定聆听时何时思考（Qwen2.5-Omni）。
 - id: proactivellm-dual
   name: ProactiveLLM
-  title: 'ProactiveLLM: Learning Active Interaction for Streaming LMs'
-  date: 2026-06
-  venue: ''
+  title: 'ProactiveLLM: Learning Active Interaction for Streaming Large Language Models'
+  date: 2026-05
+  venue: ICML'26
   org: ''
   status: paper_only
   star: false
   links:
     arxiv: https://arxiv.org/abs/2606.00523
+    web: https://icml.cc/virtual/2026/poster/61196
   sections:
-  - think-while
-  note_en: Learns sufficiency while streaming to decide when to think/act/speak.
-  note_zh: 流式学习信息充分性，决定何时思考/行动/说话。
-- id: relay-style-filler
-  name: Speech Fillers Dual
-  title: Using Conversational Fillers while Backend Reasoning Completes
-  date: 2025-08
-  venue: ''
-  org: ''
-  status: paper_only
-  star: false
-  links: {}
-  sections:
-  - dual-cascade
-  note_en: Front-end emits fillers/connectives while slow reasoner finishes.
-  note_zh: 前台发填充语，后台慢推理完成。
-- id: moshi-oracle-pattern
-  name: Moshi Oracle Pattern
-  title: Moshi Front-End with Pluggable Oracle/Reasoner Backends
-  date: 2025-10
-  venue: ''
-  org: Kyutai / Sakana
-  status: paper_only
-  star: false
-  links: {}
-  sections:
-  - dual-concepts
-  note_en: 'Conceptual pattern shared by KAME/MoshiRAG: duplex talker + oracle.'
-  note_zh: KAME/MoshiRAG 概念：双工Talker加Oracle。
+  - low-latency
+  note_en: Decides whether to read more input or begin writing from a partial stream. This is a scheduling policy, not evidence of an independent reasoning stream.
+  note_zh: 根据增量输入判断应继续读取还是开始生成。这是一种读写调度策略，不代表存在独立推理流。
 - id: rubato
   name: RUBATO
   title: 'RUBATO: Decoupled Clocks Allow Full-Duplex Models to Think as Fast as They Can'
@@ -666,13 +673,15 @@ entries:
   status: closed
   star: true
   links:
-    web: https://community.openai.com/t/gpt-live-1-1-is-rolling-out-with-new-voices-and-better-accents/1406704
-    docs: https://deploymentsafety.openai.com/gpt-live-1-1/introduction
+    web: https://deploymentsafety.openai.com/gpt-live-1-1
+    docs: https://developers.openai.com/api/docs/models/gpt-live-1.1
+    blog: https://developers.openai.com/api/docs/changelog
   sections:
+  - duplex-documented
   - dual-closed
   - industry-openai
-  note_en: Successor to GPT-Live-1 / 1 mini with 13 new voices, better accents, and more natural delegation; shipping in ChatGPT, Codex, and Dots, with API coming soon.
-  note_zh: GPT-Live-1 / 1 mini 后继，含 13 个新音色、更好口音与更自然委派；已在 ChatGPT、Codex、Dots 推出，API 即将开放。
+  note_en: 'October product rollout; `gpt-live-1.1` reached the API on 2026-11-19 with improved multilingual transcription and accent consistency. WebRTC standby pauses inference until speech resumes.'
+  note_zh: '10 月开始在产品端推送；`gpt-live-1.1` 于 2026-11-19 上线 API，改善多语转写与口音一致性。WebRTC 待机可暂停推理，听到说话后恢复。'
 - id: sesame-agents-2610
   name: Sesame Agents (Oct 2026)
   title: Sesame Agentic Voice Assistants with Updated Conversational Speech Model
@@ -683,9 +692,222 @@ entries:
   star: false
   links:
     blog: https://www.sesame.com/journal/a-new-form-of-eyewear
-    web: https://www.sesame.com/
+    docs: https://link.sesame.com/docs/changelog/
+    web: https://link.sesame.com/docs/
   sections:
   - dual-closed
+  - agentic-harness
   - industry-others
-  note_en: Maya, Miles, Simone, and Charlie gain agentic computer use, Gmail/Calendar tools, and a more expressive conversational speech model; glasses planned for 2027.
-  note_zh: Maya、Miles、Simone、Charlie 获得智能体电脑使用、Gmail/日历工具与更富表现力的对话语音模型；眼镜计划 2027 年推出。
+  note_en: The October voice assistants gained computer and calendar tools. Sesame Link v0.1.43 (Nov 14) adds experimental voice control of Hermes and OpenCode sessions, including interruptions and approvals.
+  note_zh: 10 月的语音助手增加电脑操作与日历工具。11 月 14 日的 Sesame Link v0.1.43 实验性支持用语音跟进、打断与审批 Hermes 和 OpenCode 会话。
+- id: amphionlive
+  name: AmphionLive-1.0
+  title: 'AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent'
+  date: 2026-12
+  org: Amphion
+  status: open_weights
+  star: true
+  links:
+    arxiv: https://arxiv.org/abs/2612.13684
+    web: https://amphionlive.github.io/
+    code: https://github.com/AmphionTeam/AmphionLive
+    hf: https://huggingface.co/AmphionLive/AmphionLive-1.0-9B
+    data: https://huggingface.co/datasets/AmphionLive/EmiliaDuplex
+  sections:
+  - duplex-multistream
+  - dual-open
+  - agentic-native
+  - agentic-harness
+  note_en: An 80 ms yield head monitors interruptions even after text generation ends. The Thinker can call tools directly or delegate longer jobs to a backend agent; the streaming Talker is separate.
+  note_zh: 即使文本已经生成完毕，让话预测头仍每 80 ms 检查一次打断。Thinker 可直接调工具或委派长任务给后台智能体；流式 Talker 独立合成语音。
+- id: sage-interaction
+  name: Sage-Interaction
+  title: Sage-Interaction, an Omni Interaction Model with Agentic Task Delegation
+  date: 2026-12
+  org: Shanghai AI Laboratory
+  status: open_weights
+  links:
+    arxiv: https://arxiv.org/abs/2612.02084
+    web: https://internlm.github.io/Sage-Interaction/
+    code: https://github.com/InternLM/Sage-Interaction
+    hf: https://huggingface.co/internlm/Sage-Interaction
+  sections:
+  - dual-open
+  - duplex-tdm
+  - streaming-omni-assistants
+  note_en: Every audiovisual second the 9B front-end chooses listen, speak or delegate. The backend sees only the task request; its ID-tagged result returns as a tool message for the front-end to voice later.
+  note_zh: 9B 前台按秒处理视听流，选择听、说或委派。后台只看到任务请求，带任务 ID 的结果以工具消息回流，由前台择机播报。
+- id: liveact
+  name: LiveAct
+  title: 'LiveAct: A Lightweight Agentic Full-Duplex Speech-to-Speech Framework'
+  date: 2026-12
+  org: ICTNLP
+  status: open_weights
+  links:
+    arxiv: https://arxiv.org/abs/2612.32383
+    code: https://github.com/ictnlp/LiveAct
+    hf: https://huggingface.co/ICTNLP/LiveAct
+  sections:
+  - duplex-tdm
+  - dual-open
+  - agentic-harness
+  note_en: A one-second loop sends unspoken task descriptions to a worker that binds tool arguments. Results rejoin at chunk boundaries. Released weights are LoRA and an audio projector for MiniCPM-o 4.5.
+  note_zh: 一秒一轮，将不播报的任务描述交给后台解析工具参数，结果在分块边界回流。开放的是 MiniCPM-o 4.5 的 LoRA 与音频投影层权重。
+- id: x-live
+  name: X-Live Dual
+  title: 'X-Live: Concurrent Speaking and Acting in Real-Time Voice Agents'
+  date: 2026-12
+  org: SJTU X-LANCE / Shanghai Innovation Institute
+  status: code_only
+  links:
+    arxiv: https://arxiv.org/abs/2612.14829
+    web: https://hengtaowu.github.io/xlive/
+    code: https://github.com/HengtaoWu/xlive
+    hf: https://huggingface.co/HengtaoWu/X-Live-Dual
+  sections:
+  - duplex-engineered
+  - dual-open
+  - agentic-harness
+  note_en: A cascaded voice front-end shares prefill across dialogue and gated tool branches. The latter can delegate, update, inspect or cancel a task during speech. Dual weights are gated; Base is ungated.
+  note_zh: 级联语音前台的对话分支与门控工具分支共享预填充，可边说边委派、修改、查看或取消任务。Dual 权重需接受访问条件，Base 可直接获取。
+- id: sophon-realtime-v2
+  name: Sophon-Realtime v2
+  title: 'Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model'
+  date: 2026-12
+  org: Adventists AI
+  status: open_weights
+  star: true
+  links:
+    arxiv: https://arxiv.org/abs/2612.12517
+    code: https://github.com/adventists-ai/sophon-realtime
+    hf: https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B
+  sections:
+  - think-while
+  - turn-taking-methods
+  note_en: One model plays both producer and anchor. The anchor paces clauses to playback and withholds numbers or verdicts until the producer's private reasoning supports them.
+  note_zh: 同一模型兼任「制片人」与「主播」。主播按播放进度逐句说话，等内部推理有了依据再报数字或下结论。
+- id: local-or-escalate
+  name: Local or Escalate?
+  title: Local or Escalate? Post-Training Expert Routing for Real-Time Duplex Speech Models
+  date: 2026-11
+  status: paper_only
+  links:
+    arxiv: https://arxiv.org/abs/2611.01639
+  sections:
+  - dual-cascade
+  note_en: A probe reads frozen MiniCPM-o 4.5 states at the listen-to-speak transition to choose a local answer or escalation. Routing at a boundary does not require two continuously active models.
+  note_zh: 在 MiniCPM-o 4.5 从听转说时，探针读取冻结主干的隐状态，选择本地回答或转交专家。边界路由无需两个模型持续并发。
+- id: heartbeat-thinking
+  name: Heartbeat Thinking
+  title: 'Heartbeat Thinking: Speculative Reasoning and Tool Execution While Listening in Realtime Voice Agents'
+  date: 2026-10
+  status: paper_only
+  links:
+    arxiv: https://arxiv.org/abs/2610.26233
+  sections:
+  - dual-cascade
+  - agentic-harness
+  note_en: Periodic Thinker calls read partial transcripts without canceling previous calls. A shared record carries completed work to the end-of-turn Responder.
+  note_zh: 定时触发 Thinker 读取增量转写，不中断先前调用。共享记录将已完成的推理和工具结果交给轮末启动的 Responder。
+- id: gpt-live-1-2
+  name: GPT-Live-1.2
+  title: OpenAI GPT-Live-1.2 with Live Video Input and Audio-Aware Delegation
+  date: 2026-12
+  org: OpenAI
+  status: closed
+  star: true
+  links:
+    docs: https://developers.openai.com/api/docs/models/gpt-live-1.2
+    web: https://developers.openai.com/api/docs/guides/live-delegation
+    blog: https://developers.openai.com/api/docs/changelog
+  sections:
+  - duplex-documented
+  - dual-closed
+  - streaming-omni-assistants
+  - industry-openai
+  note_en: 'Adds WebRTC video and startup-only `speech_eagerness`. With `include_input_audio` enabled at session creation, Responses delegation sends the transcript plus up to the final 15 seconds of available caller audio from the latest turn. Off by default.'
+  note_zh: '新增 WebRTC 视频，`speech_eagerness` 在启动时设置。创建会话时可开启 `include_input_audio`（默认关闭），向 Responses 后台发送转写及用户最近一轮末尾最多 15 秒的可用原声。'
+- id: gemini-live-duplex-1
+  name: Gemini Live Duplex 1
+  title: Gemini Live Duplex 1 for Full-Duplex Audio and Video
+  date: 2026-12
+  org: Google DeepMind
+  status: closed
+  star: true
+  links:
+    blog: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/
+    docs: https://ai.google.dev/gemini-api/docs/live-api/duplex
+    web: https://ai.google.dev/gemini-api/docs/changelog
+  sections:
+  - duplex-documented
+  - dual-closed
+  - streaming-omni-assistants
+  - industry-google
+  note_en: 'Live Interactions API only (`v1beta`). Processes 200 ms audio frames and 1 FPS video while speaking; a bundled background model reasons and calls tools. Not the turn-based `gemini-live-1`.'
+  note_zh: '仅通过 Live Interactions API（`v1beta`）提供。说话时持续处理 200 ms 音频帧和每秒一帧的视频，由内置后台模型推理、调用工具。区别于轮次式 `gemini-live-1`。'
+- id: gemini-live-1
+  name: Gemini Live 1
+  title: Gemini Live 1 for Turn-Based Realtime Audio and Video
+  date: 2026-12
+  org: Google DeepMind
+  status: closed
+  links:
+    web: https://ai.google.dev/gemini-api/docs/models/gemini-live-1
+    docs: https://ai.google.dev/gemini-api/docs/live-api
+    blog: https://ai.google.dev/gemini-api/docs/changelog
+  sections:
+  - dual-closed
+  - streaming-omni-assistants
+  - industry-google
+  note_en: 'GA Dec 16 on Live Interactions and BidiGenerateContent. VAD with barge-in, proactive video and background reasoning with spoken progress updates; conversation still uses discrete turns.'
+  note_zh: '12 月 16 日正式支持 Live Interactions 与 BidiGenerateContent。支持 VAD、打断、主动视频和后台推理期间的语音进度播报；对话仍按轮次组织。'
+- id: gemini-4-live
+  name: Gemini 4 Live
+  title: Gemini 4 Live with Background Reasoning and Proactive Video
+  date: 2026-12
+  org: Google DeepMind
+  status: closed
+  links:
+    docs: https://ai.google.dev/gemini-api/docs/models/gemini-4-live
+    web: https://ai.google.dev/gemini-api/docs/changelog
+  sections:
+  - dual-closed
+  - when-to-speak
+  - industry-google
+  note_en: 'Dec 2 release: one endpoint for fast replies or background reasoning with asynchronous tools. Proactive Video can trigger speech on camera or screen changes.'
+  note_zh: '12 月 2 日发布：同一接口可选快速应答或带异步工具的后台推理。Proactive Video 可在摄像头或共享屏幕发生变化时主动发言。'
+- id: qwen-audio-3-1-live
+  name: Qwen-Audio-3.1-Live
+  title: Qwen-Audio-3.1-Live with Interleaved Speech States and Asynchronous Delegation
+  date: 2026-11
+  org: Alibaba / Qwen Audio
+  status: closed
+  star: true
+  links:
+    blog: https://qwenaudio.github.io/blog/qwen-audio-3-1-live/
+    docs: https://www.alibabacloud.com/help/en/model-studio/qwen-audio-live-client-events
+    web: https://help.aliyun.com/zh/model-studio/qwen-audio-live
+  sections:
+  - duplex-tdm
+  - dual-closed
+  - agentic-harness
+  - industry-alibaba
+  note_en: '`qwen-audio-3.1-live` is the service. Its duplex front-end interleaves audio and assistant state (`session.model=qwen-audio-4.0-realtime-preview`, `turn_detection.type=duplex`). Client apps return updates by `delegation_id`; Responses mode manages delivery on the server.'
+  note_zh: '`qwen-audio-3.1-live` 是服务 ID。双工前台交错处理音频与助手状态（`session.model=qwen-audio-4.0-realtime-preview`，`turn_detection.type=duplex`）。Client 模式由应用按 `delegation_id` 回传进展与结果，Responses 模式则由服务端投递。'
+- id: inkling-interaction
+  name: Inkling Interaction
+  title: Thinking Machines Lab Inkling Interaction
+  date: 2026-12
+  org: Thinking Machines Lab
+  status: closed
+  star: true
+  links:
+    blog: https://thinkingmachines.ai/news/inkling-interaction/
+  sections:
+  - duplex-tdm
+  - dual-closed
+  - agentic-harness
+  - streaming-omni-assistants
+  - industry-others
+  note_en: Each 200 ms micro-turn can fork parallel decoding branches that call tools or manage multiple backend sessions. Results merge into the live stream. US playground and limited partner API preview.
+  note_zh: 每个 200 ms 微轮次都可分出并行解码分支，直接调工具或管理多个后台会话，结果并回实时流。美国区体验开放，API 仅向部分合作方预览。

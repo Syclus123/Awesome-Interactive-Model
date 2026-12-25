@@ -43,6 +43,8 @@ scripts/_tmp/
 # Local backups
 *.bak
 *~
-/assets/banner copy.png
+
+# Local cover drafts and backups (publish assets/banner.png)
+/assets/banner-interaction.svg
 
 /scripts/dedupe_entries.py
